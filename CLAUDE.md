@@ -34,6 +34,7 @@ Store, opdelelige opgaver kan sendes til hjælpe-agenter (de læser samme noter)
 - **Ny samtale efter hver "afslut" (fra 08-11, for at spare forbrug).** Noterne er overleveringen (handoff): en ny samtale læser hovednoten +
   områdets note og fortsætter derfra. Alt vigtigt skal derfor stå i noterne ved afslut. Midt i en opgave bliver vi i samme samtale.
 - **Start:** Thomas skriver bare, hvad dagen handler om. Claude læser denne note + områdets note og går i gang.
+  **Altid ved start (Thomas 29-11):** tjek "Nyt LEGO lager" mod hjemmesiden (`cts-web/scripts/tjek-nyt.mjs`, se web.md → "Rutine"). Én linje, hvis alt passer.
 - **Uddeling (sparer hukommelse):** opgaver der kræver meget læsning – store opslag i Sheets, PDF'er/billeder, gennemgang af kode,
   undersøgelser – sendes til en hjælpe-agent med hovednoten + områdets note, og kun resultatet kommer tilbage.
   Små skridt og dialog med Thomas laves direkte.
