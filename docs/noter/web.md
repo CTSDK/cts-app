@@ -51,14 +51,25 @@ Testet her før udgivelse (build 146 sider, ingen sidefejl, skærmbilleder). Tho
   med nyt nummer; `npm run build`; Playwright-skærmbilleder pc + iPhone; push arbejdsgren → "læg det ud" → push til `main`.
   Billeder: `public/img/lego/75135/`, `public/img/lego/3845/`, `public/img/lego/themes/`, `public/img/retro/`.
 - **Nye sæt (27-11):** data genereret i `src/data/nyt.ts` (fra arket "Nyt LEGO lager": Rebrickable navn/år/dele, Brickset tema, antal = købt) → lægges ind i `sets`
-  i `lego.ts`; sider via `src/pages/lego/[no].astro` + `de/lego/[no].astro`; temaside `LegoTheme.astro` + `lego/theme/[slug].astro`. Antal på lager opdateres
-  ikke automatisk – regenerér `nyt.ts`, når der sælges.
+  i `lego.ts`; sider via `src/pages/lego/[no].astro` + `de/lego/[no].astro`; temaside `LegoTheme.astro` + `lego/theme/[slug].astro`. Antal på lager: se "Rutine" nedenfor.
 - `cts-web` har sin egen korte kopi af disse noter (`CLAUDE.md` + `docs/noter/web.md`).
+
+## Rutine: nye LEGO-sæt og lager på web (Thomas 29-11: "A og 1")
+Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige efter. Thomas siger stadig **"læg det ud"** – intet lægges ud automatisk.
+1. **Når Claude skriver nye sæt i arket** (Nyt LEGO køb/lager): websiden laves i **samme opgave** (med i det samlede forslag til Thomas).
+2. **Ved hver ny samtale:** Claude læser `'Nyt LEGO lager'!A3:I` (kun A Lagernr. og I På lager) → skriver "N-xxxx antal" pr. linje i en fil i scratchpad →
+   `node scripts/tjek-nyt.mjs <fil>` i `cts-web`. Script ændrer intet; viser *mangler på web*, *på web men ikke i arket*, *antal forskelligt / UDSOLGT*.
+   Ingen forskelle → sig det i én linje og fortsæt med dagens opgave. Forskelle → fortæl Thomas og foreslå rettelsen.
+   (Køb lavet i appen går direkte i arket – derfor tjekket ved start.)
+3. **Fast fremgangsmåde for rettelsen:** nyt sæt → nyt objekt i `src/data/nyt.ts` (navn/år/tema/undertema/antal fra arket, dele fra Rebrickable API,
+   `gwp` = Brickset "Gift with Purchase", `reward` = "Insiders Reward", `gwpMonth` "ÅÅÅÅ-MM" = købsdato for gaver); nyt tema → cirkel i `themes` i `lego.ts`.
+   Salg → ret `stock`. **Udsolgt (0):** Thomas vælger første gang, om sættet vises som udsolgt eller fjernes – skriv valget her.
+   Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
 1. **Fotos af kasserne** til de nye sæt (Thomas tager dem i appen → Drive `CTS/Lager/Nyt LEGO/<lagernr>/`) → galleri på siderne.
 2. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
-3. Evt. ny tekst øverst på LEGO-siden (nu både nye og brugte sæt). Antal på lager automatisk fra arket (senere).
+3. Evt. ny tekst øverst på LEGO-siden (nu både nye og brugte sæt). 
 4. Retro Design-siden, CTS-mail, egne tema-fotos, Copenhagen Services, eget domæne, webshop (se plan).
 
 ## Plan (langsigtet, uændret)
