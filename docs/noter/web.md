@@ -1,8 +1,10 @@
 # Område: CTS Web (hjemmeside)
 
-Status pr. 27-11-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `a068662` (27-11) grøn.
-Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **54 nye, forseglede sæt** (lagernumre N-sætnr) uden pris og fotos, lagt ud 27-11.
-Testet her før udgivelse (build 146 sider, ingen sidefejl, skærmbilleder). Thomas har set LEGO-siden live 27-11 ("alt opdateret").
+Status pr. 30-11-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `f611325` (30-11) grøn.
+Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **59 nye, forseglede sæt** (lagernumre N-sætnr) uden pris; søgefelt på LEGO-siden (29-11).
+**Fotos (30-11):** de 6 Speed Champions-sæt (76924, 77253, 77255, 77256, 77257, 77259) har galleri – kassens forside + bagside. Øvrige nye sæt: ingen fotos endnu.
+**Swipe (30-11):** swipe på det store billede skifter foto (alle sæt). ✅ Testet af Thomas på iPhone live.
+77257 McLaren W1: dele rettet 294 → **287** (står på kassen; Rebrickable sagde 294).
 
 ## Regler for webarbejdet (Thomas 20-11)
 - **Byg intet før Thomas har sagt ja. Læg intet ud (push til `main`) før Thomas har sagt "læg det ud".** Arbejd på arbejdsgrenen indtil da.
@@ -50,6 +52,10 @@ Testet her før udgivelse (build 146 sider, ingen sidefejl, skærmbilleder). Tho
   1600 px + miniature 240 px, EXIF fjernet (PIL `exif_transpose`); objekt i `sets` + `set`/`photo` på temaet; kopiér `src/pages/lego/75135.astro` og `de/lego/75135.astro`
   med nyt nummer; `npm run build`; Playwright-skærmbilleder pc + iPhone; push arbejdsgren → "læg det ud" → push til `main`.
   Billeder: `public/img/lego/75135/`, `public/img/lego/3845/`, `public/img/lego/themes/`, `public/img/retro/`.
+- **Fotos til nye sæt (fast måde, 30-11):** Thomas tager fotos i appen → Drive `CTS/Lager/Nyt LEGO/<lagernr>/<lagernr>.NN.jpg` (mappe-id `1aIckVJW8-O4KfkJ1SgoJWLf8c5E6CX3y`).
+  Claude henter (hjælpe-agent, laver også oversigtsbillede) → viser Thomas → tjekker nr./dele på kassen mod `nyt.ts` → **kassens forside altid først** (Thomas 30-11),
+  så bagside → `public/img/lego/<sætnr>/01.jpg, 02.jpg` + `t-01/t-02` (1600/240 px, EXIF væk) → én linje pr. sæt i `src/data/nyt-fotos.ts` (bredde/højde) → build → skærmbilleder.
+  Appens rækkefølge (.01/.02) er ikke altid forside først – tjek hver gang.
 - **Nye sæt (27-11):** data genereret i `src/data/nyt.ts` (fra arket "Nyt LEGO lager": Rebrickable navn/år/dele, Brickset tema, antal = købt) → lægges ind i `sets`
   i `lego.ts`; sider via `src/pages/lego/[no].astro` + `de/lego/[no].astro`; temaside `LegoTheme.astro` + `lego/theme/[slug].astro`. Antal på lager: se "Rutine" nedenfor.
 - `cts-web` har sin egen korte kopi af disse noter (`CLAUDE.md` + `docs/noter/web.md`).
@@ -67,7 +73,7 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de nye sæt (Thomas tager dem i appen → Drive `CTS/Lager/Nyt LEGO/<lagernr>/`) → galleri på siderne.
+1. **Fotos af kasserne** til de øvrige nye sæt (Speed Champions er færdige) → Thomas tager dem i appen → galleri (fast måde ovenfor).
 2. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
 3. Evt. ny tekst øverst på LEGO-siden (nu både nye og brugte sæt). 
 4. Retro Design-siden, CTS-mail, egne tema-fotos, Copenhagen Services, eget domæne, webshop (se plan).
