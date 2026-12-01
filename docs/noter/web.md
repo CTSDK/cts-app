@@ -1,8 +1,11 @@
 # Område: CTS Web (hjemmeside)
 
-Status pr. 30-11-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `f611325` (30-11) grøn.
-Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **59 nye, forseglede sæt** (lagernumre N-sætnr) uden pris; søgefelt på LEGO-siden (29-11).
-**Fotos (30-11):** de 6 Speed Champions-sæt (76924, 77253, 77255, 77256, 77257, 77259) har galleri – kassens forside + bagside. Øvrige nye sæt: ingen fotos endnu.
+Status pr. 01-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `4e3628e` (01-12) grøn.
+Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **66 nye, forseglede sæt** (lagernumre N-sætnr) uden pris; søgefelt på LEGO-siden (29-11).
+Tjek-nyt 01-12: arket og web ens (66/66) efter at 7 sæt blev tilføjet (30724, 76424, 76451 – BR-mærker; 76917, 76920, 76934, 76935 – egen samling).
+**Fotos – 22 nye sæt har galleri** (kassens forside + bagside): 30-11 Speed Champions 76924, 77253, 77255, 77256, 77257, 77259;
+01-12 76451, 76424, 30724, 76934, 76920, 76935, 76917, 6671142, 6671145, 40918, 40914, 76467, 40789, 40912, 40916, 21348 (3 fotos; Thomas' 4. foto meget uskarpt – ikke brugt).
+Dele rettet efter kassen 01-12: 76451 640 → 639, 21348 3747 → 3745, 6671142 → 150, 6671145 → 135. Øvrige 44 nye sæt: ingen fotos endnu.
 **Swipe (30-11):** swipe på det store billede skifter foto (alle sæt). ✅ Testet af Thomas på iPhone live.
 77257 McLaren W1: dele rettet 294 → **287** (står på kassen; Rebrickable sagde 294).
 
@@ -73,7 +76,7 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige nye sæt (Speed Champions er færdige) → Thomas tager dem i appen → galleri (fast måde ovenfor).
+1. **Fotos af kasserne** til de øvrige 44 nye sæt → Thomas tager dem i appen → galleri (fast måde ovenfor; hjælpe-agent henter fra Drive, laver 01/02 + oversigt, tjekker nr./dele på kassen).
 2. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
 3. Evt. ny tekst øverst på LEGO-siden (nu både nye og brugte sæt). 
 4. Retro Design-siden, CTS-mail, egne tema-fotos, Copenhagen Services, eget domæne, webshop (se plan).

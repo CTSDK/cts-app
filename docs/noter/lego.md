@@ -1,14 +1,14 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 28-11-2026: app **v30** + maskinrum **2.6.2** (✅ indkopieret hos Thomas 28-11; Nyt LEGO – se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Status pr. 01-12-2026: app **v33** (lagt ud 01-12; Thomas så først v32 pga. telefonens cache) + maskinrum **2.6.6** (✅ indkopieret hos Thomas 01-12; Nyt LEGO – se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 ## Arkitektur
 - **App:** statisk webapp i roden (`index.html`, `css/`, `js/`) på GitHub Pages: https://ctsdk.github.io/cts-app/ (testtilstand `?mock=1`).
   Hjemmeskærms-app på iPhone (iOS 27.2). ✅ Også installeret og testet 20-11 på **iPad** (Safari → Føj til hjemmeskærm) og **computer**
   (ASUS, Chrome/Edge → Installér): virker uden ny kode; første åbning på ny enhed skal hente alt, før Lager virker. Bredt layout ikke nødvendigt
   (Thomas 20-11). Find computer-appen igen (ikke tjekket – Googles hjælpeside kunne ikke åbnes): Windows-knap → skriv CTS, eller chrome://apps; højreklik på ikonet → Fastgør til proceslinjen. Fotos tages kun med telefonen; computeren bruges til almindeligt arbejde. Offline: service worker (`sw.js`), lokal kopi + udbakke i IndexedDB (`js/lokal.js`, `js/data.js`).
-  Cache-version i `sw.js` og `?v=` i index.html hæves ved hver app-ændring (nu **v29**, lagt ud 22-11; versionen står nederst under Mere). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
-- **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.6.2** ✅ hos Thomas 28-11; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
+  Cache-version i `sw.js` og `?v=` i index.html hæves ved hver app-ændring (nu **v33**, lagt ud 01-12; versionen står nederst under Mere). **Mangel:** listen `FILER` i `sw.js` peger stadig på `?v=30` – ret til aktuel version ved næste udlægning (filerne hentes alligevel, når der er net). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket – Thomas ventede, så kom v33). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
+- **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.6.6** ✅ hos Thomas 01-12; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
@@ -23,7 +23,8 @@ Status pr. 28-11-2026: app **v30** + maskinrum **2.6.2** (✅ indkopieret hos Th
   Skriv formler mens arket er `en_US` (`medEngelsk_`); SUMIFS udvider ikke i ARRAYFORMULA (brug MAP+SUMIFS); LET-navne må ikke ligne celler;
   tekst som "7236-2" skrives med apostrof (`tekst_`).
 - **Tests:** `node tests/beregn.test.js`, `tests/listing.test.js`, `tests/sortering.test.js`, `tests/fragtbilag.test.js`; Playwright (server: `python3 -m http.server 8765`):
-  `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/pm-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne).
+  `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/pm-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne), `tests/nyt-e2e.js` (Nyt LEGO, mock).
+  **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data). Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
   Kendt: `tests/retro.test.js` fejler på en forældet versionskontrol ("VERSION 2.4.x", linje 68) – ikke en fejl i koden; ret testen, når der er tid.
 
 ## Regnearket cts-app
@@ -141,7 +142,8 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   J Stykpris og K Linjebeløb (**kun betalt i kroner**), L Fragt (andel), M Cashback, N Købspris i alt (=K+L−M+N(W)), O Købspris pr. stk (=N/I),
   P Insiderpoint **optjent**, Q Pointværdi optjent (=P×5/100), R Pris pr. stk efter optjente point (=(N−Q)/I), S Gave, T Bilagsnr, U Noter,
   **V Point brugt, W Betalt med point (DKK, =V×5/100)** (V/W fra 28-11, Thomas' ønske: to betalingsformer i hver sin kolonne). Række 1 har totaler.
-  Maskinrummet (2.6.2, `nytKoeb_`) skriver A–W for køb fra appen.
+  Maskinrummet (2.6.6, `nytKoeb_`) skriver A–W for køb fra appen, **mens arket står på en_US** (`medEngelsk_`, fra 2.6.5 – før gav W `#ERROR!` på det danske ark).
+  ✅ Testet mod det rigtige ark 01-12 (K098–K104): N, O og W har formler, ingen fejl.
 - **Fane "Nyt LEGO lager"** (én række pr. lagernummer, sorteret tema → sæt nr.): A Lagernr., B Sæt nr., C Navn, D Tema, E Undertema, F År, G Købt (SUMIF),
   H Solgt (COUNTIF i Salg 2026 på "N-xxx.*"), I På lager, J/K laveste/højeste købspris pr. stk, L Vejl. pris DKK, M Vejl. pris € (Brickset), N/O mål-salgspris (+30 %),
   P Anslået salgspris € (tom – Thomas), Q Udgår (Brickset), R Fotos (antal), S Noter/kilde. Formlerne skrives med `;` (arket er da_DK).
@@ -153,7 +155,9 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Skattemæssig behandling af point **ikke tjekket** – venter (Thomas 28-11); spørg revisor ved CVR. Thomas: point har værdi og er en del af økonomien. Mailtider er 1 time bagud → LEGO-ordrer kl. 23:xx hører til næste dag.
 - **Salg (først købt, først solgt):** appen sælger lagernummeret; maskinrummet vælger ældste købslinje med sæt tilbage og skriver SKU `N-21348.K015` i Salg.
   Salg 2026 E (indkøbspris) slår op i "Nyt LEGO køb" via linje-id; N (skattepligtigt) = "Ja" for N-. (Formlerne rettet direkte i arket 27-11 + i Code.gs formlerSalg_.)
-- **Indhold pr. 28-11:** 97 linjer, **160 sæt, 59 lagernumre**. Tilføjet 28-11 (til videresalg, Thomas): K093–K095 køb 260311 (T499812804, faktura 1242396252, B182:
+- **Indhold pr. 01-12:** 104 linjer, **171 sæt, 66 lagernumre**. Tilføjet 01-12 fra appen: K098–K100 betalt med BR-mærker (76451, 76424 0 kr; 30724 9,60 kr – butik LEGO.com/BR,
+  ingen ordre-/fakturanr.) og K101–K104 **egen samling** (Købsdato 250000, ingen butik, 0 kr): 76934 ×3, 76920, 76935 ×2, 76917 ×2. Cellerne W100–W102 rettet af Claude 01-12 (komma → semikolon).
+  Før 01-12: 97 linjer, 160 sæt, 59 lagernumre. Tilføjet 28-11 (til videresalg, Thomas): K093–K095 køb 260311 (T499812804, faktura 1242396252, B182:
   77092 Great Deku Tree, point-gave 40789 Flying Moon Car 2.500 point, GWP 40916; +1.600 point optjent) og K096–K097 køb 260707 (T501880732, faktura 1244279515,
   B183: 21350 Jaws ×2, GWP 40912; +2.080 point). Ingen cashback på dem. Nye lagernumre N-40916 (nyt tema Botanicals), N-21350, N-40789, N-40912, N-77092.
   Første indhold 27-11 (20.–27.11): LEGO.com 14 ordrer (35.689,31 kr, cashback 1.784,26 afventer – op til 12 uger),
@@ -167,7 +171,11 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
 - **App v30:** Lego-forsiden → **"Nyt LEGO – køb"** (dato, butik, ordre-/fakturanr., cashback %, point-faktor; linjer med sæt nr., antal, stykpris, gave) og
   **"Nyt LEGO – lager"** (antal på lager pr. lagernummer → tryk → fotos af kassen, gemmes i `CTS/Lager/Nyt LEGO/<lagernr>/<lagernr>.NN.jpg`).
   Registrér salg: skriv `N-21348` (samme lagernr må stå flere gange, højst antal på lager). Maskinrum-kald: `nytKoeb`, `nytFoto`, `nytLager`; hentAlt giver `nyt`.
-  Test: `tests/nyt-e2e.js` (mock) ✅. **Køb fra appen ikke testet mod det rigtige ark** – første gang: tjek at rækken får V/W og N=K+L−M+N(W).
+  Test: `tests/nyt-e2e.js` (mock) ✅.
+- **App v31–v33 (01-12, Thomas' ønsker):** stykpris **0** er tilladt (tomt felt = fejl); **notefelt pr. sæt** ved siden af Gave-knappen → skrives forrest i U Noter;
+  knap **"Eget LEGO – ingen købsdato (250000)"** → Købsdato 250000 (samme nummer som brugt eget LEGO), dato og butik låses, **ingen butik**.
+  Maskinrum 2.6.3–2.6.6 tilsvarende (2.6.3 havde en fejl – kommentar slugte en `throw` → "Cannot read properties of undefined (reading 'fundet')"; rettet i 2.6.4).
+  ✅ Alt testet hos Thomas mod rigtigt ark 01-12.
 - **Hjemmeside:** nye sæt i arket → websiden laves i samme opgave; ved hver samtale tjekkes arket mod web. Se web.md → "Rutine".
 - **Bilag:** konto 2020 "Varekøb – nye sæt fra butikker". Claude henter selv faktura-PDF'er fra CTS-Gmailen (Thomas videresender). Se okonomi.md.
 
