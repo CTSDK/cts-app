@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.6.3';
+var VERSION = '2.6.4';
 
 // ---------- Faner ----------
 var FANE = {
@@ -1984,7 +1984,7 @@ function nytKoeb_(d) {
     var nr = String(l.setnr).trim().replace(/-1$/, ''), antal = Math.round(Number(l.antal));
     if (!(antal >= 1)) throw fejl_('Sæt ' + nr + ': antal skal være mindst 1.');
     var gave = l.gave === true, styk = gave ? 0 : Number(l.styk);
-    if (!gave && (l.styk === '' || l.styk == null || !(styk >= 0)))   // 2.6.3: 0 kr tilladt throw fejl_('Sæt ' + nr + ' mangler stykpris (eller markér det som gave).');
+    if (!gave && (l.styk === '' || l.styk == null || !(styk >= 0))) throw fejl_('Sæt ' + nr + ' mangler stykpris (eller markér det som gave).');   // 2.6.4: 0 kr tilladt
     var o = db[nr] = db[nr] || slaaOp_(nr);
     if (!o.fundet) throw fejl_('Sæt ' + nr + ' findes ikke i DB – tilføj det først.');
     var belob = Math.round(styk * antal * 100) / 100;
