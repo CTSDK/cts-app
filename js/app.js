@@ -297,7 +297,7 @@
   // Ét lagernummer pr. sætnummer (N-21348). Købspris = faktura minus cashback. Gaver (GWP) 0 kr.
   var NYT_KLADDE = 'cts.nytlego2';
   var nyt = null, nytTimer = new WeakMap();
-  function nytTomLinje() { return { setnr: '', antal: '1', styk: '', gave: false, opslag: null }; }
+  function nytTomLinje() { return { setnr: '', antal: '1', styk: '', gave: false, note: '', opslag: null }; }
   function nytGemKladde() { try { localStorage.setItem(NYT_KLADDE, JSON.stringify(nyt)); } catch (e) { /* ignorer */ } }
   function visNyt() {
     if (!nyt) { try { nyt = JSON.parse(localStorage.getItem(NYT_KLADDE)); } catch (e) { nyt = null; } }
@@ -337,7 +337,8 @@
         '<input inputmode="numeric" autocomplete="off" placeholder="Antal" aria-label="Antal" data-a value="' + esc(ln.antal) + '">' +
         '<input inputmode="decimal" autocomplete="off" placeholder="Stykpris kr" aria-label="Stykpris i kroner" data-f value="' + esc(ln.styk) + '"' + (ln.gave ? ' disabled' : '') + '>' +
       '</div>' +
-      '<label class="chip"><input type="checkbox" data-g' + (ln.gave ? ' checked' : '') + '><span>Gave (GWP) – 0 kr</span></label>';
+      '<div class="nyt-ekstra"><label class="chip"><input type="checkbox" data-g' + (ln.gave ? ' checked' : '') + '><span>Gave (GWP) – 0 kr</span></label>' +
+      '<input autocomplete="off" placeholder="Note (fx hvor sættet er fra)" aria-label="Note til sættet" data-n value="' + esc(ln.note || '') + '"></div>';
     var inp = d.querySelector('input'), navn = d.querySelector('.navn'), f = d.querySelector('[data-f]');
     navnEl.set(ln, navn);
     visNavn(navn, ln);
@@ -347,6 +348,7 @@
     });
     d.querySelector('[data-a]').addEventListener('input', function () { ln.antal = this.value; nytGemKladde(); nytSum(); });
     f.addEventListener('input', function () { ln.styk = f.value; nytGemKladde(); nytSum(); });
+    d.querySelector('[data-n]').addEventListener('input', function () { ln.note = this.value; nytGemKladde(); });
     d.querySelector('[data-g]').addEventListener('change', function () {
       ln.gave = this.checked; f.disabled = ln.gave; if (ln.gave) { ln.styk = ''; f.value = ''; }
       nytGemKladde(); nytSum();
@@ -388,7 +390,7 @@
       await Data.tilfoej('nytKoeb', {
         id: nyt.id, dato: dato, butik: butik, ordrenr: String(nyt.ordre || '').trim(), fakturanr: String(nyt.faktura || '').trim(),
         cashbackPct: nytPct(), pointFaktor: Number(nyt.point) || 0,
-        linjer: saet.map(function (l) { return { setnr: l.setnr, antal: nytAntal(l), gave: !!l.gave, styk: l.gave ? 0 : B.tal(l.styk) }; })
+        linjer: saet.map(function (l) { return { setnr: l.setnr, antal: nytAntal(l), gave: !!l.gave, styk: l.gave ? 0 : B.tal(l.styk), note: String(l.note || '').trim() }; })
       }, { navne: saet.map(function (l) { return l.opslag && l.opslag.navn; }), temaer: saet.map(function (l) { return l.opslag && l.opslag.tema; }) });
       nyt = null; localStorage.removeItem(NYT_KLADDE);
       gaa('nytlager');

@@ -1988,7 +1988,9 @@ function nytKoeb_(d) {
     var o = db[nr] = db[nr] || slaaOp_(nr);
     if (!o.fundet) throw fejl_('Sæt ' + nr + ' findes ikke i DB – tilføj det først.');
     var belob = Math.round(styk * antal * 100) / 100;
-    return { nr: nr, antal: antal, styk: styk, belob: belob, gave: gave, cb: Math.round(belob * pct) / 100 };
+    var egen = String(l.note || '').trim().replace(/\s+/g, ' ').slice(0, 300);   // 2.6.3: egen note pr. sæt
+    if (egen && !/[.!?]$/.test(egen)) egen += '.';
+    return { nr: nr, antal: antal, styk: styk, belob: belob, gave: gave, cb: Math.round(belob * pct) / 100, egen: egen };
   });
   var kSh = ark_(NK_FANE), eks = nytKoebRaekker_();
   var naeste = eks.reduce(function (m, r) { return Math.max(m, Number(r.id.slice(1))); }, 0) + 1;
@@ -2000,7 +2002,7 @@ function nytKoeb_(d) {
     return ['K' + ('00' + (naeste + j)).slice(-3), Number(dato), butik, /^\d+$/.test(ordre) ? "'" + ordre : ordre, /^0/.test(faktura) ? "'" + faktura : faktura,
       'N-' + l.nr, /^\d+$/.test(l.nr) ? Number(l.nr) : l.nr, db[l.nr].navn, l.antal, l.styk, l.belob, '', l.cb || '',
       '=K' + r + '+L' + r + '-M' + r + '+N(W' + r + ')', '=N' + r + '/I' + r, pts, pts === '' ? '' : '=P' + r + '*5/100', pts === '' ? '' : '=(N' + r + '-Q' + r + ')/I' + r,
-      l.gave ? 'Ja' : 'Nej', '', (l.gave ? 'Gave til ' + (ordre || butik) + '. ' : '') + note,
+      l.gave ? 'Ja' : 'Nej', '', (/^[=+\-@]/.test(l.egen) ? "'" : '') + (l.egen ? l.egen + ' ' : '') + (l.gave ? 'Gave til ' + (ordre || butik) + '. ' : '') + note,
       '', '=IF(V' + r + '="","",V' + r + '*5/100)'];
   });
   kSh.getRange(r0, 1, n, NK.PBETALT).setValues(rows);
