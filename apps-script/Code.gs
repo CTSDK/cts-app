@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.6.5';
+var VERSION = '2.6.6';
 
 // ---------- Faner ----------
 var FANE = {
@@ -1972,7 +1972,7 @@ function nytKoeb_(d) {
   var dato = String(d.dato || '');
   if (!/^\d{6}$/.test(dato)) throw fejl_('Købsdato skal være ÅÅMMDD.');
   var butik = String(d.butik || '').trim(), ordre = String(d.ordrenr || '').trim(), faktura = String(d.fakturanr || '').trim();
-  if (!butik) throw fejl_('Skriv hvilken butik.');
+  if (!butik && dato !== PRIVAT_BATCH) throw fejl_('Skriv hvilken butik.');   // 2.6.6: egen samling (250000) uden butik
   var pct = Number(d.cashbackPct); if (!(pct >= 0 && pct < 100)) pct = 0;
   var faktor = [1, 2, 4].indexOf(Number(d.pointFaktor)) >= 0 ? Number(d.pointFaktor) : 0;
   var linjer = (d.linjer || []).filter(function (l) { return String(l.setnr || '').trim(); });

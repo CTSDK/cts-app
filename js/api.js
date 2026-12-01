@@ -111,7 +111,7 @@
       nytKoeb: function (d) {
         var s = laes(); s.nk = s.nk || []; s.nytIds = s.nytIds || [];
         if (d.id && s.nytIds.indexOf(d.id) >= 0) return { lager: nytLager(s), gentaget: true };
-        if (!String(d.butik || '').trim()) throw srv('Skriv hvilken butik.');
+        if (!String(d.butik || '').trim() && String(d.dato) !== '250000') throw srv('Skriv hvilken butik.');
         var pct = Number(d.cashbackPct) || 0, ekstra = laes().db || {};
         var linjer = (d.linjer || []).filter(function (l) { return String(l.setnr || '').trim(); });
         if (!linjer.length) throw srv('Tilføj mindst ét sæt.');
