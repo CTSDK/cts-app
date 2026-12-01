@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.6.4';
+var VERSION = '2.6.5';
 
 // ---------- Faner ----------
 var FANE = {
@@ -2005,7 +2005,8 @@ function nytKoeb_(d) {
       l.gave ? 'Ja' : 'Nej', '', (/^[=+\-@]/.test(l.egen) ? "'" : '') + (l.egen ? l.egen + ' ' : '') + (l.gave ? 'Gave til ' + (ordre || butik) + '. ' : '') + note,
       '', '=IF(V' + r + '="","",V' + r + '*5/100)'];
   });
-  kSh.getRange(r0, 1, n, NK.PBETALT).setValues(rows);
+  // 2.6.5: formlerne har komma → skrives mens arket står på engelsk (ellers #ERROR! i W på et dansk ark)
+  medEngelsk_(SpreadsheetApp.getActive(), function () { kSh.getRange(r0, 1, n, NK.PBETALT).setValues(rows); });
   kSh.getRange(r0, NK.DATO, n, 1).setNumberFormat('0');
   kSh.getRange(r0, NK.SETNR, n, 1).setNumberFormat('0');
   kSh.getRange(r0, NK.STYK, n, 6).setNumberFormat('#,##0.00');
