@@ -317,6 +317,8 @@ body.laast { overflow: hidden; }
 .nyt-linje { grid-template-columns: 1fr auto; }
 .nyt-linje .nyt-priser { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .nyt-linje .nyt-priser input { min-height: 44px; font-family: inherit; }
+.n-eget { margin: 4px 0 12px; }
 .nyt-linje .nyt-ekstra { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; }
 .nyt-linje .nyt-ekstra input[data-n] { min-height: 44px; min-width: 0; font-family: inherit; }
 .nyt-kort { text-align: left; border: 0; width: 100%; cursor: pointer; font: inherit; color: inherit; }
+#n-dato:disabled { opacity: .45; }

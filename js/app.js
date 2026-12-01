@@ -304,11 +304,14 @@
     if (!nyt) nyt = { iso: iDag(), butik: 'LEGO.com', ordre: '', faktura: '', cb: '5', point: '0', linjer: [nytTomLinje()], id: '' };
     $('n-dato').value = nyt.iso; $('n-butik').value = nyt.butik; $('n-ordre').value = nyt.ordre; $('n-faktura').value = nyt.faktura;
     $('n-cb').value = nyt.cb; $('n-point').value = nyt.point;
+    $('n-eget').checked = !!nyt.eget; $('n-dato').disabled = !!nyt.eget;
     $('n-fejl').textContent = '';
     tegnNyt();
   }
   [['n-dato', 'iso', 'change'], ['n-butik', 'butik', 'input'], ['n-ordre', 'ordre', 'input'], ['n-faktura', 'faktura', 'input'], ['n-cb', 'cb', 'input'], ['n-point', 'point', 'change']]
     .forEach(function (x) { $(x[0]).addEventListener(x[2], function () { nyt[x[1]] = this.value; nytGemKladde(); nytSum(); }); });
+  // Eget LEGO uden købsdato → samme nummer som det brugte eget LEGO (250000)
+  $('n-eget').addEventListener('change', function () { nyt.eget = this.checked; $('n-dato').disabled = nyt.eget; nytGemKladde(); });
   $('n-tilfoej').addEventListener('click', function () {
     var ln = nytTomLinje(); nyt.linjer.push(ln); nytGemKladde();
     var el = nytLavLinje(ln); $('n-linjer').appendChild(el); el.querySelector('input').focus();
@@ -369,9 +372,9 @@
   }
   $('n-gem').addEventListener('click', async function () {
     var fe = $('n-fejl'); fe.textContent = '';
-    var dato = B.batchId(nyt.iso), butik = String(nyt.butik || '').trim();
+    var dato = nyt.eget ? '250000' : B.batchId(nyt.iso), butik = String(nyt.butik || '').trim();
     var saet = nyt.linjer.filter(function (l) { return l.setnr; });
-    if (!dato) { fe.textContent = 'Vælg købsdato.'; return; }
+    if (!dato) { fe.textContent = 'Vælg købsdato (eller markér Eget LEGO – ingen købsdato).'; return; }
     if (!butik) { fe.textContent = 'Skriv hvilken butik.'; return; }
     if (!saet.length) { fe.textContent = 'Tilføj mindst ét sæt.'; return; }
     var knap = this; knap.disabled = true;
