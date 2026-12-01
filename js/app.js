@@ -380,8 +380,8 @@
     if (ukendt.length) { fe.textContent = 'Ret disse sætnumre (findes ikke i DB eller opslag fejlede): ' + ukendt.map(function (l) { return l.setnr; }).join(', '); return; }
     var udenAntal = saet.filter(function (l) { return !nytAntal(l); });
     if (udenAntal.length) { fe.textContent = 'Skriv antal for: ' + udenAntal.map(function (l) { return l.setnr; }).join(', '); return; }
-    var udenPris = saet.filter(function (l) { return !l.gave && !(B.tal(l.styk) > 0); });
-    if (udenPris.length) { fe.textContent = 'Skriv stykpris (eller markér som gave) for: ' + udenPris.map(function (l) { return l.setnr; }).join(', '); return; }
+    var udenPris = saet.filter(function (l) { return !l.gave && !(B.tal(l.styk) >= 0); });   // 0 kr er tilladt (fx sæt betalt med BR-mærker)
+    if (udenPris.length) { fe.textContent = 'Skriv stykpris (0 er tilladt) for: ' + udenPris.map(function (l) { return l.setnr; }).join(', '); return; }
     if (!nyt.id) { nyt.id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); nytGemKladde(); }
     knap.disabled = true;
     try {

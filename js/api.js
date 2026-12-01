@@ -118,7 +118,7 @@
         linjer.forEach(function (l) {
           var nr = String(l.setnr).trim(), gave = l.gave === true, styk = gave ? 0 : Number(l.styk), antal = Math.round(Number(l.antal));
           if (!(antal >= 1)) throw srv('Sæt ' + nr + ': antal skal være mindst 1.');
-          if (!gave && !(styk > 0)) throw srv('Sæt ' + nr + ' mangler stykpris (eller markér det som gave).');
+          if (!gave && (l.styk === '' || l.styk == null || !(styk >= 0))) throw srv('Sæt ' + nr + ' mangler stykpris (eller markér det som gave).');
           var db = DB[nr] || ekstra[nr]; if (!db) throw srv('Sæt ' + nr + ' findes ikke i DB – tilføj det først.');
           var belob = Math.round(styk * antal * 100) / 100, cb = Math.round(belob * pct) / 100;
           s.nk.push({ id: 'K' + ('00' + (s.nk.length + 1)).slice(-3), dato: d.dato, butik: d.butik, lagernr: 'N-' + nr, setnr: nr, navn: db[0], tema: db[1], antal: antal, prStk: Math.round((belob - cb) / antal * 100) / 100 });
