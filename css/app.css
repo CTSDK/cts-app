@@ -96,6 +96,10 @@ h3 { margin: 8px 0 0; font-size: 15px; }
 /* Side 2 */
 .opsummering { display: flex; justify-content: space-between; font-size: 14px; color: var(--daempet); }
 .opsummering b { color: var(--tekst); font-family: var(--mono); }
+.nl-mangler { width: 100%; margin: 10px 0 4px; padding: 10px 12px; border: 1px solid var(--kant, #ccc); border-radius: 10px; background: var(--kort); color: var(--tekst); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.nl-mangler b { font-family: var(--mono); }
+.nl-mangler.til { background: var(--navy); border-color: var(--navy); color: #fff; }
+.nl-mangler:disabled { cursor: default; color: var(--daempet); }
 .liste { display: flex; flex-direction: column; gap: 8px; }
 .post { background: var(--kort); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
 .post-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }

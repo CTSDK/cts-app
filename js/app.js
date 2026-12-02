@@ -408,9 +408,19 @@
   // Lager: ét kort pr. lagernummer → fotos af kassen
   function visNytLager() {
     var q = $('nl-find').value.trim().toLowerCase(), alle = Data.nyt();
-    var vis = alle.filter(function (r) { return !q || (r.lagernr + ' ' + r.navn + ' ' + r.tema).toLowerCase().indexOf(q) >= 0; });
+    // Sæt på lager uden fotos af kassen (tryk på tælleren → vis kun dem)
+    var udenFoto = function (r) { return r.paaLager > 0 && !((r.fotos || 0) + (r.ventendeFotos || 0)); };
+    var mangler = alle.filter(udenFoto).length;
+    if (!mangler) nlKunUdenFoto = false;
+    var vis = alle.filter(function (r) { return (!q || (r.lagernr + ' ' + r.navn + ' ' + r.tema).toLowerCase().indexOf(q) >= 0) && (!nlKunUdenFoto || udenFoto(r)); });
     var stk = alle.reduce(function (a, r) { return a + Math.max(0, r.paaLager); }, 0);
     $('nl-sum').innerHTML = '<span><b>' + alle.length + '</b> lagernumre</span><span><b>' + stk + '</b> sæt på lager</span>';
+    var mk = $('nl-mangler');
+    mk.hidden = !alle.length;
+    mk.classList.toggle('til', nlKunUdenFoto);
+    mk.innerHTML = mangler ? (nlKunUdenFoto ? 'Viser kun de <b>' + mangler + '</b> sæt uden fotos · tryk for at vise alle'
+      : '<b>' + mangler + '</b> sæt mangler fotos · tryk for at se dem') : 'Alle sæt på lager har fotos ✓';
+    mk.disabled = !mangler;
     var c = $('nl-liste'); c.innerHTML = '';
     if (!alle.length) { c.innerHTML = '<p class="hjaelp">Ingen nye sæt endnu. Opret et køb under "Nyt LEGO – køb".</p>'; return; }
     var tema = null;
@@ -426,6 +436,8 @@
     });
   }
   $('nl-find').addEventListener('input', visNytLager);
+  var nlKunUdenFoto = false;
+  $('nl-mangler').addEventListener('click', function () { nlKunUdenFoto = !nlKunUdenFoto; visNytLager(); });
   var nf = { lagernr: null };
   function aabnNytFoto(lagernr) { nf.lagernr = lagernr; gaa('nytfoto'); }
   function visNytFoto() {
