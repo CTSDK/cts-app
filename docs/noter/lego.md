@@ -1,13 +1,13 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 01-12-2026: app **v33** (lagt ud 01-12; Thomas så først v32 pga. telefonens cache) + maskinrum **2.6.6** (✅ indkopieret hos Thomas 01-12; Nyt LEGO – se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Status pr. 02-12-2026: app **v34** (lagt ud 02-12, GitHub-udgivelse grøn; ikke bekræftet på Thomas' telefon endnu) + maskinrum **2.6.6** (✅ indkopieret hos Thomas 01-12; Nyt LEGO – se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 ## Arkitektur
 - **App:** statisk webapp i roden (`index.html`, `css/`, `js/`) på GitHub Pages: https://ctsdk.github.io/cts-app/ (testtilstand `?mock=1`).
   Hjemmeskærms-app på iPhone (iOS 27.2). ✅ Også installeret og testet 20-11 på **iPad** (Safari → Føj til hjemmeskærm) og **computer**
   (ASUS, Chrome/Edge → Installér): virker uden ny kode; første åbning på ny enhed skal hente alt, før Lager virker. Bredt layout ikke nødvendigt
   (Thomas 20-11). Find computer-appen igen (ikke tjekket – Googles hjælpeside kunne ikke åbnes): Windows-knap → skriv CTS, eller chrome://apps; højreklik på ikonet → Fastgør til proceslinjen. Fotos tages kun med telefonen; computeren bruges til almindeligt arbejde. Offline: service worker (`sw.js`), lokal kopi + udbakke i IndexedDB (`js/lokal.js`, `js/data.js`).
-  Cache-version i `sw.js` og `?v=` i index.html hæves ved hver app-ændring (nu **v33**, lagt ud 01-12; versionen står nederst under Mere). **Mangel:** listen `FILER` i `sw.js` peger stadig på `?v=30` – ret til aktuel version ved næste udlægning (filerne hentes alligevel, når der er net). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket – Thomas ventede, så kom v33). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
+  Cache-version i `sw.js` (CACHE + listen FILER) og `?v=` i index.html hæves ved hver app-ændring (nu **v34**, lagt ud 02-12; versionen står nederst under Mere). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
 - **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.6.6** ✅ hos Thomas 01-12; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
@@ -176,6 +176,10 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   knap **"Eget LEGO – ingen købsdato (250000)"** → Købsdato 250000 (samme nummer som brugt eget LEGO), dato og butik låses, **ingen butik**.
   Maskinrum 2.6.3–2.6.6 tilsvarende (2.6.3 havde en fejl – kommentar slugte en `throw` → "Cannot read properties of undefined (reading 'fundet')"; rettet i 2.6.4).
   ✅ Alt testet hos Thomas mod rigtigt ark 01-12.
+- **App v34 (02-12, Thomas' ønsker; testet i testtilstand `?mock=1`, ikke mod rigtigt ark):**
+  **Menubjælken:** "Nyt køb" åbner et valg: **Nyt brugt køb** (koeb1) / **Nyt LEGO-køb** (nyt). "Lager" åbner én side med fanerne **Brugt | Nyt LEGO**
+  (husker sidst brugte fane). Senere evt. fane "Alle" – kræver aftale om, hvad kortene viser (brugt: stand/eBay; nyt: antal/fotos).
+  **Nyt LEGO-lager:** linje "**X sæt mangler fotos** · tryk for at se dem" (sæt på lager uden fotos) → viser kun dem; tryk igen = alle.
 - **Hjemmeside:** nye sæt i arket → websiden laves i samme opgave; ved hver samtale tjekkes arket mod web. Se web.md → "Rutine".
 - **Bilag:** konto 2020 "Varekøb – nye sæt fra butikker". Claude henter selv faktura-PDF'er fra CTS-Gmailen (Thomas videresender). Se okonomi.md.
 

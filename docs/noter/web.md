@@ -1,13 +1,22 @@
 # Område: CTS Web (hjemmeside)
 
-Status pr. 01-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `4e3628e` (01-12) grøn.
-Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **66 nye, forseglede sæt** (lagernumre N-sætnr) uden pris; søgefelt på LEGO-siden (29-11).
-Tjek-nyt 01-12: arket og web ens (66/66) efter at 7 sæt blev tilføjet (30724, 76424, 76451 – BR-mærker; 76917, 76920, 76934, 76935 – egen samling).
-**Fotos – 22 nye sæt har galleri** (kassens forside + bagside): 30-11 Speed Champions 76924, 77253, 77255, 77256, 77257, 77259;
-01-12 76451, 76424, 30724, 76934, 76920, 76935, 76917, 6671142, 6671145, 40918, 40914, 76467, 40789, 40912, 40916, 21348 (3 fotos; Thomas' 4. foto meget uskarpt – ikke brugt).
-Dele rettet efter kassen 01-12: 76451 640 → 639, 21348 3747 → 3745, 6671142 → 150, 6671145 → 135. Øvrige 44 nye sæt: ingen fotos endnu.
-**Swipe (30-11):** swipe på det store billede skifter foto (alle sæt). ✅ Testet af Thomas på iPhone live.
-77257 McLaren W1: dele rettet 294 → **287** (står på kassen; Rebrickable sagde 294).
+Status pr. 02-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `9280108` (02-12) grøn.
+Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **66 nye, forseglede sæt** (lagernumre N-sætnr) uden pris.
+Tjek-nyt 02-12: arket og web ens (66/66).
+**Fotos – 28 nye sæt har galleri:** 30-11 Speed Champions 76924, 77253, 77255, 77256, 77257, 77259; 01-12 76451, 76424, 30724, 76934, 76920, 76935, 76917,
+6671142, 6671145, 40918, 40914, 76467, 40789, 40912, 40916, 21348 (3 fotos); **02-12** 77117 (2), 10351 (4), 75373 (3), 10367 (4), 75412 (4), 75400 (4).
+Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). Øvrige 38 nye sæt: ingen fotos endnu.
+Dele rettet efter kassen: 76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135, 77257 → 287, **10367 → 1201** (02-12). 75373: dele står ikke på kassen (110 fra Rebrickable).
+
+**Lagt ud 02-12 (Thomas sagde "læg det ud"; testet med Playwright pc + iPhone, Thomas har set det live og siger det virker):**
+- **Galleri:** pile ‹ › på det store billede **kun på pc** (mus) + piletasterne; telefon/tablet: swipe som før.
+- **Temasider:** kassens forside (t-01) i højre side af hvert kort (kun sæt med fotos) + **søgefelt** (nr., navn, undertema).
+- **Sætside:** linje under stien "‹ forrige sæt · 3 of 4 · Tema · næste sæt ›" (rundt fra sidste til første; samme rækkefølge som temasiden; kun navne på pc;
+  ikke på sæt, der er alene i temaet). Thomas så én gang pilene forsvinde på sidste Harry Potter-sæt – kunne ikke genskabes (alle 14 HP/SC-sider ok); Thomas: "glitch".
+- **LEGO-siden:** undertitel "SEALED, RETIRED & COMPLETE SETS" (DE "Versiegelte, ausgelaufene & vollständige Sets"); tekst: "Factory-sealed sets and used,
+  complete sets – many of them retired. Every used set is sorted and checked…"; forsiden: "Sealed, retired & complete sets – used sets checked piece by piece."
+- **Temaer i alfabetisk rækkefølge** (efter navnet på sidens sprog, ™ ignoreres; "The Legend of Zelda" under T). Temaet **Ninja slettet** (tomt, forvekslet med Ninjago).
+- **Tema-fotos:** Sonic (Thomas' foto, Sonic i ringen) og Icons (Balrog 10367, valgt af Thomas frem for Sherlock). Filer `public/img/lego/themes/sonic.jpg`, `icons.jpg` (480 px).
 
 ## Regler for webarbejdet (Thomas 20-11)
 - **Byg intet før Thomas har sagt ja. Læg intet ud (push til `main`) før Thomas har sagt "læg det ud".** Arbejd på arbejdsgrenen indtil da.
@@ -28,10 +37,10 @@ Dele rettet efter kassen 01-12: 76451 640 → 639, 21348 3747 → 3745, 6671142 
   **Copenhagen Services** nederst. Runde billedvinduer med hvid "+"-knap:
   LEGO = Thomas' foto af **borg 375** (æskens forside), Retro = Thomas' **teak-lampe** (vinduet retoucheret til tapet), Services = marineblå + by-ikon.
   Retro-tekst: "Lamps, furniture and other Scandinavian classics." Ingen "Choose a department".
-- **LEGO-siden** (`/lego/`): grå boks "Themes" med 25 runde tema-cirkler. Mærket viser antal sæt ("1 SET" / "13 SETS"); 1 sæt → sættets side,
-  flere → **temaside** `/lego/theme/<slug>/` (kort med nr., navn, stand-mærke, pris). Foto-cirkler: Castle (375), Star Wars (Obi-Wan), Games (3845), Bionicle (70783);
+- **LEGO-siden** (`/lego/`): grå boks "Themes" med 28 runde tema-cirkler i alfabetisk rækkefølge. Mærket viser antal sæt ("1 SET" / "13 SETS"); 1 sæt → sættets side,
+  flere → **temaside** `/lego/theme/<slug>/` (kort med nr., navn, stand-mærke, pris). Foto-cirkler: Castle (375), Star Wars (Obi-Wan), Games (3845), Bionicle (70783), Sonic, Icons (Balrog);
   resten farve + forbogstaver. Tomme temaer nedtonet "Coming soon". Nye temaer 27-11: Ideas, Promotional, Icons, City, Speed Champions, Ninjago, DC Super Heroes,
-  Disney, Fortnite, Minecraft, Sonic, Seasonal, Technic, BrickHeadz. Teksten øverst siger stadig "Used, complete sets…" (Thomas spurgt 27-11, ikke ændret).
+  Disney, Fortnite, Minecraft, Sonic, Seasonal, Technic, BrickHeadz.
 - **Stand-mærke** på alle salgssider: "New, sealed" / "Neu & OVP" (sennep) eller "Used" / "Gebraucht". Nye sæt: "In stock – x copies", "Factory sealed – never opened",
   felterne Dele/Minifigurer skjules, når de ikke kendes. Tekst kun fakta (ingen opfundet salgstekst).
 - **Salgsside 75135 Obi-Wan's Jedi Interceptor** (`/lego/75135/`), opbygning som LEGO.com-produktside:
@@ -76,10 +85,11 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige 44 nye sæt → Thomas tager dem i appen → galleri (fast måde ovenfor; hjælpe-agent henter fra Drive, laver 01/02 + oversigt, tjekker nr./dele på kassen).
-2. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
-3. Evt. ny tekst øverst på LEGO-siden (nu både nye og brugte sæt). 
-4. Retro Design-siden, CTS-mail, egne tema-fotos, Copenhagen Services, eget domæne, webshop (se plan).
+1. **Fotos af kasserne** til de øvrige 38 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+   hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
+2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
+3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
+4. Retro Design-siden, CTS-mail, Copenhagen Services, eget domæne, webshop (se plan).
 
 ## Plan (langsigtet, uændret)
 - Katalog: LEGO + Retro fra arkene (kun offentlige kolonner – aldrig indkøbspris/noter). Fotos fra Drive kopieres til siden (Drive-fotos må ikke deles "alle med linket").

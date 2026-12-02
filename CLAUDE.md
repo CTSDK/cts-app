@@ -53,16 +53,18 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 01-12-2026)
-00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 104 linjer (K001–K104), **171 sæt, 66 lagernumre**. App **v33** + maskinrum **2.6.6** ✅ (01-12):
+## Næste (pr. 02-12-2026)
+00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 104 linjer (K001–K104), **171 sæt, 66 lagernumre**. App **v34** (02-12) + maskinrum **2.6.6** ✅ (01-12):
    stykpris 0, notefelt pr. sæt, "Eget LEGO – ingen købsdato (250000)" uden butik. Køb fra appen testet mod rigtigt ark ✅.
    Næste: Thomas videresender de **9 manglende LEGO.com-fakturaer** (ordrer i lego.md) → Claude laver bilag (konto 2020, **B184…**) og fylder Fakturanr.
    **Spørg Thomas:** skal 30724 (9,60 kr, BR-mærker) have bilag? Skal BR-mærker regnes som værdi (som insiderpoint)? Ikke aftalt.
    **Fejl at undersøge:** Udfør bilagsplan tilføjer ikke rækker i fanen Bilag (27-11 og 28-11) → bed om skærmbillede ved næste kørsel. Se okonomi.md.
    Cashback 1.784,26 kr afventer (op til 12 uger). Skat af insiderpoint: venter – revisor senere.
-   Småfejl i appen: `sw.js` FILER peger på `?v=30` – ret ved næste udlægning (se lego.md).
-0. **CTS Web:** live; 3 brugte sæt med pris + **66 nye sæt** uden pris; **22 nye sæt har fotos** (01-12: 16 sæt mere, lagt ud). Næste: fotos af de øvrige 44 nye sæt,
-   når Thomas har taget dem i appen. Husk start-rutinen (tjek-nyt). Se web.md.
+   **App v34 (lagt ud 02-12, kun testet i testtilstand):** Nyt køb → valg "Nyt brugt køb"/"Nyt LEGO-køb"; Lager → faner Brugt | Nyt LEGO;
+   "X sæt mangler fotos" i Nyt LEGO-lager. **Thomas tjekker** (Mere → App-version 34). Se lego.md.
+0. **CTS Web:** live; 3 brugte sæt med pris + **66 nye sæt** uden pris; **28 nye sæt har fotos** (02-12: 6 sæt mere). Lagt ud 02-12: pile på fotos (pc),
+   forrige/næste sæt i temaet, søgefelt på temasider, kassebillede i temakort, ny LEGO-tekst "Sealed, retired & complete sets", temaer alfabetisk,
+   Ninja slettet, tema-fotos Sonic + Icons. Næste: fotos af de øvrige 38 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
    App v25 (Lager: "Alle købsdatoer") ikke testet hos Thomas.
 2. **Playmobil (Retro):** Lot 1 afsluttet 22-11 (ikke på eBay endnu). Resten (8 sæt) → lot 2. Måden i appen skal laves om (spørg Thomas). Se retro.md.
@@ -72,8 +74,8 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 6. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr (okonomi.md); webshop (web.md).
 7. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
-## Status pr. 01-12-2026
-- ✅ **App v33** + **maskinrum 2.6.6** (01-12, indkopieret af Thomas). Nyt LEGO i appen testet mod rigtigt ark 01-12.
+## Status pr. 02-12-2026
+- ✅ **App v34** (lagt ud 02-12; v33-funktioner testet mod rigtigt ark 01-12, v34-menu/faner kun i testtilstand) + **maskinrum 2.6.6** (01-12, indkopieret af Thomas).
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Playmobil, Lego-sortering, Nyt LEGO.
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt. Brickset-sider kan læses via web-fetch-agent.
@@ -81,5 +83,5 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - ✅ Drive: `CTS/Indbakke til Claude` (flyttet/omdøbt 27-11, samme id). Claude kan selv hente bilag fra CTS-Gmailen og lægge dem i Drive.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ Bilagsnr: 2026 næste **B184**; 2025 næste B029.
-- ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). Fotos af 22 nye sæt + swipe; 66 nye sæt (lagt ud 01-12).
+- ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 66 nye sæt, 28 med fotos; pile/swipe, forrige/næste sæt, søgning (lagt ud 02-12, Thomas har set det).
 - ✅ Noter kopieres til Drive CTS/Noter hver nat. Gmail-forbindelse virker.
