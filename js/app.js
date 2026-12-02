@@ -69,10 +69,21 @@
     if (navn === 'rk1') visRk1();
     if (navn === 'pm') visPm();
   }
+  // Lager i menubjælken: åbner den lagerfane, man sidst brugte (Brugt / Nyt LEGO)
+  var sidsteLager = 'lager';
   document.addEventListener('click', function (e) {
     var g = e.target.closest('[data-gaa]');
-    if (g && !g.disabled) gaa(g.getAttribute('data-gaa'));
+    if (!g || g.disabled) return;
+    var maal = g.getAttribute('data-gaa');
+    if (maal === 'lagerfane') maal = sidsteLager;
+    if (maal === 'lager' || maal === 'nytlager') sidsteLager = maal;
+    $('koebvalg').hidden = true;
+    gaa(maal);
   });
+  // Nyt køb i menubjælken: vælg brugt køb eller nyt LEGO-køb
+  $('fb-koeb').addEventListener('click', function () { $('koebvalg').hidden = false; });
+  $('koebvalg-luk').addEventListener('click', function () { $('koebvalg').hidden = true; });
+  $('koebvalg').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
 
   // ================= Forside / forbindelse =================
   function tjekForbindelse() {
