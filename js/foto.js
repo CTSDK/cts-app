@@ -70,6 +70,16 @@
     });
   }
 
+  // Gemt foto fra Drive (data-URL) → råbillede til redigering (v35)
+  function dataTilRaa(dataUrl) {
+    return new Promise(function (ok, fejl) {
+      var img = new Image();
+      img.onload = function () { try { ok(tilLaerred(img, img.naturalWidth, img.naturalHeight, MAKS_KILDE)); } catch (e) { fejl(e); } };
+      img.onerror = function () { fejl(new Error('Fotoet kunne ikke læses.')); };
+      img.src = dataUrl;
+    });
+  }
+
   // Beskær råbilledet til {x,y,w,h} og lav færdig JPG (længste side maks. 3000 px)
   function beskaerTilJpg(raa, r) {
     r = r || { x: 0, y: 0, w: raa.width, h: raa.height };
@@ -89,5 +99,5 @@
     });
   }
 
-  rod.Foto = { startKamera: startKamera, stopKamera: stopKamera, kameraKoerer: kameraKoerer, tagRaa: tagRaa, filTilRaa: filTilRaa, beskaerTilJpg: beskaerTilJpg, miniature: miniature };
+  rod.Foto = { startKamera: startKamera, stopKamera: stopKamera, kameraKoerer: kameraKoerer, tagRaa: tagRaa, filTilRaa: filTilRaa, dataTilRaa: dataTilRaa, beskaerTilJpg: beskaerTilJpg, miniature: miniature };
 })(this);

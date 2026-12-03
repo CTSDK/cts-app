@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/app.css?v=34">
+<link rel="stylesheet" href="css/app.css?v=35">
 </head>
 <body>
 <div id="testbanner" class="banner" hidden></div>
@@ -532,7 +532,7 @@
       <span class="kort-tekst"><b>Indstillinger</b><small>Adresse og API-nøgle</small></span>
     </button>
   </nav>
-  <p class="hjaelp app-version">App-version 34</p>
+  <p class="hjaelp app-version">App-version 35</p>
 </section>
 
 <!-- ============ MENUBJÆLKE ============ -->
@@ -559,6 +559,24 @@
       </button>
     </nav>
     <div class="knapper"><button type="button" class="knap" id="koebvalg-luk">Annullér</button></div>
+  </div>
+</div>
+
+<!-- ============ FOTO: slet, flyt, rediger (v35) ============ -->
+<div id="fm" class="dbny" role="dialog" aria-modal="true" aria-labelledby="fm-titel" hidden>
+  <div class="dbny-panel">
+    <h2 id="fm-titel">Foto</h2>
+    <img id="fm-billede" class="fm-billede" alt="">
+    <p class="hjaelp mono" id="fm-navn"></p>
+    <div class="fm-knapper">
+      <button type="button" class="knap" id="fm-venstre">◀ Flyt til venstre</button>
+      <button type="button" class="knap" id="fm-hoejre">Flyt til højre ▶</button>
+      <button type="button" class="knap" id="fm-forside">Gør til nr. 1 (forside)</button>
+      <button type="button" class="knap" id="fm-rediger">Beskær / drej</button>
+      <button type="button" class="knap knap-slet" id="fm-slet">Slet foto</button>
+    </div>
+    <div id="fm-status" class="besked" role="status"></div>
+    <div class="knapper"><button type="button" class="knap" id="fm-luk">Luk</button></div>
   </div>
 </div>
 
@@ -604,13 +622,13 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="js/beregn.js?v=34"></script>
-<script src="js/retro.js?v=34"></script>
-<script src="js/api.js?v=34"></script>
-<script src="js/lokal.js?v=34"></script>
-<script src="js/data.js?v=34"></script>
-<script src="js/foto.js?v=34"></script>
-<script src="js/beskaer.js?v=34"></script>
-<script src="js/app.js?v=34"></script>
+<script src="js/beregn.js?v=35"></script>
+<script src="js/retro.js?v=35"></script>
+<script src="js/api.js?v=35"></script>
+<script src="js/lokal.js?v=35"></script>
+<script src="js/data.js?v=35"></script>
+<script src="js/foto.js?v=35"></script>
+<script src="js/beskaer.js?v=35"></script>
+<script src="js/app.js?v=35"></script>
 </body>
 </html>

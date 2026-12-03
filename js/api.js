@@ -130,7 +130,7 @@
         var s = laes(); s.nfoto = s.nfoto || {};
         var l = s.nfoto[d.sku] = s.nfoto[d.sku] || [];
         var gl = l.find(function (x) { return x.id === d.uploadId; }); if (gl) return { navn: gl.navn, antalFotos: l.length, gentaget: true };
-        var navn = d.sku + '.' + ('0' + (l.length + 1)).slice(-2) + '.jpg'; l.push({ id: d.uploadId, navn: navn });
+        var navn = d.sku + '.' + ('0' + (l.length + 1)).slice(-2) + '.jpg'; l.push(mockFil(d, navn));
         skriv(s); return { navn: navn, antalFotos: l.length, gentaget: false };
       },
       nytLager: function () { return nytLager(laes()); },
@@ -156,7 +156,7 @@
         if (gl) return { navn: gl.navn, antalFotos: liste.length, gentaget: true };
         var nr = liste.length + 1;
         var navn = d.sku + '.' + (nr < 10 ? '0' + nr : nr) + '.jpg';
-        liste.push({ id: d.uploadId, navn: navn, kb: Math.round(d.billede.length * 0.75 / 1024) });
+        liste.push(mockFil(d, navn));
         var r = s.ind.find(function (x) { return x.sku === d.sku; }); if (r) r.fotos = true;
         skriv(s); return { navn: navn, antalFotos: liste.length, gentaget: false };
       },
@@ -308,7 +308,7 @@
         var gl = liste.find(function (f) { return f.id === d.uploadId; });
         if (gl) return { navn: gl.navn, antalFotos: liste.length, gentaget: true };
         var nr = liste.length + 1, navn = d.sku + '.' + (nr < 10 ? '0' + nr : nr) + '.jpg';
-        liste.push({ id: d.uploadId, navn: navn, kb: Math.round(d.billede.length * 0.75 / 1024) });
+        liste.push(mockFil(d, navn));
         t.fotos = true; skriv(s);
         return { navn: navn, antalFotos: liste.length, gentaget: false };
       },
@@ -482,6 +482,58 @@
       return s.pm;
     }
     function retroL(s) { s.retro = s.retro || { log: [], ting: [], maerker: [], fotos: {} }; return s.retro; }
+    // Fotos (v35): et lille billede gemmes i testtilstand, så det kan vises og redigeres
+    function mockFil(d, navn) {
+      var f = { id: d.uploadId, navn: navn, kb: Math.round(d.billede.length * 0.75 / 1024) };
+      if (d.billede.length < 150000) f.b64 = d.billede;
+      return f;
+    }
+    function mockFotoListe(s, type, sku) {
+      if (type === 'brugt') { genberegn(s); if (!s.ind.some(function (x) { return x.sku === sku; })) throw srv('SKU ' + sku + ' findes ikke i Indkøb.'); return (s.fotos[sku] = s.fotos[sku] || []); }
+      if (type === 'nyt') { s.nfoto = s.nfoto || {}; return (s.nfoto[sku] = s.nfoto[sku] || []); }
+      if (type === 'retro') { var r = retroL(s); r.fotos = r.fotos || {}; return (r.fotos[sku] = r.fotos[sku] || []); }
+      throw srv('Ukendt fototype: ' + type);
+    }
+    function mockFotoSvar(s, type, sku, l, nummerer) {
+      if (nummerer) l.forEach(function (f, i) { f.navn = sku + '.' + ('0' + (i + 1)).slice(-2) + '.jpg'; });
+      if (type === 'brugt') { var r = s.ind.find(function (x) { return x.sku === sku; }); if (r) r.fotos = l.length > 0; }
+      if (type === 'retro') { var t = retroL(s).ting.find(function (x) { return x.sku === sku; }); if (t) t.fotos = l.length > 0; }
+      skriv(s);
+      return { sku: sku, antal: l.length, fotos: l.map(function (f, i) {
+        return { id: 'd-' + f.id, navn: f.navn, nr: i + 1, upload: f.id, thumb: '' };   // appen bruger telefonens egen miniature
+      }) };
+    }
+    function mockFotoFind(l, id) {
+      var i = l.findIndex(function (f) { return 'd-' + f.id === id; });
+      if (i < 0) throw srv('Fotoet findes ikke længere. Tryk "Hent fotos igen".');
+      return i;
+    }
+    H.fotoListe = function (d) { var s = laes(), l = mockFotoListe(s, d.type, d.sku); return mockFotoSvar(s, d.type, d.sku, l, false); };
+    H.fotoHent = function (d) {
+      var l = mockFotoListe(laes(), d.type, d.sku), f = l[mockFotoFind(l, d.id)];
+      if (!f.b64) throw srv('Testfoto uden billede.');
+      return { id: d.id, mime: 'image/jpeg', billede: f.b64 };
+    };
+    H.fotoSlet = function (d) {
+      var s = laes(), l = mockFotoListe(s, d.type, d.sku), i = l.findIndex(function (f) { return 'd-' + f.id === d.id; });
+      if (i >= 0) l.splice(i, 1);
+      return mockFotoSvar(s, d.type, d.sku, l, true);
+    };
+    H.fotoErstat = function (d) {
+      var s = laes(), l = mockFotoListe(s, d.type, d.sku);
+      if (!l.some(function (f) { return f.id === d.uploadId; })) {
+        var i = mockFotoFind(l, d.id);
+        l[i] = mockFil(d, l[i].navn);
+      }
+      return mockFotoSvar(s, d.type, d.sku, l, false);
+    };
+    H.fotoRaekkefoelge = function (d) {
+      var s = laes(), l = mockFotoListe(s, d.type, d.sku), ids = d.ids || [];
+      if (ids.length !== l.length) throw srv('Fotoene er ændret i mellemtiden. Tryk "Hent fotos igen".');
+      var ny = ids.map(function (id) { return l[mockFotoFind(l, id)]; });
+      l.splice.apply(l, [0, l.length].concat(ny));
+      return mockFotoSvar(s, d.type, d.sku, l, true);
+    };
     async function kald(handling, data) {
       await vent(150);
       if (navigator.onLine === false) throw new Error('Ingen forbindelse (simuleret).');

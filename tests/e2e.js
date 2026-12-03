@@ -91,9 +91,9 @@ fs.mkdirSync(UD, { recursive: true });
   await page.setInputFiles('#k3-fil', fil);
   await page.waitForSelector('.beskaer:not([hidden])');
   await page.click('[data-b="ok"]');
-  await page.waitForFunction(() => document.querySelectorAll('#k3-fotos .foto.ok').length === 3);
+  await page.waitForFunction(() => document.querySelectorAll('#k3-fotos button.foto.ok').length === 3 && !/Henter/.test(document.getElementById('k3-fotos').textContent));
   const navne = await page.$$eval('#k3-fotos .foto span', e => e.map(x => x.textContent));
-  assert.deepStrictEqual(navne, ['.01.jpg', '.02.jpg', '.03.jpg']);
+  assert.deepStrictEqual(navne, ['01', '02', '03']);   // v35: fotos i Drive vises med nummer
   const maal = await page.$$eval('#k3-fotos .foto img', e => e.map(x => [x.naturalWidth, x.naturalHeight]));
   console.log('fotomål (px):', JSON.stringify(maal));
   // miniaturer: foto 1 er beskåret (andet format end hele billedet i foto 2)

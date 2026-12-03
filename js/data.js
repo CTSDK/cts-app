@@ -185,6 +185,12 @@
   }
 
   async function efterSucces(p, svar) {
+    var ft = FOTO_POST[p.type];
+    if (ft) {
+      if (p.data.uploadId && p.meta.thumb) lokaleThumbs[p.data.uploadId] = p.meta.thumb;
+      var fkey = fk(ft, p.data.sku);
+      if (fotoDrive[fkey] && !udbakke.some(function (x) { return x !== p && x.type === p.type && x.data.sku === p.data.sku; })) setTimeout(function () { fotoHentListe(ft, p.data.sku); }, 0);
+    }
     if (p.type === 'opretBatch') {
       var dato = String(svar.dato);
       var lokal = lokaleRaekker(p.data, p.meta);
@@ -287,6 +293,56 @@
     await Lokal.udbakke.slet(seq);
     udbakke = udbakke.filter(function (x) { return x.seq !== seq; }); fyr();
   }
+
+  // ---------------- Fotos i Drive (v35): vis, slet, rediger, rækkefølge ----------------
+  // type: 'brugt' (Indkøb), 'nyt' (Nyt LEGO lager), 'retro'. Kræver net – kaldes direkte, ikke via udbakken.
+  var FOTO_POST = { uploadFoto: 'brugt', nytFoto: 'nyt', retroUploadFoto: 'retro' };
+  var fotoDrive = {};    // 'type|sku' → { fotos: [{id, navn, nr, thumb, upload}], henter, fejl }
+  var lokaleThumbs = {}; // uploadId → miniature fra telefonen (Drive laver sin egen lidt senere)
+  function fk(type, sku) { return type + '|' + sku; }
+  async function fotoAntal(type, sku, antal) {
+    if (type === 'nyt') {
+      var n = kopi.nyt.find(function (x) { return x.lagernr === sku; }); if (n) n.fotos = antal;
+      return Lokal.saet('nyt', kopi.nyt);
+    }
+    if (type === 'brugt') {
+      var r = kopi.lager.find(function (x) { return x.sku === sku; }); if (r) { r.antalFotos = antal; r.fotos = antal > 0; }
+      return Lokal.saet('lager', kopi.lager);
+    }
+    var t = retro.ting.find(function (x) { return x.sku === sku; }); if (t) { t.antalFotos = antal; t.fotos = antal > 0; }
+    return Lokal.saet('retro', retro);
+  }
+  async function fotoKald(handling, type, sku, ekstra, forsoeg) {
+    var svar = await Api.kald(handling, Object.assign({ type: type, sku: sku }, ekstra || {}), forsoeg || 1);
+    fotoDrive[fk(type, sku)] = { fotos: svar.fotos || [], hentet: Date.now() };
+    await fotoAntal(type, sku, svar.antal);
+    fyr();
+    return svar;
+  }
+  async function fotoHentListe(type, sku) {
+    var k = fk(type, sku), gl = fotoDrive[k];
+    if (gl && gl.henter) return;
+    fotoDrive[k] = Object.assign({}, gl || {}, { henter: true, fejl: '' }); fyr();
+    try { await fotoKald('fotoListe', type, sku, {}, 2); }
+    catch (e) { fotoDrive[k] = Object.assign({}, gl || {}, { henter: false, fejl: e.message }); fyr(); }
+  }
+  async function fotoMedNyListe(handling, type, sku, ekstra, forsoeg) {
+    try { return await fotoKald(handling, type, sku, ekstra, forsoeg); }
+    catch (e) { if (e.fraServer) fotoHentListe(type, sku); throw e; }   // listen kan være forældet → hent igen
+  }
+  function fotoThumb(f) { return (f && (f.thumb || lokaleThumbs[f.upload])) || ''; }
+  var Fotos = {
+    liste: function (type, sku) { return fotoDrive[fk(type, sku)] || null; },
+    hent: fotoHentListe, thumb: fotoThumb,
+    slet: function (type, sku, id) { return fotoMedNyListe('fotoSlet', type, sku, { id: id }, 1); },
+    flyt: function (type, sku, ids) { return fotoMedNyListe('fotoRaekkefoelge', type, sku, { ids: ids }, 1); },
+    erstat: function (type, sku, id, base64, thumb) {
+      var uploadId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      if (thumb) lokaleThumbs[uploadId] = thumb;
+      return fotoMedNyListe('fotoErstat', type, sku, { id: id, billede: base64, uploadId: uploadId }, 2);
+    },
+    billede: function (type, sku, id) { return Api.kald('fotoHent', { type: type, sku: sku, id: id }, 2); }
+  };
 
   // ---------------- Hent ny kopi fra Sheets ----------------
   async function hentAlt() {
@@ -561,6 +617,7 @@
     pmDele: pmDele, pmFotos: pmFotos, pmDelFotos: pmDelFotos,
     lgHent: lgHent, lgStart: lgStart, lgKoeb: lgKoeb, lgDelFotos: lgDelFotos,
     lgBillede: function (n) { return lgb[n] || ''; }, lgHentBilleder: lgHentBilleder, pmHent: pmHent, pmNavn: function (s) { return (pm.navne || {})[s] || ''; }, pmHentet: function () { return pm.hentet; },
-    hentetTid: function () { return kopi.hentet; }, kurs: function (aar) { return Number(kopi.kurs[String(aar)]) || 7.46; }, sendteFotos: function (sku) { return sendteFotos[sku] || []; }
+    hentetTid: function () { return kopi.hentet; }, kurs: function (aar) { return Number(kopi.kurs[String(aar)]) || 7.46; }, sendteFotos: function (sku) { return sendteFotos[sku] || []; },
+    fotos: Fotos
   };
 })(this);

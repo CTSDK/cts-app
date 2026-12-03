@@ -82,8 +82,8 @@ fs.mkdirSync(UD, { recursive: true });
   await page.setInputFiles('#rk2-fil', { name: 'IMG_0002.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
   await page.waitForSelector('.beskaer:not([hidden])');
   await page.click('[data-b="ok"]');
-  await page.waitForFunction(() => document.querySelectorAll('#rk2-fotos .foto.ok').length === 2);
-  assert.deepStrictEqual(await page.$$eval('#rk2-fotos .foto span', e => e.map(x => x.textContent)), ['.01.jpg', '.02.jpg']);
+  await page.waitForFunction(() => document.querySelectorAll('#rk2-fotos button.foto.ok').length === 2 && !/Henter/.test(document.getElementById('rk2-fotos').textContent));
+  assert.deepStrictEqual(await page.$$eval('#rk2-fotos .foto span', e => e.map(x => x.textContent)), ['01', '02']);   // v35: fotos i Drive med nummer
 
   await page.fill('#rk2-designer', 'Raadvad');
   await page.fill('#rk2-farve', 'Brun');

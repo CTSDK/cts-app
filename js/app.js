@@ -50,6 +50,7 @@
     if (kameraer[aktiv] && navn !== aktiv) kameraer[aktiv].stop();
     if (aktiv === 'pm' && navn !== 'pm') pmSendAlt();
     if (aktiv === 'lgs' && navn !== 'lgs') lgSendAlt();
+    if (!fm.travl) $('fm').hidden = true;
     document.querySelectorAll('.visning').forEach(function (v) { v.hidden = v.id !== 'v-' + navn; });
     aktiv = navn;
     var fane = { forside: 'hjem', retro: 'hjem', rk1: 'hjem', rk2: 'hjem', pm: 'hjem', lgs: 'koeb1', koeb2: 'koeb1', nyt: 'koeb1', nytlager: 'lager', nytfoto: 'lager', koeb3: k3 && k3.fra === 'lager' ? 'lager' : 'koeb1', indstillinger: 'mere', udbakke: 'mere' }[navn] || navn;
@@ -656,8 +657,11 @@
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && kameraer[aktiv]) kameraer[aktiv].stop();
   });
-  // Miniaturer: sendt i denne session + venter i udbakken (type = 'uploadFoto' / 'retroUploadFoto')
+  // Miniaturer. Nyt LEGO, brugt LEGO og Retro (v35): fotos i Drive (tryk = slet/flyt/redigér) + venter i udbakken.
+  // Øvrige (Playmobil): sendt i denne session + venter i udbakken.
+  var FOTO_TYPE = { uploadFoto: 'brugt', nytFoto: 'nyt', retroUploadFoto: 'retro' };
   function tegnFotoListe(c, sku, type) {
+    if (FOTO_TYPE[type]) { tegnFotoGalleri(c, sku, type); return; }
     c.innerHTML = '';
     var vis = Data.sendteFotos(sku).map(function (f) { return { thumb: f.thumb, tekst: f.navn.replace(sku, ''), kl: 'ok' }; });
     Data.poster().filter(function (p) { return p.type === type && p.data.sku === sku; }).forEach(function (p) {
@@ -674,6 +678,111 @@
       c.appendChild(d);
     });
   }
+  function tegnFotoGalleri(c, sku, type) {
+    var ft = FOTO_TYPE[type], L = Data.fotos.liste(ft, sku), online = navigator.onLine !== false;
+    if (!L && sku && online) { Data.fotos.hent(ft, sku); L = Data.fotos.liste(ft, sku); }
+    c.innerHTML = '';
+    var drive = L && L.fotos;
+    var vis = drive ? drive.map(function (f, i) { return { thumb: Data.fotos.thumb(f), tekst: (f.nr < 10 ? '0' : '') + f.nr, kl: 'ok', i: i }; })
+      : Data.sendteFotos(sku).map(function (f) { return { thumb: f.thumb, tekst: f.navn.replace(sku, ''), kl: 'ok' }; });
+    Data.poster().filter(function (p) { return p.type === type && p.data.sku === sku; }).forEach(function (p) {
+      vis.push({ thumb: p.meta.thumb, kl: p.status, tekst: p.status === 'sender' ? 'sender …' : p.status === 'fejl' ? 'fejlede' : 'venter', post: p });
+    });
+    vis.forEach(function (f) {
+      var trykbar = f.i !== undefined || (f.post && f.post.status !== 'sender');
+      var d = document.createElement(trykbar ? 'button' : 'div'); d.className = 'foto ' + f.kl;
+      if (trykbar) { d.type = 'button'; d.setAttribute('aria-label', f.post ? 'Foto der venter – tryk for at slette' : 'Foto ' + f.tekst + ' – tryk for at slette, flytte eller redigere'); }
+      d.innerHTML = '<img alt="" src="' + esc(f.thumb || '') + '"><span>' + esc(f.tekst) + '</span>';
+      if (f.i !== undefined) d.addEventListener('click', function () { aabnFotoMenu(ft, sku, f.i); });
+      else if (trykbar) d.addEventListener('click', function () {
+        if (confirm('Slette dette foto? Det er ikke sendt endnu og bliver ikke sendt.')) Data.slet(f.post.seq);
+      });
+      if (f.post && f.post.status === 'fejl') {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Prøv igen'; b.title = f.post.fejl;
+        b.addEventListener('click', function (e) { e.stopPropagation(); Data.proevIgen(f.post.seq); });
+        var w = document.createElement('div'); w.className = 'foto ' + f.kl; w.appendChild(d); w.appendChild(b);
+        c.appendChild(w); return;
+      }
+      c.appendChild(d);
+    });
+    // Linje under fotoene: henter / fejl / hjælp
+    var st = document.createElement('div'); st.className = 'foto-status';
+    if (L && L.henter) st.textContent = 'Henter fotos fra Drive …';
+    else if (L && L.fejl) {
+      st.className += ' fejl'; st.textContent = 'Fotos i Drive kunne ikke hentes: ' + L.fejl;
+      var hb = document.createElement('button'); hb.type = 'button'; hb.className = 'knap'; hb.textContent = 'Hent fotos igen';
+      hb.addEventListener('click', function () { Data.fotos.hent(ft, sku); });
+      st.appendChild(hb);
+    } else if (!drive) st.textContent = 'Fotos i Drive vises, når der er net.';
+    else if (vis.length) st.textContent = 'Tryk på et foto for at slette, flytte eller redigere det.';
+    if (st.textContent) c.appendChild(st);
+  }
+
+  // ---------- Foto-menu: flyt, gør til forside, beskær/drej, slet ----------
+  var fm = { type: '', sku: '', i: 0, travl: false };
+  function fmFotos() { var L = Data.fotos.liste(fm.type, fm.sku); return (L && L.fotos) || []; }
+  function aabnFotoMenu(type, sku, i) {
+    fm = { type: type, sku: sku, i: i, travl: false };
+    $('fm-status').textContent = ''; $('fm-status').className = 'besked';
+    $('fm').hidden = false; tegnFotoMenu();
+  }
+  function lukFotoMenu() { if (!fm.travl) $('fm').hidden = true; }
+  function tegnFotoMenu() {
+    if ($('fm').hidden) return;
+    var l = fmFotos(), f = l[fm.i];
+    if (!f) { if (!fm.travl) $('fm').hidden = true; return; }
+    $('fm-titel').textContent = 'Foto ' + (fm.i + 1) + ' af ' + l.length + (fm.i === 0 ? ' · forside' : '');
+    $('fm-billede').src = Data.fotos.thumb(f) || '';
+    $('fm-navn').textContent = f.navn;
+    $('fm-venstre').disabled = fm.travl || fm.i === 0;
+    $('fm-forside').disabled = fm.travl || fm.i === 0;
+    $('fm-hoejre').disabled = fm.travl || fm.i === l.length - 1;
+    $('fm-rediger').disabled = $('fm-slet').disabled = $('fm-luk').disabled = fm.travl;
+  }
+  async function fmKoer(tekst, fn) {
+    var st = $('fm-status'); st.className = 'besked'; st.textContent = tekst;
+    fm.travl = true; tegnFotoMenu();
+    try { await fn(); st.textContent = ''; }
+    catch (e) { st.className = 'besked fejl'; st.textContent = 'Ikke gemt: ' + (e.message || e); }
+    finally { fm.travl = false; tegnFotoMenu(); }
+  }
+  function fmFlyt(til) {
+    var ids = fmFotos().map(function (f) { return f.id; }), id = ids.splice(fm.i, 1)[0];
+    ids.splice(til, 0, id);
+    fmKoer('Flytter …', async function () { await Data.fotos.flyt(fm.type, fm.sku, ids); fm.i = til; });
+  }
+  $('fm-venstre').addEventListener('click', function () { fmFlyt(fm.i - 1); });
+  $('fm-hoejre').addEventListener('click', function () { fmFlyt(fm.i + 1); });
+  $('fm-forside').addEventListener('click', function () { fmFlyt(0); });
+  $('fm-slet').addEventListener('click', function () {
+    var f = fmFotos()[fm.i]; if (!f) return;
+    if (!confirm('Slette foto ' + (fm.i + 1) + '?\n\nDet lægges i papirkurven i Drive (kan hentes tilbage i 30 dage). Fotoene efter rykker et nummer op.')) return;
+    fmKoer('Sletter …', async function () {
+      await Data.fotos.slet(fm.type, fm.sku, f.id);
+      var n = fmFotos().length;
+      if (!n) { fm.travl = false; $('fm').hidden = true; toast('Foto slettet ✓'); return; }
+      fm.i = Math.min(fm.i, n - 1); toast('Foto slettet ✓');
+    });
+  });
+  $('fm-rediger').addEventListener('click', function () {
+    var f = fmFotos()[fm.i]; if (!f || beskaerer) return;
+    var type = fm.type, sku = fm.sku;
+    fmKoer('Henter fotoet …', async function () {
+      var b = await Data.fotos.billede(type, sku, f.id);
+      var raa = await Foto.dataTilRaa('data:' + (b.mime || 'image/jpeg') + ';base64,' + b.billede);
+      $('fm').hidden = true; beskaerer = true;
+      var r;
+      try { r = await Beskaer.aabn(raa, { rediger: true }); } finally { beskaerer = false; $('fm').hidden = false; }
+      if (!r) return;
+      $('fm-status').textContent = 'Gemmer …';
+      var jpg = Foto.beskaerTilJpg(r.kilde, r);
+      await Data.fotos.erstat(type, sku, f.id, jpg.base64, await Foto.miniature(jpg.dataUrl));
+      toast('Foto gemt ✓');
+    });
+  });
+  $('fm-luk').addEventListener('click', lukFotoMenu);
+  $('fm').addEventListener('click', function (e) { if (e.target === this) lukFotoMenu(); });
+
   kameraer.koeb3 = lavKamera('k3', 'uploadFoto', function () { return k3.sku; });
   kameraer.nytfoto = lavKamera('nf', 'nytFoto', function () { return nf.lagernr; });
   function tegnFotos() { tegnFotoListe($('k3-fotos'), k3.sku, 'uploadFoto'); }
@@ -1692,6 +1801,7 @@
     if (aktiv === 'pm') pmOpdater();
     if (aktiv === 'lgs') lgOpdater();
     if (aktiv === 'koeb3') k3SorterInfo();
+    tegnFotoMenu();
   });
   Data.paaHaendelse(function (type, info) {
     if (type === 'nytGemt') toast('Nyt LEGO gemt i Sheets ✓');

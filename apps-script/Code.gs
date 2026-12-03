@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.6.6';
+var VERSION = '2.7.0';
 
 // ---------- Faner ----------
 var FANE = {
@@ -1855,7 +1855,13 @@ var HANDLINGER = {
   lgGemAlle: function (d) { return medLaas_(function () { return lgGemAlle_(d); }); },
   lgFaerdig: function (d) { return medLaas_(function () { return lgFaerdig_(d); }); },
   lgUploadFoto: function (d) { return medLaas_(function () { return lgUploadFoto_(d); }); },
-  lgBilleder: function (d) { return lgBilleder_(d); }
+  lgBilleder: function (d) { return lgBilleder_(d); },
+  // Fotos i appen (2.7.0): vis, slet, rediger, rækkefølge – Nyt LEGO, brugt LEGO, Retro
+  fotoListe: function (d) { return fotoListe_(d); },
+  fotoHent: function (d) { return fotoHent_(d); },
+  fotoSlet: function (d) { return medLaas_(function () { return fotoSlet_(d); }); },
+  fotoErstat: function (d) { return medLaas_(function () { return fotoErstat_(d); }); },
+  fotoRaekkefoelge: function (d) { return medLaas_(function () { return fotoRaekkefoelge_(d); }); }
 };
 
 // ======================================================================
@@ -2643,6 +2649,126 @@ function uploadFoto_(d) {
   f.ark.getRange(f.r.raekke, K.FOTOS).setValue(true);
   if (!f.r.v[K.FOTOSKU - 1]) f.ark.getRange(f.r.raekke, K.FOTOSKU).setValue(sku);
   return { navn: navn, antalFotos: (t.antal[sku] || 0) + 1, gentaget: false };
+}
+
+// ======================================================================
+//  FOTOS I APPEN (2.7.0): vis, slet, rediger (beskær/drej) og ændr rækkefølge
+//  type 'brugt' = Indkøb (CTS/Lager/<købsdato>), 'nyt' = Nyt LEGO lager (CTS/Lager/Nyt LEGO/<lagernr>),
+//  'retro' = CTS Retro (CTS/Retro/Lager/<købsdato>). Fotos hedder <SKU>.NN.jpg.
+//  Slettede/erstattede fotos lægges i Drives papirkurv (kan hentes tilbage i 30 dage).
+//  Efter sletning/flytning nummereres fotoene igen 01, 02, 03 … (01 = forside).
+// ======================================================================
+var FOTO_TYPER = ['brugt', 'nyt', 'retro'];
+
+// Hvor ligger fotoene for et SKU, og hvordan opdateres arkets foto-kolonne
+function fotoSted_(type, sku) {
+  sku = String(sku || '');
+  if (!sku) throw fejl_('SKU mangler.');
+  if (FOTO_TYPER.indexOf(type) < 0) throw fejl_('Ukendt fototype: ' + type);
+  if (type === 'brugt') {
+    var f = findRaekke_(sku);
+    return { sku: sku, mappe: batchMappe_(String(f.r.v[K.DATO - 1]), false), opdater: function (antal) {
+      f.ark.getRange(f.r.raekke, K.FOTOS).setValue(antal > 0);
+    } };
+  }
+  if (type === 'nyt') {
+    var lSh = ark_(NL_FANE), rk = 0;
+    if (lSh.getLastRow() >= START) lSh.getRange(START, 1, lSh.getLastRow() - START + 1, 1).getValues().forEach(function (v, i) { if (String(v[0]) === sku) rk = START + i; });
+    if (!rk) throw fejl_('Lagernummer ' + sku + ' findes ikke.');
+    var nm = underMappe_(rodMappe_(), NYT_MAPPE), it = nm.getFoldersByName(sku);
+    return { sku: sku, mappe: it.hasNext() ? it.next() : null, opdater: function (antal) { lSh.getRange(rk, NL.FOTOS).setValue(antal); } };
+  }
+  var ss = retroArk_(), g = retroFindTing_(ss, sku);
+  return { sku: sku, mappe: retroKoebMappe_(ss, String(g.v[RK.DATO - 1]), false), opdater: function (antal) {
+    g.ark.getRange(g.raekke, RK.FOTOS).setValue(antal > 0);
+  } };
+}
+
+// Fotoene for SKU'et i mappen, sorteret efter nummer: [{fil, nr, ext}]
+function fotoFiler_(sted) {
+  var ud = [];
+  if (!sted.mappe) return ud;
+  var it = sted.mappe.getFiles();
+  while (it.hasNext()) {
+    var f = it.next(), m = /^(.+)\.(\d{2,})\.(jpe?g|png|heic|heif|webp)$/i.exec(f.getName());
+    if (m && m[1] === sted.sku) ud.push({ fil: f, nr: Number(m[2]), ext: m[3].toLowerCase() });
+  }
+  return ud.sort(function (a, b) { return a.nr - b.nr; });
+}
+
+function fotoFind_(filer, id) {
+  for (var i = 0; i < filer.length; i++) if (filer[i].fil.getId() === String(id || '')) return i;
+  return -1;
+}
+
+// Giv fotoene numrene 01, 02, 03 … i den givne rækkefølge
+function fotoNummerer_(sted, filer) {
+  filer.forEach(function (x, i) {
+    var navn = sted.sku + '.' + pad2_(i + 1) + '.' + x.ext;
+    if (x.fil.getName() !== navn) x.fil.setName(navn);
+    x.nr = i + 1;
+  });
+}
+
+// Svar til appen: liste med små miniaturer (Drives egne) + antal; arkets foto-kolonne opdateres
+function fotoSvar_(sted, filer, opdater) {
+  if (opdater) sted.opdater(filer.length);
+  return { sku: sted.sku, antal: filer.length, fotos: filer.map(function (x) {
+    var thumb = '';
+    try { var b = x.fil.getThumbnail(); if (b) thumb = 'data:' + (b.getContentType() || 'image/png') + ';base64,' + Utilities.base64Encode(b.getBytes()); } catch (e) { /* ingen miniature endnu */ }
+    return { id: x.fil.getId(), navn: x.fil.getName(), nr: x.nr, thumb: thumb, upload: String(x.fil.getDescription() || '') };
+  }) };
+}
+
+// d: {type, sku}
+function fotoListe_(d) {
+  var sted = fotoSted_(d.type, d.sku);
+  return fotoSvar_(sted, fotoFiler_(sted), false);
+}
+
+// d: {type, sku, id} → hele fotoet (til redigering)
+function fotoHent_(d) {
+  var sted = fotoSted_(d.type, d.sku), filer = fotoFiler_(sted), i = fotoFind_(filer, d.id);
+  if (i < 0) throw fejl_('Fotoet findes ikke længere. Tryk "Hent fotos igen".');
+  var b = filer[i].fil.getBlob();
+  return { id: filer[i].fil.getId(), mime: b.getContentType(), billede: Utilities.base64Encode(b.getBytes()) };
+}
+
+// d: {type, sku, id} → fotoet i papirkurven, resten nummereres igen
+function fotoSlet_(d) {
+  var sted = fotoSted_(d.type, d.sku), filer = fotoFiler_(sted), i = fotoFind_(filer, d.id);
+  if (i >= 0) {   // allerede væk (fx sendt to gange) = ingen fejl
+    filer[i].fil.setTrashed(true);
+    filer.splice(i, 1);
+    fotoNummerer_(sted, filer);
+  }
+  return fotoSvar_(sted, filer, true);
+}
+
+// d: {type, sku, id, billede (base64 JPG), uploadId} → nyt foto på samme plads, det gamle i papirkurven
+function fotoErstat_(d) {
+  if (!d.billede) throw fejl_('Intet billede.');
+  var sted = fotoSted_(d.type, d.sku), filer = fotoFiler_(sted), uploadId = String(d.uploadId || '');
+  for (var j = 0; uploadId && j < filer.length; j++) if (filer[j].fil.getDescription() === uploadId) return fotoSvar_(sted, filer, true);
+  var i = fotoFind_(filer, d.id);
+  if (i < 0) throw fejl_('Fotoet findes ikke længere. Tryk "Hent fotos igen".');
+  var navn = sted.sku + '.' + pad2_(filer[i].nr) + '.jpg';
+  var ny = sted.mappe.createFile(Utilities.newBlob(Utilities.base64Decode(String(d.billede)), 'image/jpeg', navn));
+  if (uploadId) ny.setDescription(uploadId);
+  filer[i].fil.setTrashed(true);
+  filer[i] = { fil: ny, nr: filer[i].nr, ext: 'jpg' };
+  return fotoSvar_(sted, filer, true);
+}
+
+// d: {type, sku, ids:[id i ny rækkefølge]} → fotoene omdøbes 01, 02, 03 …
+function fotoRaekkefoelge_(d) {
+  var sted = fotoSted_(d.type, d.sku), filer = fotoFiler_(sted), ids = (d.ids || []).map(String);
+  var ny = ids.map(function (id) { var i = fotoFind_(filer, id); return i < 0 ? null : filer[i]; });
+  if (ids.length !== filer.length || ny.some(function (x) { return !x; }) || ids.some(function (id, i) { return ids.indexOf(id) !== i; })) {
+    throw fejl_('Fotoene er ændret i mellemtiden. Tryk "Hent fotos igen".');
+  }
+  fotoNummerer_(sted, ny);
+  return fotoSvar_(sted, ny, false);
 }
 
 // ======================================================================

@@ -1,10 +1,11 @@
 // Fri beskæring af ét foto: træk i hjørner/kanter, træk inde i rammen for at flytte.
-// Beskaer.aabn(kilde) → Promise med {x, y, w, h} i kildens pixels, eller null ved "Tag om".
+// Beskaer.aabn(kilde, valg) → Promise med {x, y, w, h, kilde} i kildens pixels, eller null ved "Tag om"/"Annullér".
+// valg.rediger (v35): redigér et gemt foto – knappen "Drej" vises, rammen starter om hele billedet, og kilde kan være drejet.
 (function (rod) {
   'use strict';
 
   var MIN = 40; // mindste rammestørrelse på skærmen (px)
-  var el, flade, lærred, ramme, kilde, skala, visB, visH, r, svarFn, traek;
+  var el, flade, lærred, ramme, kilde, skala, visB, visH, r, svarFn, traek, valg = {};
 
   function byg() {
     el = document.createElement('div');
@@ -18,6 +19,7 @@
       '</div></div>' +
       '<div class="beskaer-knapper">' +
       '<button type="button" class="knap" data-b="om">Tag om</button>' +
+      '<button type="button" class="knap" data-b="drej" hidden>Drej ↻</button>' +
       '<button type="button" class="knap" data-b="hele">Hele billedet</button>' +
       '<button type="button" class="knap knap-gul" data-b="ok">Brug foto</button></div>';
     document.body.appendChild(el);
@@ -30,11 +32,12 @@
     flade.addEventListener('pointerup', slut);
     flade.addEventListener('pointercancel', slut);
     el.querySelector('[data-b="om"]').addEventListener('click', function () { luk(null); });
+    el.querySelector('[data-b="drej"]').addEventListener('click', drej);
     el.querySelector('[data-b="hele"]').addEventListener('click', function () { r = { x: 0, y: 0, w: visB, h: visH }; tegn(); });
     el.querySelector('[data-b="ok"]').addEventListener('click', function () {
       luk({
         x: Math.round(r.x / skala), y: Math.round(r.y / skala),
-        w: Math.round(r.w / skala), h: Math.round(r.h / skala)
+        w: Math.round(r.w / skala), h: Math.round(r.h / skala), kilde: kilde
       });
     });
     window.addEventListener('resize', function () { if (!el.hidden) layout(true); });
@@ -52,6 +55,7 @@
     lærred.style.top = Math.round((maksH - visH) / 2) + 'px';
     lærred.getContext('2d').drawImage(kilde, 0, 0, visB, visH);
     if (gl) r = { x: gl.x * skala, y: gl.y * skala, w: gl.w * skala, h: gl.h * skala };
+    else if (valg.rediger) r = { x: 0, y: 0, w: visB, h: visH };
     else { var m = Math.round(Math.min(visB, visH) * 0.06); r = { x: m, y: m, w: visB - 2 * m, h: visH - 2 * m }; }
     tegn();
   }
@@ -104,9 +108,23 @@
     if (fn) fn(v);
   }
 
-  function aabn(k) {
+  // Drej billedet 90° med uret (kun ved redigering); rammen nulstilles
+  function drej() {
+    var c = document.createElement('canvas');
+    c.width = kilde.height; c.height = kilde.width;
+    var x = c.getContext('2d');
+    x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(kilde, 0, 0);
+    kilde = c; r = null; layout(false);
+  }
+
+  function aabn(k, v) {
     if (!el) byg();
-    kilde = k; r = null;
+    kilde = k; r = null; valg = v || {};
+    el.querySelector('[data-b="drej"]').hidden = !valg.rediger;
+    el.querySelector('[data-b="om"]').textContent = valg.rediger ? 'Annullér' : 'Tag om';
+    el.querySelector('[data-b="ok"]').textContent = valg.rediger ? 'Gem' : 'Brug foto';
+    el.querySelector('.beskaer-knapper').classList.toggle('fire', !!valg.rediger);
+    el.querySelector('.beskaer-top').textContent = valg.rediger ? 'Beskær eller drej fotoet' : 'Træk i hjørnerne for at beskære';
     el.hidden = false;
     document.body.classList.add('laast');
     return new Promise(function (ok) {
