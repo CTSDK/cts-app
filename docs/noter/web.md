@@ -3,11 +3,12 @@
 Status pr. 04-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `f47742a` (04-12) grøn.
 Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **77 nye, forseglede sæt** (lagernumre N-sætnr) uden pris.
 Tjek-nyt 04-12: arket og web ens (77/77). **Lagt ud 04-12** (Thomas "læg ud"; skærmbilleder pc + iPhone, ikke set live af Claude):
-11 nye sæt uden fotos (11387, 30718, 30719, 40902, 40911, 5009044, 5009626, 40795, 76470, 40809, 76450), 40786 lager 2, nye tema-cirkler **Creator** og **Pokémon**.
-5009044 Barracuda Seas findes ikke i Rebrickable → antal dele ukendt.
+11 nye sæt (11387, 30718, 30719, 40902, 40911, 6550800, 6605178, 40795, 76470, 40809, 76450), 40786 lager 2, nye tema-cirkler **Creator** og **Pokémon**.
+**På arbejdsgrenen (04-12, venter på "læg det ud"):** Barracuda Seas/Fish Tank med nr. fra kassen 6550800/6605178 + fotos (4/3),
+tema-fotos **Harry Potter** (Harry fra kassen 76450) og **BrickHeadz** (Luke 40795), **Icons** zoomet ind (fra 10367/01, kanten foroven væk).
 **Fotos – 28 nye sæt har galleri:** 30-11 Speed Champions 76924, 77253, 77255, 77256, 77257, 77259; 01-12 76451, 76424, 30724, 76934, 76920, 76935, 76917,
 6671142, 6671145, 40918, 40914, 76467, 40789, 40912, 40916, 21348 (3 fotos); **02-12** 77117 (2), 10351 (4), 75373 (3), 10367 (4), 75412 (4), 75400 (4).
-Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). Øvrige 49 nye sæt: ingen fotos endnu.
+Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). Øvrige 47 nye sæt: ingen fotos endnu (6550800 og 6605178 har fotos på arbejdsgrenen).
 Dele rettet efter kassen: 76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135, 77257 → 287, **10367 → 1201** (02-12). 75373: dele står ikke på kassen (110 fra Rebrickable).
 
 **Lagt ud 02-12 (Thomas sagde "læg det ud"; testet med Playwright pc + iPhone, Thomas har set det live og siger det virker):**
@@ -88,7 +89,7 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige 49 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+1. **Fotos af kasserne** til de øvrige 47 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
    hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
 2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
 3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).

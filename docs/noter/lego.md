@@ -160,12 +160,12 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   **Tilføjet 04-12 af Claude (mails videresendt af Thomas):** K105–K130 køb 261130 – LEGO.com 5 ordrer: T525003578, T525440589, T525539507, T525539956
   (hver 11387 Holiday House 949,95, cashback 47,49 – **restordre, ikke leveret/faktureret**) + T525542258 (76470 ×2 489,96, cashback 48,99 – **restordre**);
   gaver 30718/30719/40902 (0 kr) på alle 5 ordrer; T525539956 også 40795 Luke Skywalker 83,96 (faktura 1246960917, B184).
-  Point-gaver: T525003578 5009044 Barracuda Seas 2.400 p, 5009626 Fish Tank 2.400 p, 40911 Mini Pokémon Center 2.500 p; T525440589 40786 2.250 p.
+  Point-gaver: T525003578 6550800 Barracuda Seas 2.400 p, 6605178 Fish Tank 2.400 p (nr. fra kassen; Brickset 5009044/5009626), 40911 Mini Pokémon Center 2.500 p; T525440589 40786 2.250 p.
   Fakturaer modtaget: 1246960917 (B184), 1246960915 (T525542258, gaver 0 kr, B185), 1246960916 (T525539507, gaver 0 kr, B186).
   K130 Amazon.de 303-5407710-1063503: 40809 Festive Gingerbread House ×3 – €88,20 i alt, **ikke trukket → kronebeløb mangler** (levering 13-01–01-02).
   K131–K132 køb 261204 føtex: 76450 Book Nook: Hogwarts Express 518,54 kr hver (ordre 42116084/faktura 0913482765 = B187; 42116015/0913482772 = B188).
-  Nye lagernumre: N-11387, N-30718 (nyt tema Creator), N-30719, N-40902, N-40911 (nyt tema Pokémon), N-5009044 (findes ikke i Rebrickable – navn/år fra Brickset),
-  N-5009626, N-40795, N-76470, N-40809, N-76450. Navn/år fra Rebrickable, tema/undertema/vejl. €/udgår fra Brickset (kilde i S). "Ikke meldt" = Brickset t.b.a.
+  Nye lagernumre: N-11387, N-30718 (nyt tema Creator), N-30719, N-40902, N-40911 (nyt tema Pokémon), N-6550800 Barracuda Seas,
+  N-6605178 Fish Tank (lagernr. = nr. fra kassen, rettet 04-12; fotos kopieret til nye Drive-mapper – **Thomas sletter de gamle mapper N-5009044 og N-5009626**), N-40795, N-76470, N-40809, N-76450. Navn/år fra Rebrickable, tema/undertema/vejl. €/udgår fra Brickset (kilde i S). "Ikke meldt" = Brickset t.b.a.
   Pr. 01-12 var der 104 linjer, 171 sæt, 66 lagernumre; K098–K100 betalt med BR-mærker (76451, 76424 0 kr; 30724 9,60 kr) og K101–K104 **egen samling**
   (Købsdato 250000, ingen butik, 0 kr): 76934 ×3, 76920, 76935 ×2, 76917 ×2.
   Før 01-12: 97 linjer, 160 sæt, 59 lagernumre. Tilføjet 28-11 (til videresalg, Thomas): K093–K095 køb 260311 (T499812804, faktura 1242396252, B182:
