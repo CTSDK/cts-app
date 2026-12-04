@@ -7,7 +7,7 @@ Thomas koder ikke selv: forklar i almindeligt dansk, ét trin ad gangen, med pr�
 | Område | Hvad | Note |
 |---|---|---|
 | **Lego** | Køb, klargøring, lager, salg af LEGO. CTS-appen + regnearket *cts-app* | `docs/noter/lego.md` |
-| **Retro Design** | Salg af andre ting end LEGO (brødskærere, lamper …) + **Playmobil** (børnenes gamle sæt, sorteres og sælges samlet) | `docs/noter/retro.md` |
+| **Retro Design** | Salg af andre ting end LEGO (brødskærere, lamper …) + **Playmobil** (børnenes gamle sæt, sælges i 3 lots) | `docs/noter/retro.md` |
 | *Vejledning* | Sådan arbejder Thomas med Claude (start, afslut, hukommelse) | `docs/SAADAN.md` |
 | **CTS Web** | Hjemmeside for hele CTS (forside + LEGO / Retro Design / Copenhagen Services), repo `CTSDK/cts-web` | `docs/noter/web.md` |
 | **Økonomi** | Overordnet for hele CTS: Lego + Retro + andre udgifter (Claude, emballage, Excel …), skat | `docs/noter/okonomi.md` |
@@ -54,23 +54,24 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 04-12-2026)
-00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 104 linjer (K001–K104), **171 sæt, 66 lagernumre**. App **v35** + maskinrum **2.7.0** ✅ (04-12); Nyt LEGO-køb fra 2.6.6:
-   stykpris 0, notefelt pr. sæt, "Eget LEGO – ingen købsdato (250000)" uden butik. Køb fra appen testet mod rigtigt ark ✅.
-   Næste: Thomas videresender de **9 manglende LEGO.com-fakturaer** (ordrer i lego.md) → Claude laver bilag (konto 2020, **B184…**) og fylder Fakturanr.
+00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 132 linjer (K001–K132), **202 sæt, 77 lagernumre** (04-12: køb 30-11 LEGO.com ×5 + Amazon.de, føtex 04-12).
+   Næste: Thomas videresender **manglende fakturaer** (9 LEGO.com fra 20.–27.11 + restordrer 11387 ×4 / 76470 ×2 fra 30-11, liste i lego.md) og
+   Amazon-kronebeløbet for 40809 ×3, når det er trukket → Claude laver bilag (konto 2020, næste **B189**) og fylder Fakturanr./beløb.
    **Spørg Thomas:** skal 30724 (9,60 kr, BR-mærker) have bilag? Skal BR-mærker regnes som værdi (som insiderpoint)? Ikke aftalt.
-   **Fejl at undersøge:** Udfør bilagsplan tilføjer ikke rækker i fanen Bilag (27-11 og 28-11) → bed om skærmbillede ved næste kørsel. Se okonomi.md.
+   **Fejl at undersøge:** Udfør bilagsplan siger "5 tilføjet – skrevet fra række 213", men rækkerne er væk bagefter (27-11, 28-11, 04-12).
+   Claude skriver dem selv indtil videre (B184–B188 ✅). Forslag i okonomi.md (flush + læs tilbage) – ikke bygget.
    Cashback 1.784,26 kr afventer (op til 12 uger). Skat af insiderpoint: venter – revisor senere.
-   **App v35 + maskinrum 2.7.0 (lagt ud 04-12, ✅ Thomas "det virker"):** tryk på et foto → flyt, gør til forside, beskær/drej, slet
-   (Nyt LEGO, Brugt, Retro). v34 (Nyt køb-valg, Lager-faner, "X sæt mangler fotos") med. Se lego.md.
+   **App v37 (lagt ud 04-12):** v35 fotos (flyt, forside, beskær/drej, slet) ✅ Thomas; v36 Playmobil fjernet; v37 rettelse i beskæring (fandt via
+   fejlende test). Alle tests grønne 04-12. v36/v37 ikke set hos Thomas endnu. Se lego.md.
    **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
    **LEGO-tilbudsvagt (repo cts-tilbud, 03-12):** udvalgte sæt + 75367, 43277, 77241; Sherlock 10351 slettet (også den daglige prisbesked kl. 12,
    som nu er tom = ingen daglig besked). Ret i `cts-tilbud/kriterier.md`.
-0. **CTS Web:** live; 3 brugte sæt med pris + **66 nye sæt** uden pris; **28 nye sæt har fotos** (02-12: 6 sæt mere). Lagt ud 02-12: pile på fotos (pc),
-   forrige/næste sæt i temaet, søgefelt på temasider, kassebillede i temakort, ny LEGO-tekst "Sealed, retired & complete sets", temaer alfabetisk,
-   Ninja slettet, tema-fotos Sonic + Icons. Næste: fotos af de øvrige 38 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
+0. **CTS Web:** live; 3 brugte sæt med pris + **77 nye sæt** uden pris (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **28 nye sæt har fotos**.
+   Næste: fotos af de øvrige 49 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
    App v25 (Lager: "Alle købsdatoer") ikke testet hos Thomas.
-2. **Playmobil (Retro):** Lot 1 afsluttet 22-11 (ikke på eBay endnu). Resten (8 sæt) → lot 2. Måden i appen skal laves om (spørg Thomas). Se retro.md.
+2. **Playmobil (Retro):** færdig 04-12 – 3 salgsmapper med engelsk tekst, collage-forside og fotos i Drive `CTS/Retro/Playmobil`. Thomas lægger dem på
+   eBay/Catawiki. Fjernet fra appen (v36); **maskinrummets Playmobil-kode fjernes ved næste kodeindkopiering**. Se retro.md.
 3. **Retro:** Thomas tester et rigtigt køb i appen → Claude tjekker "CTS Retro". Derefter Lager + annoncer. Se retro.md.
 4. **Løbende bilag:** Thomas videresender til CTS-Gmail (eller lægger i Drive `CTS/Indbakke til Claude`) → Claude henter selv + laver Bilagsplan → Thomas kører Udfør bilagsplan.
 5. **Thomas, når der er tid:** gamle bilag (Område) i CTS Økonomi → Bilag; 2 manglende San Martino-kvitteringer.
@@ -78,13 +79,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 7. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
 ## Status pr. 04-12-2026
-- ✅ **App v35** + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas).
+- ✅ **App v37** + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas; Playmobil fjernet fra appen).
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
-- ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Playmobil, Lego-sortering, Nyt LEGO.
+- ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt. Brickset-sider kan læses via web-fetch-agent.
-- ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): Overblik, Bilag (til B183), Udgifter, Skat, Kontoplan (ny konto 2020), Bilagsplan.
+- ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): Overblik, Bilag (til B188), Udgifter, Skat, Kontoplan (ny konto 2020), Bilagsplan.
 - ✅ Drive: `CTS/Indbakke til Claude` (flyttet/omdøbt 27-11, samme id). Claude kan selv hente bilag fra CTS-Gmailen og lægge dem i Drive.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
-- ✅ Bilagsnr: 2026 næste **B184**; 2025 næste B029.
-- ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 66 nye sæt, 28 med fotos; pile/swipe, forrige/næste sæt, søgning (lagt ud 02-12, Thomas har set det).
+- ✅ Bilagsnr: 2026 næste **B189**; 2025 næste B029.
+- ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 77 nye sæt, 28 med fotos (seneste udgivelse 04-12).
 - ✅ Noter kopieres til Drive CTS/Noter hver nat. Gmail-forbindelse virker.

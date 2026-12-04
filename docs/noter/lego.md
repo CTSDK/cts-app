@@ -1,13 +1,13 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 04-12-2026: app **v35** + maskinrum **2.7.0** (lagt ud og indkopieret 04-12; ✅ Thomas: "det virker" – fotos i appen, se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Status pr. 04-12-2026: app **v37** + maskinrum **2.7.0** (v35 fotos ✅ Thomas "det virker"; v36 = Playmobil fjernet; v37 = rettelse i beskæring, lagt ud 04-12 – ikke set hos Thomas endnu). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 ## Arkitektur
 - **App:** statisk webapp i roden (`index.html`, `css/`, `js/`) på GitHub Pages: https://ctsdk.github.io/cts-app/ (testtilstand `?mock=1`).
   Hjemmeskærms-app på iPhone (iOS 27.2). ✅ Også installeret og testet 20-11 på **iPad** (Safari → Føj til hjemmeskærm) og **computer**
   (ASUS, Chrome/Edge → Installér): virker uden ny kode; første åbning på ny enhed skal hente alt, før Lager virker. Bredt layout ikke nødvendigt
   (Thomas 20-11). Find computer-appen igen (ikke tjekket – Googles hjælpeside kunne ikke åbnes): Windows-knap → skriv CTS, eller chrome://apps; højreklik på ikonet → Fastgør til proceslinjen. Fotos tages kun med telefonen; computeren bruges til almindeligt arbejde. Offline: service worker (`sw.js`), lokal kopi + udbakke i IndexedDB (`js/lokal.js`, `js/data.js`).
-  Cache-version i `sw.js` (CACHE + listen FILER) og `?v=` i index.html hæves ved hver app-ændring (nu **v35**, lagt ud 04-12; versionen står nederst under Mere). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
+  Cache-version i `sw.js` (CACHE + listen FILER) og `?v=` i index.html hæves ved hver app-ændring (nu **v37**, lagt ud 04-12; versionen står nederst under Mere). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
 - **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.7.0** ✅ hos Thomas 04-12; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
@@ -23,10 +23,10 @@ Status pr. 04-12-2026: app **v35** + maskinrum **2.7.0** (lagt ud og indkopieret
   Skriv formler mens arket er `en_US` (`medEngelsk_`); SUMIFS udvider ikke i ARRAYFORMULA (brug MAP+SUMIFS); LET-navne må ikke ligne celler;
   tekst som "7236-2" skrives med apostrof (`tekst_`).
 - **Tests:** `node tests/beregn.test.js`, `tests/listing.test.js`, `tests/sortering.test.js`, `tests/fragtbilag.test.js`; Playwright (server: `python3 -m http.server 8765`):
-  `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/pm-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne), `tests/nyt-e2e.js` (Nyt LEGO, mock), `tests/fotos-e2e.js` (fotos v35, mock).
+  `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/beskaer-e2e.js` (beskæring, v37), `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne), `tests/nyt-e2e.js` (Nyt LEGO, mock), `tests/fotos-e2e.js` (fotos v35, mock).
   **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js` (fotofunktionerne 2.7.0). Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
-  Kendt: `tests/e2e.js` stopper ved linje 234 (`page.fill` timeout) – fejlede også før v35, ikke undersøgt.
-  Kendt: `tests/retro.test.js` fejler på en forældet versionskontrol ("VERSION 2.4.x", linje 68) – ikke en fejl i koden; ret testen, når der er tid.
+  ✅ 04-12: alle tests grønne. Rettet: retro.test (versionstjek), e2e/tilfoejdb (Nyt køb-valget fra v34) og en ægte fejl i beskæringen
+  (fladen kunne måles som 0×0 → "canvas … width or height of 0"; v37 venter og bruger ellers hele billedet). e2e kørt 30 gange i træk uden fejl.
 
 ## Regnearket cts-app
 - **Indkøb:** A SKU, B Købsdato, C Set nr., D Navn, E Værdi €, F Købspris, G Salg for, H OVP, I Sorteret, J Fotos, K Klar, L Stand, M Platform,
@@ -156,8 +156,18 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Skattemæssig behandling af point **ikke tjekket** – venter (Thomas 28-11); spørg revisor ved CVR. Thomas: point har værdi og er en del af økonomien. Mailtider er 1 time bagud → LEGO-ordrer kl. 23:xx hører til næste dag.
 - **Salg (først købt, først solgt):** appen sælger lagernummeret; maskinrummet vælger ældste købslinje med sæt tilbage og skriver SKU `N-21348.K015` i Salg.
   Salg 2026 E (indkøbspris) slår op i "Nyt LEGO køb" via linje-id; N (skattepligtigt) = "Ja" for N-. (Formlerne rettet direkte i arket 27-11 + i Code.gs formlerSalg_.)
-- **Indhold pr. 01-12:** 104 linjer, **171 sæt, 66 lagernumre**. Tilføjet 01-12 fra appen: K098–K100 betalt med BR-mærker (76451, 76424 0 kr; 30724 9,60 kr – butik LEGO.com/BR,
-  ingen ordre-/fakturanr.) og K101–K104 **egen samling** (Købsdato 250000, ingen butik, 0 kr): 76934 ×3, 76920, 76935 ×2, 76917 ×2. Cellerne W100–W102 rettet af Claude 01-12 (komma → semikolon).
+- **Indhold pr. 04-12:** 132 linjer (K001–K132), **202 sæt, 77 lagernumre**.
+  **Tilføjet 04-12 af Claude (mails videresendt af Thomas):** K105–K130 køb 261130 – LEGO.com 5 ordrer: T525003578, T525440589, T525539507, T525539956
+  (hver 11387 Holiday House 949,95, cashback 47,49 – **restordre, ikke leveret/faktureret**) + T525542258 (76470 ×2 489,96, cashback 48,99 – **restordre**);
+  gaver 30718/30719/40902 (0 kr) på alle 5 ordrer; T525539956 også 40795 Luke Skywalker 83,96 (faktura 1246960917, B184).
+  Point-gaver: T525003578 5009044 Barracuda Seas 2.400 p, 5009626 Fish Tank 2.400 p, 40911 Mini Pokémon Center 2.500 p; T525440589 40786 2.250 p.
+  Fakturaer modtaget: 1246960917 (B184), 1246960915 (T525542258, gaver 0 kr, B185), 1246960916 (T525539507, gaver 0 kr, B186).
+  K130 Amazon.de 303-5407710-1063503: 40809 Festive Gingerbread House ×3 – €88,20 i alt, **ikke trukket → kronebeløb mangler** (levering 13-01–01-02).
+  K131–K132 køb 261204 føtex: 76450 Book Nook: Hogwarts Express 518,54 kr hver (ordre 42116084/faktura 0913482765 = B187; 42116015/0913482772 = B188).
+  Nye lagernumre: N-11387, N-30718 (nyt tema Creator), N-30719, N-40902, N-40911 (nyt tema Pokémon), N-5009044 (findes ikke i Rebrickable – navn/år fra Brickset),
+  N-5009626, N-40795, N-76470, N-40809, N-76450. Navn/år fra Rebrickable, tema/undertema/vejl. €/udgår fra Brickset (kilde i S). "Ikke meldt" = Brickset t.b.a.
+  Pr. 01-12 var der 104 linjer, 171 sæt, 66 lagernumre; K098–K100 betalt med BR-mærker (76451, 76424 0 kr; 30724 9,60 kr) og K101–K104 **egen samling**
+  (Købsdato 250000, ingen butik, 0 kr): 76934 ×3, 76920, 76935 ×2, 76917 ×2.
   Før 01-12: 97 linjer, 160 sæt, 59 lagernumre. Tilføjet 28-11 (til videresalg, Thomas): K093–K095 køb 260311 (T499812804, faktura 1242396252, B182:
   77092 Great Deku Tree, point-gave 40789 Flying Moon Car 2.500 point, GWP 40916; +1.600 point optjent) og K096–K097 køb 260707 (T501880732, faktura 1244279515,
   B183: 21350 Jaws ×2, GWP 40912; +2.080 point). Ingen cashback på dem. Nye lagernumre N-40916 (nyt tema Botanicals), N-21350, N-40789, N-40912, N-77092.
@@ -165,8 +175,9 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Proshop 70650451 (14.476), ToySpace ×4 (7.860), tulli DK12489117 (4.703 inkl. fragt), BR ×2 (11.900,80 + 3.101,80). I alt netto 75.946,65 kr.
   Point-gaver (nr. fra kassen): 6607198 Retro Space Explorer (Rebrickable 5009806) 2.400 p, 40786 2.250 p, 40910 2.500 p, 6671142 M-Tron (faktura: 5010880) 2.400 p,
   6671145 Mini Santa's Workshop (faktura: 5010881) 2.400 p.
-  **Fakturaer modtaget** (5 af 14 LEGO.com-ordrer i nov.): T522734486, T522729146, T524151800, T524241833, T524254323. **Mangler 9:** T521830819, T522732263,
+  **Fakturaer modtaget** (5 af 14 LEGO.com-ordrer 20.–27.11): T522734486, T522729146, T524151800, T524241833, T524254323. **Mangler 9:** T521830819, T522732263,
   T522735353, T522736079, T523197322 + T523317188 (restordrer Arkham Asylum), T524109835, T524149664, T524151417.
+  **Mangler også (køb 30-11):** fakturaer for de 5 restordrer (4 × 11387, 76470 ×2) og for gaverne/point-gaverne i T525003578 og T525440589.
   Vejl. pris DKK kun for 11377/10333/10354 (Thomas' skærmbilleder lego.com). Tema = Brickset (fx 40786 under Ideas, 40910 BrickHeadz, 6671145 Seasonal – Thomas: fint).
   Alt til salg. DB: 50 sæt tilføjet 27-11 (F = "Tilføjet af Claude 27-11-2026 (Rebrickable navn/år, Brickset tema)").
 - **App v30:** Lego-forsiden → **"Nyt LEGO – køb"** (dato, butik, ordre-/fakturanr., cashback %, point-faktor; linjer med sæt nr., antal, stykpris, gave) og
@@ -186,7 +197,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Tryk på et foto → **Flyt til venstre/højre**, **Gør til nr. 1 (forside)**, **Beskær / drej** (drej-knap kun ved redigering; erstatter fotoet),
   **Slet foto** (Drives papirkurv, 30 dage). Efter slet/flyt nummereres fotoene igen 01, 02, 03 … Foto der venter i udbakken kan slettes før det sendes.
   Kræver net (kaldes direkte, ikke via udbakken). Maskinrum-kald: `fotoListe`, `fotoHent`, `fotoSlet`, `fotoErstat`, `fotoRaekkefoelge` (type brugt/nyt/retro).
-  Arkets foto-kolonne opdateres (Indkøb J / Nyt LEGO lager R antal / Retro Fotos). **Ikke med:** Playmobil og Lego-sortering (fotos af dele) – aftalt "senere".
+  Arkets foto-kolonne opdateres (Indkøb J / Nyt LEGO lager R antal / Retro Fotos). **Ikke med:** Lego-sortering (fotos af dele) – aftalt "senere".
   **Hjemmesiden opdateres ikke af sig selv**, når fotos slettes/flyttes i appen – se web.md.
 - **Hjemmeside:** nye sæt i arket → websiden laves i samme opgave; ved hver samtale tjekkes arket mod web. Se web.md → "Rutine".
 - **Bilag:** konto 2020 "Varekøb – nye sæt fra butikker". Claude henter selv faktura-PDF'er fra CTS-Gmailen (Thomas videresender). Se okonomi.md.
