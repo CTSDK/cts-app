@@ -8,7 +8,7 @@ Tjek-nyt 04-12: arket og web ens (77/77). **Lagt ud 04-12** (Thomas "læg ud"; s
 tema-fotos **Harry Potter** (Harry fra kassen 76450) og **BrickHeadz** (Luke 40795), **Icons** zoomet ind (fra 10367/01, kanten foroven væk).
 **Fotos – 28 nye sæt har galleri:** 30-11 Speed Champions 76924, 77253, 77255, 77256, 77257, 77259; 01-12 76451, 76424, 30724, 76934, 76920, 76935, 76917,
 6671142, 6671145, 40918, 40914, 76467, 40789, 40912, 40916, 21348 (3 fotos); **02-12** 77117 (2), 10351 (4), 75373 (3), 10367 (4), 75412 (4), 75400 (4).
-Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). Øvrige 47 nye sæt: ingen fotos endnu (30 har fotos).
+Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). **45 nye sæt har fotos** (04-12: 15 sæt mere på arbejdsgrenen – venter på "læg det ud"); 32 har ingen fotos i appen endnu.
 Dele rettet efter kassen: 76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135, 77257 → 287, **10367 → 1201** (02-12). 75373: dele står ikke på kassen (110 fra Rebrickable).
 
 **Lagt ud 02-12 (Thomas sagde "læg det ud"; testet med Playwright pc + iPhone, Thomas har set det live og siger det virker):**
@@ -79,8 +79,10 @@ Dele rettet efter kassen: 76451 → 639, 21348 → 3745, 6671142 → 150, 667114
 ## Rutine: nye LEGO-sæt og lager på web (Thomas 29-11: "A og 1")
 Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige efter. Thomas siger stadig **"læg det ud"** – intet lægges ud automatisk.
 1. **Når Claude skriver nye sæt i arket** (Nyt LEGO køb/lager): websiden laves i **samme opgave** (med i det samlede forslag til Thomas).
-2. **Ved hver ny samtale:** Claude læser `'Nyt LEGO lager'!A3:I` (kun A Lagernr. og I På lager) → skriver "N-xxxx antal" pr. linje i en fil i scratchpad →
-   `node scripts/tjek-nyt.mjs <fil>` i `cts-web`. Script ændrer intet; viser *mangler på web*, *på web men ikke i arket*, *antal forskelligt / UDSOLGT*.
+2. **Ved hver ny samtale:** Claude læser `'Nyt LEGO lager'!A3:A`, `I3:I` og `R3:R` (Lagernr., På lager, Fotos) → skriver "N-xxxx antal fotos" pr. linje i en fil i scratchpad →
+   `node scripts/tjek-nyt.mjs <fil>` i `cts-web`. Script ændrer intet; viser *mangler på web*, *på web men ikke i arket*, *antal forskelligt / UDSOLGT*
+   og (fra 04-12) **fotos i appen, men ikke på web** → foreslå at lægge dem på (fast måde ovenfor). "Flere fotos i appen end på web" er ofte med vilje
+   (uskarpe springes over: 21348.04, 60445.02, 76450.04). 04-12 manglede 15 sæt fotos på web, fordi tjekket ikke så på fotos – derfor udvidet.
    Ingen forskelle → sig det i én linje og fortsæt med dagens opgave. Forskelle → fortæl Thomas og foreslå rettelsen.
    (Køb lavet i appen går direkte i arket – derfor tjekket ved start.)
 3. **Fast fremgangsmåde for rettelsen:** nyt sæt → nyt objekt i `src/data/nyt.ts` (navn/år/tema/undertema/antal fra arket, dele fra Rebrickable API,
@@ -89,7 +91,7 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige 47 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+1. **Fotos af kasserne** til de øvrige 32 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
    hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
 2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
 3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).

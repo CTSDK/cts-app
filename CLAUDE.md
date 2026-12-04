@@ -66,8 +66,9 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
    **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
    **LEGO-tilbudsvagt (repo cts-tilbud, 03-12):** udvalgte sæt + 75367, 43277, 77241; Sherlock 10351 slettet (også den daglige prisbesked kl. 12,
    som nu er tom = ingen daglig besked). Ret i `cts-tilbud/kriterier.md`.
-0. **CTS Web:** live; 3 brugte sæt med pris + **77 nye sæt** uden pris (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **30 nye sæt har fotos**.
-   Lagt ud 04-12: 6550800/6605178 med fotos (30 nye sæt har fotos) + tema-fotos HP/BrickHeadz/Icons. Næste: fotos af de øvrige 47 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
+0. **CTS Web:** live; 3 brugte sæt med pris + **77 nye sæt** uden pris (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **30 nye sæt har fotos på web (45 på arbejdsgrenen)**.
+   Lagt ud 04-12: 6550800/6605178 med fotos + tema-fotos HP/BrickHeadz/Icons. **Arbejdsgren venter på "læg det ud": fotos på 15 sæt mere (i alt 45).**
+   tjek-nyt tjekker nu også fotos (kolonne R). Næste: fotos af de øvrige 32 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
    App v25 (Lager: "Alle købsdatoer") ikke testet hos Thomas.
 2. **Playmobil (Retro):** færdig 04-12 – 3 salgsmapper med engelsk tekst, collage-forside og fotos i Drive `CTS/Retro/Playmobil`. Thomas lægger dem på
