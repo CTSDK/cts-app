@@ -53,15 +53,18 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 02-12-2026)
-00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 104 linjer (K001–K104), **171 sæt, 66 lagernumre**. App **v34** (02-12) + maskinrum **2.6.6** ✅ (01-12):
+## Næste (pr. 04-12-2026)
+00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 104 linjer (K001–K104), **171 sæt, 66 lagernumre**. App **v35** + maskinrum **2.7.0** ✅ (04-12); Nyt LEGO-køb fra 2.6.6:
    stykpris 0, notefelt pr. sæt, "Eget LEGO – ingen købsdato (250000)" uden butik. Køb fra appen testet mod rigtigt ark ✅.
    Næste: Thomas videresender de **9 manglende LEGO.com-fakturaer** (ordrer i lego.md) → Claude laver bilag (konto 2020, **B184…**) og fylder Fakturanr.
    **Spørg Thomas:** skal 30724 (9,60 kr, BR-mærker) have bilag? Skal BR-mærker regnes som værdi (som insiderpoint)? Ikke aftalt.
    **Fejl at undersøge:** Udfør bilagsplan tilføjer ikke rækker i fanen Bilag (27-11 og 28-11) → bed om skærmbillede ved næste kørsel. Se okonomi.md.
    Cashback 1.784,26 kr afventer (op til 12 uger). Skat af insiderpoint: venter – revisor senere.
-   **App v34 (lagt ud 02-12, kun testet i testtilstand):** Nyt køb → valg "Nyt brugt køb"/"Nyt LEGO-køb"; Lager → faner Brugt | Nyt LEGO;
-   "X sæt mangler fotos" i Nyt LEGO-lager. **Thomas tjekker** (Mere → App-version 34). Se lego.md.
+   **App v35 + maskinrum 2.7.0 (lagt ud 04-12, ✅ Thomas "det virker"):** tryk på et foto → flyt, gør til forside, beskær/drej, slet
+   (Nyt LEGO, Brugt, Retro). v34 (Nyt køb-valg, Lager-faner, "X sæt mangler fotos") med. Se lego.md.
+   **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
+   **LEGO-tilbudsvagt (repo cts-tilbud, 03-12):** udvalgte sæt + 75367, 43277, 77241; Sherlock 10351 slettet (også den daglige prisbesked kl. 12,
+   som nu er tom = ingen daglig besked). Ret i `cts-tilbud/kriterier.md`.
 0. **CTS Web:** live; 3 brugte sæt med pris + **66 nye sæt** uden pris; **28 nye sæt har fotos** (02-12: 6 sæt mere). Lagt ud 02-12: pile på fotos (pc),
    forrige/næste sæt i temaet, søgefelt på temasider, kassebillede i temakort, ny LEGO-tekst "Sealed, retired & complete sets", temaer alfabetisk,
    Ninja slettet, tema-fotos Sonic + Icons. Næste: fotos af de øvrige 38 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
@@ -74,8 +77,8 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 6. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr (okonomi.md); webshop (web.md).
 7. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
-## Status pr. 02-12-2026
-- ✅ **App v34** (lagt ud 02-12; v33-funktioner testet mod rigtigt ark 01-12, v34-menu/faner kun i testtilstand) + **maskinrum 2.6.6** (01-12, indkopieret af Thomas).
+## Status pr. 04-12-2026
+- ✅ **App v35** + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas).
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Playmobil, Lego-sortering, Nyt LEGO.
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt. Brickset-sider kan læses via web-fetch-agent.

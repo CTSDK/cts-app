@@ -67,7 +67,8 @@ Dele rettet efter kassen: 76451 → 639, 21348 → 3745, 6671142 → 150, 667114
 - **Fotos til nye sæt (fast måde, 30-11):** Thomas tager fotos i appen → Drive `CTS/Lager/Nyt LEGO/<lagernr>/<lagernr>.NN.jpg` (mappe-id `1aIckVJW8-O4KfkJ1SgoJWLf8c5E6CX3y`).
   Claude henter (hjælpe-agent, laver også oversigtsbillede) → viser Thomas → tjekker nr./dele på kassen mod `nyt.ts` → **kassens forside altid først** (Thomas 30-11),
   så bagside → `public/img/lego/<sætnr>/01.jpg, 02.jpg` + `t-01/t-02` (1600/240 px, EXIF væk) → én linje pr. sæt i `src/data/nyt-fotos.ts` (bredde/højde) → build → skærmbilleder.
-  Appens rækkefølge (.01/.02) er ikke altid forside først – tjek hver gang.
+  Appens rækkefølge (.01/.02) er ikke altid forside først – tjek hver gang. Fra app v35 (04-12) kan Thomas selv slette, flytte, beskære og dreje fotos i appen
+  (numrene skifter) → siden opdateres IKKE af sig selv; spørg Thomas, om fotos af sæt, der allerede er på siden, er ændret, og hent dem igen.
 - **Nye sæt (27-11):** data genereret i `src/data/nyt.ts` (fra arket "Nyt LEGO lager": Rebrickable navn/år/dele, Brickset tema, antal = købt) → lægges ind i `sets`
   i `lego.ts`; sider via `src/pages/lego/[no].astro` + `de/lego/[no].astro`; temaside `LegoTheme.astro` + `lego/theme/[slug].astro`. Antal på lager: se "Rutine" nedenfor.
 - `cts-web` har sin egen korte kopi af disse noter (`CLAUDE.md` + `docs/noter/web.md`).

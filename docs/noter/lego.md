@@ -1,14 +1,14 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 02-12-2026: app **v34** (lagt ud 02-12, GitHub-udgivelse grøn; ikke bekræftet på Thomas' telefon endnu) + maskinrum **2.6.6** (✅ indkopieret hos Thomas 01-12; Nyt LEGO – se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Status pr. 04-12-2026: app **v35** + maskinrum **2.7.0** (lagt ud og indkopieret 04-12; ✅ Thomas: "det virker" – fotos i appen, se nedenfor). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 ## Arkitektur
 - **App:** statisk webapp i roden (`index.html`, `css/`, `js/`) på GitHub Pages: https://ctsdk.github.io/cts-app/ (testtilstand `?mock=1`).
   Hjemmeskærms-app på iPhone (iOS 27.2). ✅ Også installeret og testet 20-11 på **iPad** (Safari → Føj til hjemmeskærm) og **computer**
   (ASUS, Chrome/Edge → Installér): virker uden ny kode; første åbning på ny enhed skal hente alt, før Lager virker. Bredt layout ikke nødvendigt
   (Thomas 20-11). Find computer-appen igen (ikke tjekket – Googles hjælpeside kunne ikke åbnes): Windows-knap → skriv CTS, eller chrome://apps; højreklik på ikonet → Fastgør til proceslinjen. Fotos tages kun med telefonen; computeren bruges til almindeligt arbejde. Offline: service worker (`sw.js`), lokal kopi + udbakke i IndexedDB (`js/lokal.js`, `js/data.js`).
-  Cache-version i `sw.js` (CACHE + listen FILER) og `?v=` i index.html hæves ved hver app-ændring (nu **v34**, lagt ud 02-12; versionen står nederst under Mere). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
-- **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.6.6** ✅ hos Thomas 01-12; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
+  Cache-version i `sw.js` (CACHE + listen FILER) og `?v=` i index.html hæves ved hver app-ændring (nu **v35**, lagt ud 04-12; versionen står nederst under Mere). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
+- **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.7.0** ✅ hos Thomas 04-12; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
@@ -23,8 +23,9 @@ Status pr. 02-12-2026: app **v34** (lagt ud 02-12, GitHub-udgivelse grøn; ikke 
   Skriv formler mens arket er `en_US` (`medEngelsk_`); SUMIFS udvider ikke i ARRAYFORMULA (brug MAP+SUMIFS); LET-navne må ikke ligne celler;
   tekst som "7236-2" skrives med apostrof (`tekst_`).
 - **Tests:** `node tests/beregn.test.js`, `tests/listing.test.js`, `tests/sortering.test.js`, `tests/fragtbilag.test.js`; Playwright (server: `python3 -m http.server 8765`):
-  `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/pm-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne), `tests/nyt-e2e.js` (Nyt LEGO, mock).
-  **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data). Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
+  `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/pm-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne), `tests/nyt-e2e.js` (Nyt LEGO, mock), `tests/fotos-e2e.js` (fotos v35, mock).
+  **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js` (fotofunktionerne 2.7.0). Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
+  Kendt: `tests/e2e.js` stopper ved linje 234 (`page.fill` timeout) – fejlede også før v35, ikke undersøgt.
   Kendt: `tests/retro.test.js` fejler på en forældet versionskontrol ("VERSION 2.4.x", linje 68) – ikke en fejl i koden; ret testen, når der er tid.
 
 ## Regnearket cts-app
@@ -180,6 +181,13 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   **Menubjælken:** "Nyt køb" åbner et valg: **Nyt brugt køb** (koeb1) / **Nyt LEGO-køb** (nyt). "Lager" åbner én side med fanerne **Brugt | Nyt LEGO**
   (husker sidst brugte fane). Senere evt. fane "Alle" – kræver aftale om, hvad kortene viser (brugt: stand/eBay; nyt: antal/fotos).
   **Nyt LEGO-lager:** linje "**X sæt mangler fotos** · tryk for at se dem" (sæt på lager uden fotos) → viser kun dem; tryk igen = alle.
+- **Fotos i appen – app v35 + maskinrum 2.7.0 (04-12; testet i testtilstand + `tests/fotos-gs.test.js`; ✅ Thomas 04-12 "det virker"):**
+  Gælder **Nyt LEGO (kassefotos), Brugt LEGO (klargøring) og Retro**. Appen viser fotoene i Drive (01, 02 …; Drives egne miniaturer, ellers telefonens).
+  Tryk på et foto → **Flyt til venstre/højre**, **Gør til nr. 1 (forside)**, **Beskær / drej** (drej-knap kun ved redigering; erstatter fotoet),
+  **Slet foto** (Drives papirkurv, 30 dage). Efter slet/flyt nummereres fotoene igen 01, 02, 03 … Foto der venter i udbakken kan slettes før det sendes.
+  Kræver net (kaldes direkte, ikke via udbakken). Maskinrum-kald: `fotoListe`, `fotoHent`, `fotoSlet`, `fotoErstat`, `fotoRaekkefoelge` (type brugt/nyt/retro).
+  Arkets foto-kolonne opdateres (Indkøb J / Nyt LEGO lager R antal / Retro Fotos). **Ikke med:** Playmobil og Lego-sortering (fotos af dele) – aftalt "senere".
+  **Hjemmesiden opdateres ikke af sig selv**, når fotos slettes/flyttes i appen – se web.md.
 - **Hjemmeside:** nye sæt i arket → websiden laves i samme opgave; ved hver samtale tjekkes arket mod web. Se web.md → "Rutine".
 - **Bilag:** konto 2020 "Varekøb – nye sæt fra butikker". Claude henter selv faktura-PDF'er fra CTS-Gmailen (Thomas videresender). Se okonomi.md.
 

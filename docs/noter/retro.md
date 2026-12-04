@@ -41,6 +41,7 @@ Status pr. 08-11-2026: **trin 1 bygget og installeret hos Thomas (app v19 + mask
   Fotos: `CTS/Retro/Lager/<ÅÅMMDD>/<SKU>.NN.jpg`. API: retroMaerker, retroOpretKoeb, retroHentKoeb, retroGemTing, retroUploadFoto.
 - **App v17:** Hjem → Retro Design → Registrér nyt køb (side 1: dato, pris, hvor købt, linjer type/producent/kode/model/antal, SKU vises live)
   → Klargør (designer, farve, kendetegn, stand, arbejde, noter, klar + live-kamera/fotos som Lego). Lager og Salg: "kommer senere".
+  Fotos (app v35 + maskinrum 2.7.0, 04-12): tryk på et foto → flyt, gør til nr. 1, beskær/drej, slet (som Lego – se lego.md).
 - SKU-detaljer: æøå → AE/OE/AA, kun A–Z/0–9 (fx "Radio/TV-kabinet" → RADIOTVKABINET). Flere ens → -a, -b … Tilføjes en ens ting senere,
   omdøbes en enlig ting til -a (også dens fotos).
 - **Tilføj til eksisterende køb:** beløbet lægges til købets samlede pris, og hele prisen fordeles igen ligeligt (bekræftet af Thomas 08-11).
