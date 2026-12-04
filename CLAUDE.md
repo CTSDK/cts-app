@@ -54,6 +54,10 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 04-12-2026)
+000. **Brickset-nøgle – først i ny samtale:** tjek at `BRICKSET_API_KEY` findes (vis ALDRIG værdien) og test med `checkKey`
+   (tæller ikke med i grænsen; kun getSets tæller). Aftalt 04-12: priser i **euro** (RRP €), "Launch/exit" = hvornår sættet udgår.
+   **Spørg Thomas:** hvad mener han med "omregneren" (findes i arket/appen, eller skal Claude omregne → aftal kurs/kilde)?
+   **Spørg Thomas:** hvad skal API'et bruges til (a: opslag i samtaler, b: app/maskinrum, c: tilbudsvagt)? Indtil da: siden er nok til enkelte opslag.
 00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 132 linjer (K001–K132), **202 sæt, 77 lagernumre** (04-12: køb 30-11 LEGO.com ×5 + Amazon.de, føtex 04-12).
    Næste: Thomas videresender **manglende fakturaer** (9 LEGO.com fra 20.–27.11 + restordrer 11387 ×4 / 76470 ×2 fra 30-11, liste i lego.md) og
    Amazon-kronebeløbet for 40809 ×3, når det er trukket → Claude laver bilag (konto 2020, næste **B189**) og fylder Fakturanr./beløb.
@@ -83,7 +87,10 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - ✅ **App v37** + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas; Playmobil fjernet fra appen).
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
-- ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt. Brickset-sider kan læses via web-fetch-agent.
+- ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt.
+  **Brickset:** siderne læses direkte med curl (testet 04-12, fx brickset.com/sets/10367-1 → navn, tema, år, klodser, RRP £/$/€, Launch/exit, EAN).
+  **Brickset API v3** (https://brickset.com/api/v3.asmx/{metode}, nøgle som parameter `apiKey`, daglig grænse): Thomas har fået nøgle 04-12 og lagt den
+  som miljøvariabel `BRICKSET_API_KEY` (Default-miljøet; netværkshemmelighed virker ikke, da nøglen skal stå i opslaget). **Ikke testet.**
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): Overblik, Bilag (til B188), Udgifter, Skat, Kontoplan (ny konto 2020), Bilagsplan.
 - ✅ Drive: `CTS/Indbakke til Claude` (flyttet/omdøbt 27-11, samme id). Claude kan selv hente bilag fra CTS-Gmailen og lægge dem i Drive.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
