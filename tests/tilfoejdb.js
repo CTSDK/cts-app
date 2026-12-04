@@ -20,7 +20,7 @@ const mock = p => p.evaluate(() => JSON.parse(localStorage.getItem('cts.mock')))
   await page.waitForSelector('#forbindelse.ok');
 
   // 1) Nyt køb side 1: ukendt sæt → Tilføj til DB
-  await page.click('.fanebar [data-fane="koeb1"]');
+  await page.click('.fanebar [data-fane="koeb1"]'); await page.click('#koebvalg [data-gaa="koeb1"]');
   const inp = page.locator('#k1-linjer .linje input').first();
   await inp.click(); await inp.pressSequentially('31100-1');       // som Rebrickable skriver det
   await page.waitForFunction(() => document.querySelector('#k1-linjer .navn').textContent.includes('Sæt findes ikke'));
@@ -68,7 +68,7 @@ const mock = p => p.evaluate(() => JSON.parse(localStorage.getItem('cts.mock')))
   await page.waitForFunction(() => (JSON.parse(localStorage.getItem('cts.mock')).db || {})['30343'], null, { timeout: 15000 });
   // genindlæs: ny kopi fra Sheets har stadig begge sæt
   await page.reload(); await page.waitForSelector('#forbindelse.ok');
-  await page.click('.fanebar [data-fane="koeb1"]');
+  await page.click('.fanebar [data-fane="koeb1"]'); await page.click('#koebvalg [data-gaa="koeb1"]');
   const sidste = page.locator('#k1-linjer .linje input').last();
   await sidste.click(); await sidste.pressSequentially('30343');
   await page.waitForFunction(() => [...document.querySelectorAll('#k1-linjer .navn')].some(e => e.textContent === 'McLaren Elva (2021)'));

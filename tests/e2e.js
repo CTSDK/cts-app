@@ -230,7 +230,7 @@ fs.mkdirSync(UD, { recursive: true });
 
   // Samme batch igen skal afvises
   await page.click('.top .tilbage >> visible=true');
-  await page.click('.fanebar [data-fane="koeb1"]');
+  await page.click('.fanebar [data-fane="koeb1"]'); await page.click('#koebvalg [data-gaa="koeb1"]');
   await page.fill('#k1-dato', '2026-10-28'); await page.fill('#k1-pris', '100');
   const f = page.locator('#k1-linjer .linje input').first(); await f.click(); await f.pressSequentially('6086');
   await page.waitForSelector('#k1-linjer .navn.fundet');
@@ -270,7 +270,7 @@ fs.mkdirSync(UD, { recursive: true });
   // Nyt køb offline med lokal sæt-database
   await page.click('#k3-tilbage');
   await page.click('.top .tilbage >> visible=true');
-  await page.click('.fanebar [data-fane="koeb1"]');
+  await page.click('.fanebar [data-fane="koeb1"]'); await page.click('#koebvalg [data-gaa="koeb1"]');
   await page.fill('#k1-dato', '2026-11-06'); await page.fill('#k1-pris', '500');
   const g = page.locator('#k1-linjer .linje input').first(); await g.click(); await g.pressSequentially('6086');
   await page.waitForSelector('#k1-linjer .navn.fundet');

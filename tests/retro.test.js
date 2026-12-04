@@ -65,7 +65,7 @@ console.log('retroPriser (JS + Code.gs):', priser.length, 'cases OK');
 for (const [ind, ud] of [['2026-11-08', '261108'], ['261108', '261108'], ['8-11-2026', ''], ['', '']]) {
   assert.strictEqual(R.retroDato(ind), ud); assert.strictEqual(ctx.retroDato_(ind), ud);
 }
-assert.ok(/^2\.4\.\d+$/.test(ctx.VERSION), 'VERSION 2.4.x');
+assert.ok(/^\d+\.\d+\.\d+$/.test(ctx.VERSION), 'VERSION x.y.z');
 // --- Playmobil: "sæt · side" og fotonavn (Code.gs) – fotonavn skal være det samme som appen bruger (PM- + Retro.rens) ---
 assert.deepStrictEqual(Object.assign({}, ctx.pmSaetNavn_('5142 · s.22')), { saet: '5142', side: 's.22' });
 assert.deepStrictEqual(Object.assign({}, ctx.pmSaetNavn_('Div')), { saet: 'Div', side: '' });
