@@ -171,7 +171,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Før 01-12: 97 linjer, 160 sæt, 59 lagernumre. Tilføjet 28-11 (til videresalg, Thomas): K093–K095 køb 260311 (T499812804, faktura 1242396252, B182:
   77092 Great Deku Tree, point-gave 40789 Flying Moon Car 2.500 point, GWP 40916; +1.600 point optjent) og K096–K097 køb 260707 (T501880732, faktura 1244279515,
   B183: 21350 Jaws ×2, GWP 40912; +2.080 point). Ingen cashback på dem. Nye lagernumre N-40916 (nyt tema Botanicals), N-21350, N-40789, N-40912, N-77092.
-  Første indhold 27-11 (20.–27.11): LEGO.com 14 ordrer (35.689,31 kr, cashback 1.784,26 afventer – op til 12 uger),
+  Første indhold 27-11 (20.–27.11): LEGO.com 14 ordrer (35.689,31 kr, cashback 1.784,26 afventer – op til 12 uger; med køb 30-11 i alt 2.027,40 i arket),
   Proshop 70650451 (14.476), ToySpace ×4 (7.860), tulli DK12489117 (4.703 inkl. fragt), BR ×2 (11.900,80 + 3.101,80). I alt netto 75.946,65 kr.
   Point-gaver (nr. fra kassen): 6607198 Retro Space Explorer (Rebrickable 5009806) 2.400 p, 40786 2.250 p, 40910 2.500 p, 6671142 M-Tron (faktura: 5010880) 2.400 p,
   6671145 Mini Santa's Workshop (faktura: 5010881) 2.400 p.
@@ -201,6 +201,24 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   **Hjemmesiden opdateres ikke af sig selv**, når fotos slettes/flyttes i appen – se web.md.
 - **Hjemmeside:** nye sæt i arket → websiden laves i samme opgave; ved hver samtale tjekkes arket mod web. Se web.md → "Rutine".
 - **Bilag:** konto 2020 "Varekøb – nye sæt fra butikker". Claude henter selv faktura-PDF'er fra CTS-Gmailen (Thomas videresender). Se okonomi.md.
+
+## Udgår 2027 og priser (bygget og kontrolleret 04-12)
+- **Fane "Udgår 2027 (Brickset)"** (sheetId 1923490427, rækker 3–405, 403 sæt der forventes at udgå i 2027; juli = 115 sæt inkl. feb., december = 288).
+  A Sæt nr., B Navn, C Rating (Brickset; tom hvis ingen/0), D Antal stemmer, E Tema, F Undertema, G År, H Klodser, I Vejl. pris € (DE), J Forventet udgår (API = skøn),
+  K På vores lager, L Bekræftet (kun 42697 er bekræftet på Brickset-siden; resten "t.b.a."), M Link til Brickset,
+  N Vejl. pris DKK (LEGO.com DK via Brickset; 296 af 403), O LEGO.com DK nu, P rabat %, Q Toyspace (305 sæt), R %, S Legekæden (245 sæt), T %,
+  U Bedste butik, V Bedste pris, W Bedste rabat %, X Priser tjekket (dato). Filter på A2:X405.
+  **Thomas sorterer selv fanen (fx efter Tema) → læs altid kolonne A og skriv efter sætnummer, aldrig efter rækkenummer.**
+- **Fane "Prislog"** (sheetId 1870323187): én linje pr. sæt pr. butik pr. tjek: A Dato, B Sæt nr., C Navn (opslag), D Butik, E Pris, F Vejl. pris DKK, G Rabat %, H Udgår (opslag).
+  04-12: 846 linjer. Nye tjek tilføjes nederst → statistik/udsving senere.
+- **Sådan hentes priserne:** Brickset `https://brickset.com/buy/vendor-lego/availability-In-Stock/order-dateadded/page-N` (19 sider) med cookie
+  `PreferredCountry2=CountryCode=DK&CountryName=Denmark` → pris, `originalprice` (= vejl. pris DK, når nedsat), rabat. Butikker: `Cts-tilbud/hent.py`
+  (`pris_toyspace`, `pris_shopify` for Legekæden). Rating/stemmer/udgår: Brickset API getSets.
+- **Aftalt med Thomas 04-12:** alle 2027-sæt, prioritet juli; pris vises som % rabat; følg kampagner (LEGO x4/x2 point + GWP, BR's store rabatter,
+  Proshops begrænsede rabatter). BR og Proshop kan ikke læses herfra; Thomas vil **ikke** have nyhedsbreve og **ikke** Coolshop (endnu).
+- Største rabatter 04-12 (Toyspace): 77237 46 %, 76461 45 %, 77239 45 %, 77119 44 %, 11221 44 %, 11209 42 %.
+- **Næste:** købsliste (rating + rabat + udgår), kampagne-overvågning (LEGO via Brickset-nyheder og /buy …/order-percentdiscount), nyt pristjek → Prislog.
+- **Point-gaver:** pointprisen fra Thomas' skærmbilleder (100 point = 5 kr) er vejl. pris; ikke gæt.
 
 ## Kendte forhold / næste i Lego
 - Tom række 12 i Salg 2026 (var række 5; sandsynligvis fra importen) – ikke rørt; spørg før sletning.

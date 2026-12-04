@@ -54,22 +54,22 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 04-12-2026)
-000. **Brickset-nøgle – først i ny samtale:** tjek at `BRICKSET_API_KEY` findes (vis ALDRIG værdien) og test med `checkKey`
-   (tæller ikke med i grænsen; kun getSets tæller). Aftalt 04-12: priser i **euro** (RRP €), "Launch/exit" = hvornår sættet udgår.
-   **Spørg Thomas:** hvad mener han med "omregneren" (findes i arket/appen, eller skal Claude omregne → aftal kurs/kilde)?
-   **Spørg Thomas:** hvad skal API'et bruges til (a: opslag i samtaler, b: app/maskinrum, c: tilbudsvagt)? Indtil da: siden er nok til enkelte opslag.
+000. **Køb af sæt der udgår 2027 – se lego.md → "Udgår 2027 og priser".** Fanerne "Udgår 2027 (Brickset)" (403 sæt) og "Prislog" er bygget og
+   kontrolleret 04-12 (0 fejl). **Næste (Claude foreslog, Thomas ikke valgt endnu):** 1) købsliste (rating + bedste rabat + udgår, juli 2027 først),
+   2) kampagner hos LEGO (x2/x4 point, GWP) via Brickset-nyheder, 3) nyt pristjek → nye linjer i Prislog. **Skriv altid efter sætnummer** (Thomas sorterer fanerne).
 00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 132 linjer (K001–K132), **202 sæt, 77 lagernumre** (04-12: køb 30-11 LEGO.com ×5 + Amazon.de, føtex 04-12).
    Næste: Thomas videresender **manglende fakturaer** (9 LEGO.com fra 20.–27.11 + restordrer 11387 ×4 / 76470 ×2 fra 30-11, liste i lego.md) og
    Amazon-kronebeløbet for 40809 ×3, når det er trukket → Claude laver bilag (konto 2020, næste **B189**) og fylder Fakturanr./beløb.
    **Spørg Thomas:** skal 30724 (9,60 kr, BR-mærker) have bilag? Skal BR-mærker regnes som værdi (som insiderpoint)? Ikke aftalt.
    **Fejl at undersøge:** Udfør bilagsplan siger "5 tilføjet – skrevet fra række 213", men rækkerne er væk bagefter (27-11, 28-11, 04-12).
    Claude skriver dem selv indtil videre (B184–B188 ✅). Forslag i okonomi.md (flush + læs tilbage) – ikke bygget.
-   Cashback 1.784,26 kr afventer (op til 12 uger). Skat af insiderpoint: venter – revisor senere.
+   Cashback afventer: 2.027,40 kr i arket (= 1.784,26 fra 20.–27.11 + 243,14 fra 30-11), op til 12 uger.
+   **Rigtige penge pr. 04-12** (arkets række 1): betalt 87.321,12 kr (inkl. fragt) − cashback 2.027,40 − optjente point 58.484 p (2.924,20 kr) = **82.369,52 kr**.
+   Point mangler stadig for restordrerne 76300 ×2, 11387 ×4, 76470 ×2 (kommer ved fakturering). Amazon 40809 ×3 ikke med (kronebeløb mangler). Skat af insiderpoint: venter – revisor senere.
    **App v37 (lagt ud 04-12):** v35 fotos (flyt, forside, beskær/drej, slet) ✅ Thomas; v36 Playmobil fjernet; v37 rettelse i beskæring (fandt via
    fejlende test). Alle tests grønne 04-12. v36/v37 ikke set hos Thomas endnu. Se lego.md.
    **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
-   **LEGO-tilbudsvagt (repo cts-tilbud, 03-12):** udvalgte sæt + 75367, 43277, 77241; Sherlock 10351 slettet (også den daglige prisbesked kl. 12,
-   som nu er tom = ingen daglig besked). Ret i `cts-tilbud/kriterier.md`.
+   **LEGO-tilbudsvagt (repo cts-tilbud): sat på PAUSE af Thomas 04-12** (ntfy virker ikke for ham; kunne ikke slettes herfra). Pristjek laves i stedet i samtalerne.
 0. **CTS Web:** live; 3 brugte sæt med pris + **77 nye sæt** uden pris (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **45 nye sæt har fotos på web**.
    Lagt ud 04-12: 6550800/6605178 med fotos + tema-fotos HP/BrickHeadz/Icons. Lagt ud 04-12: fotos på 15 sæt mere (i alt 45).
    tjek-nyt tjekker nu også fotos (kolonne R). Næste: fotos af de øvrige 32 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
@@ -89,8 +89,10 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt.
   **Brickset:** siderne læses direkte med curl (testet 04-12, fx brickset.com/sets/10367-1 → navn, tema, år, klodser, RRP £/$/€, Launch/exit, EAN).
-  **Brickset API v3** (https://brickset.com/api/v3.asmx/{metode}, nøgle som parameter `apiKey`, daglig grænse): Thomas har fået nøgle 04-12 og lagt den
-  som miljøvariabel `BRICKSET_API_KEY` (Default-miljøet; netværkshemmelighed virker ikke, da nøglen skal stå i opslaget). **Ikke testet.**
+  **Brickset API v3** (https://brickset.com/api/v3.asmx/{metode}, `apiKey`): nøgle i miljøvariabel `BRICKSET_API_KEY` (vis ALDRIG værdien). ✅ Testet og brugt 04-12
+  (getSets med flere sæt pr. kald – tæller i daglig grænse; checkKey tæller ikke). Giver rating, stemmer, tema, klodser, RRP € (DE), forventet udgår (skøn).
+  **Brickset /buy med dansk cookie** giver LEGO.com DK-priser og vejl. pris i kr – se lego.md.
+  Blokeret/ubrugeligt: lego.com, Proshop, Prisjagt, Saxo (403), PriceRunner (bot-blok), BR/Elgiganten (JS), Coolshop (ikke i netværk). Virker: Toyspace, Legekæden.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): Overblik, Bilag (til B188), Udgifter, Skat, Kontoplan (ny konto 2020), Bilagsplan.
 - ✅ Drive: `CTS/Indbakke til Claude` (flyttet/omdøbt 27-11, samme id). Claude kan selv hente bilag fra CTS-Gmailen og lægge dem i Drive.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
