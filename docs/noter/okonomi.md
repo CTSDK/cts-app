@@ -68,6 +68,10 @@ Status pr. 28-11-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.6.2
   (27-11 og 28-11, "Fejl 0"). Claude skrev B169–B183 i Bilag selv. Version var 2.6.0 (tjekket). En simulering af `tilfoejTilBilag_` med de rigtige data
   tilføjer rækken korrekt → årsagen er noget i det rigtige ark/miljø. **2.6.1+ viser "Fanen Bilag: X tilføjet" + grund** (fx "står allerede", "mangler dato",
   hvilken række der skrives fra) → bed Thomas om skærmbillede ved næste kørsel og ret ud fra det.
+  **04-12 (2.7.0), B184–B188:** beskeden sagde "Udført 5, Fejl 0, Fanen Bilag: 5 tilføjet – skrevet fra række 213 i CTS Økonomi → Bilag"
+  (213 = rigtig næste række), men lige bagefter var række 213+ tomme (læst via Sheets-forbindelsen; kun én fil hedder "CTS Økonomi").
+  Altså skrives rækkerne og forsvinder igen – årsagen er ukendt. Claude skrev B184–B188 i Bilag selv.
+  Næste forsøg: efter `setValues` kald `SpreadsheetApp.flush()` og læs rækkerne tilbage i samme kørsel, og vis resultatet i beskeden.
 - **Skat af insiderpoint:** venter (Thomas 28-11). Spørg revisor ved CVR: er optjente point rabat/indkomst, og er kostprisen for point-køb 0, pointværdien
   eller betalt beløb? Claudes søgning 28-11 nåede ikke skat.dk (blokeret); intet sikkert svar fundet.
 - CVR senere: CTS ApS køber lageret af Thomas til kostpris → "Nyt LEGO køb" er grundlaget.
