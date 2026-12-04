@@ -35,6 +35,8 @@
     el.querySelector('[data-b="drej"]').addEventListener('click', drej);
     el.querySelector('[data-b="hele"]').addEventListener('click', function () { r = { x: 0, y: 0, w: visB, h: visH }; tegn(); });
     el.querySelector('[data-b="ok"]').addEventListener('click', function () {
+      if (!gyldig()) layout(false);
+      if (!gyldig()) { luk({ x: 0, y: 0, w: kilde.width, h: kilde.height, kilde: kilde }); return; } // nødløsning: hele billedet
       luk({
         x: Math.round(r.x / skala), y: Math.round(r.y / skala),
         w: Math.round(r.w / skala), h: Math.round(r.h / skala), kilde: kilde
@@ -46,6 +48,9 @@
   function layout(behold) {
     var kb = kilde.width, kh = kilde.height;
     var maksB = flade.clientWidth, maksH = flade.clientHeight;
+    // Fladen kan et øjeblik måle 0 × 0 (fx midt i en omtegning/drejning). Så ville rammen blive ugyldig (NaN) og fotoet tomt
+    // – derfor beholdes de gamle mål, og der måles igen ved næste skærmopdatering.
+    if (!kb || !kh || !maksB || !maksH) { if (!el.hidden) requestAnimationFrame(function () { if (!el.hidden) layout(behold); }); return; }
     var gl = behold && r ? { x: r.x / skala, y: r.y / skala, w: r.w / skala, h: r.h / skala } : null;
     skala = Math.min(maksB / kb, maksH / kh);
     visB = Math.round(kb * skala); visH = Math.round(kh * skala);
@@ -59,6 +64,9 @@
     else { var m = Math.round(Math.min(visB, visH) * 0.06); r = { x: m, y: m, w: visB - 2 * m, h: visH - 2 * m }; }
     tegn();
   }
+
+  // Rammen er brugbar: tal > 0 (ikke NaN), og skalaen kendes
+  function gyldig() { return !!(r && skala > 0 && isFinite(skala) && r.w > 0 && r.h > 0 && isFinite(r.x) && isFinite(r.y)); }
 
   function tegn() {
     ramme.style.left = (parseFloat(lærred.style.left) + r.x) + 'px';
