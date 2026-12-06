@@ -196,7 +196,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
   klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
   **Sortér dele:** omskifter **"Efter ✓: Hop til toppen | Bliv her"** (gælder også "Alle"); Bliv her = søgning og placering bevares. Huskes på enheden (`cts.lgHop`), standard = Hop til toppen. Test i `tests/lgs-e2e.js`.
-- **App v39 (06-12, testet i testtilstand, alle tests grønne; IKKE lagt ud – venter på "læg det ud"):** Sortér dele: **farvevalg** (rullemenu "Alle farver /
+- **App v39 (06-12, testet i testtilstand, alle tests grønne; **lagt ud 06-12** – ikke set hos Thomas endnu):** Sortér dele: **farvevalg** (rullemenu "Alle farver /
   <farve> (antal)", farve = BrickLink-navnets start via `BL_NAVNE`; Minifigurer og "Uden farve" sidst; nulstilles ved skift af sæt) · omskifteren
   "Efter ✓" er **fast øverst ved rulning** (sticky). Klargør i stort køb: søgning med **ét træf** (eller præcis sætnummer) vælger sættet med det samme.
   Bemærk: "Alt i orden – kryds resten af" gælder stadig HELE sættet, ikke kun den valgte farve.
