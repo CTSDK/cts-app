@@ -196,7 +196,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
   klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
   **Sortér dele:** omskifter **"Efter ✓: Hop til toppen | Bliv her"** (gælder også "Alle"); Bliv her = søgning og placering bevares. Huskes på enheden (`cts.lgHop`), standard = Hop til toppen. Test i `tests/lgs-e2e.js`.
-- **App v40 (06-12, rettelse, IKKE lagt ud – venter på "læg det ud"):** v36–v39 havde stadig `?v=35` på js/css, så telefonen kunne bruge GAMMEL kode
+- **App v40 (06-12, rettelse, **lagt ud 06-12**):** v36–v39 havde stadig `?v=35` på js/css, så telefonen kunne bruge GAMMEL kode
   fra sin gemte kopi med ny side (Thomas så farvemenuen med kun "Alle farver"). **Regel ved hver ny version: hæv tallet 3 steder – `CACHE` i sw.js,
   `?v=` i index.html + sw.js, "App-version" i index.html.** `node tests/version.test.js` tjekker det. Opdatering fra gammel til ny version testet i browser.
 - **App v39 (06-12, testet i testtilstand, alle tests grønne; **lagt ud 06-12** – ikke set hos Thomas endnu):** Sortér dele: **farvevalg** (rullemenu "Alle farver /
