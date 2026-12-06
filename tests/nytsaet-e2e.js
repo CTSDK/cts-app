@@ -56,6 +56,19 @@ fs.mkdirSync(UD, { recursive: true });
   assert.ok(/^250000-10295/.test(sku), 'ny SKU: ' + sku);
   await skud('4-klargoer');
 
+  // v39: søg i købet – ét træf vælges med det samme
+  await page.evaluate(() => CTS.aabnKlargoering('250000', '250000-41711'));
+  await page.evaluate(() => {
+    const s = JSON.parse(localStorage.getItem('cts.mock'));
+    for (let i = 0; i < 14; i++) s.ind.push(Object.assign({}, s.ind.find(r => r.dato === '250000'), { setnr: String(7000 + i) }));
+    localStorage.setItem('cts.mock', JSON.stringify(s));
+  });
+  await page.evaluate(() => Data.hentAlt()); await page.waitForTimeout(800);
+  await page.evaluate(() => CTS.aabnKlargoering('250000', '250000-41711'));
+  await page.waitForSelector('#k3-find-boks:not([hidden])');
+  await page.fill('#k3-find', '10295');
+  await page.waitForFunction(() => document.getElementById('k3-sku').textContent.trim().startsWith('250000-10295'));
+  await skud('5-soeg');
   // Annullér lukker vinduet; næste åbning viser ikke købsvalget
   await page.click('#fb-koeb');
   assert.ok(await page.isHidden('#koebvalg-koeb'));

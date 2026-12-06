@@ -834,7 +834,17 @@
     if (o && !o.fundet) $(prefix + '-navn').appendChild(dbKnap(nr, function () { slaaOpFelt(prefix, cb); }));
     if (cb) cb(o);
   }
-  $('k3-find').addEventListener('input', tegnVaelger);
+  // v39: søgning i et stort køb – præcis ét træf (eller ét sæt med netop det sætnummer) vælges med det samme
+  $('k3-find').addEventListener('input', async function () {
+    tegnVaelger();
+    var q = this.value.trim().toLowerCase(); if (!q) return;
+    var alle = k3Saet(), traef = alle.filter(function (s) { return (s.sku + ' ' + s.setnr + ' ' + s.navn).toLowerCase().indexOf(q) >= 0; });
+    var praecis = alle.filter(function (s) { return String(s.setnr).toLowerCase() === q; });
+    var valg = traef.length === 1 ? traef[0] : praecis.length === 1 ? praecis[0] : null;
+    if (!valg || valg.sku === k3.sku) return;
+    if (erAendret()) await gem(false, true);
+    vaelgSaet(valg.sku);
+  });
   $('k3-visalle').addEventListener('click', function () { k3VisAlle = !k3VisAlle; if (!k3VisAlle) $('k3-find').value = ''; tegnVaelger(); });
   $('k3-tilfoej').addEventListener('click', function () {
     ny = { ovp: true, opslag: null };
@@ -1413,7 +1423,7 @@
   function lgBesked(t, fejl) { var b = $('lg-besked'); b.hidden = !t; b.textContent = t || ''; b.className = 'besked' + (fejl ? ' fejl' : ''); }
 
   async function aabnLg(dato, sku) {
-    lgv.dato = String(dato); lgv.sku = sku; lgv.redigerer = false; $('lg-q').value = '';
+    lgv.dato = String(dato); lgv.sku = sku; lgv.redigerer = false; lgv.farve = ''; $('lg-q').value = '';
     gaa('lgs');
     lgBesked('');
     lgTegn();
@@ -1438,6 +1448,7 @@
     return dele.filter(function (d) {
       if (lgv.filter === 'mangler' && d.ok) return false;
       if (lgv.filter === 'afkrydset' && !d.ok) return false;
+      if (lgv.farve && lgFarve(d) !== lgv.farve) return false;
       return !q || soegNorm(d.nr + d.del + d.note).indexOf(q) >= 0;
     });
   }
@@ -1466,7 +1477,7 @@
       b.setAttribute('aria-pressed', x.sku === lgv.sku ? 'true' : 'false');
       b.addEventListener('click', async function () {
         if (x.sku === lgv.sku) return;
-        lgSendAlt(); lgv.sku = x.sku; $('lg-q').value = ''; lgBesked(''); lgTegn(); window.scrollTo(0, 0);
+        lgSendAlt(); lgv.sku = x.sku; lgv.farve = ''; $('lg-q').value = ''; lgBesked(''); lgTegn(); window.scrollTo(0, 0);
         await lgSikrStartet();
       });
       c.appendChild(b);
@@ -1494,9 +1505,27 @@
     o.addEventListener('click', function () { o.remove(); });
     document.body.appendChild(o);
   }
+  // v39: farve pr. del (BrickLink-navnet starter med farven); minifigurer og dele uden farve for sig
+  function lgFarve(d) {
+    if (d.type === 'Minifigur') return 'Minifigurer';
+    var del = String(d.del || '');
+    for (var i = 0; i < BL_NAVNE.length; i++) if (del.indexOf(BL_NAVNE[i] + ' ') === 0) return BL_NAVNE[i];
+    return 'Uden farve';
+  }
+  function lgTegnFarver(alle) {
+    var antal = {}; alle.forEach(function (d) { var f = lgFarve(d); antal[f] = (antal[f] || 0) + 1; });
+    var sidst = { 'Uden farve': 1, 'Minifigurer': 2 };
+    var farver = Object.keys(antal).sort(function (a, b) { return (sidst[a] || 0) - (sidst[b] || 0) || a.localeCompare(b); });
+    if (lgv.farve && !antal[lgv.farve]) lgv.farve = '';
+    var sel = $('lg-farve');
+    sel.innerHTML = '<option value="">Alle farver (' + alle.length + ')</option>' + farver.map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + ' (' + antal[f] + ')</option>'; }).join('');
+    sel.value = lgv.farve || '';
+    sel.classList.toggle('til', !!lgv.farve);
+  }
   function lgTegn() {
     lgTegnSaet();
     lgTegnStatus();
+    lgTegnFarver(lgDele());
     var alle = lgDele(), liste = lgFiltrer(alle), q = soegNorm($('lg-q').value), c = $('lg-liste');
     c.innerHTML = '';
     if (!liste.length) { c.innerHTML = alle.length ? '<p class="hjaelp">Ingen dele passer.</p>' : ''; return; }
@@ -1571,6 +1600,7 @@
     if (lgHop()) { $('lg-q').value = ''; lgTegn(); window.scrollTo(0, 0); $('lg-q').focus(); return; }
     var y = window.scrollY; lgTegn(); window.scrollTo(0, y);
   }
+  $('lg-farve').addEventListener('change', function () { lgv.farve = this.value; lgTegn(); window.scrollTo(0, 0); });
   $('lg-ryd').addEventListener('click', function () { $('lg-q').value = ''; lgTegn(); $('lg-q').focus(); });
   document.querySelectorAll('[data-lgfilter]').forEach(function (b) {
     b.addEventListener('click', function () {

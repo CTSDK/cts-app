@@ -63,6 +63,17 @@ fs.mkdirSync(UD, { recursive: true });
   await raekke('Saddle').locator('.pm-chk').click();
   assert.strictEqual(await page.inputValue('#lg-q'), '');
   assert.strictEqual(await page.evaluate(() => document.activeElement.id), 'lg-q');
+  // v39: farvevalg – kun dele i den valgte farve
+  const farver = await page.$$eval('#lg-farve option', o => o.map(x => x.textContent));
+  assert.ok(farver.includes('Light Gray (2)'), farver.join(' | '));
+  assert.ok(farver.includes('Minifigurer (1)'), farver.join(' | '));
+  await page.selectOption('#lg-farve', 'Light Gray');
+  assert.strictEqual(await page.locator('#lg-liste .pm-del').count(), 2);
+  await skud('0-farve');
+  await page.selectOption('#lg-farve', '');
+  assert.strictEqual(await page.locator('#lg-liste .pm-del').count(), 5);
+  // v39: omskifteren bliver øverst på skærmen, når man ruller
+  assert.strictEqual(await page.$eval('.lg-hop', e => getComputedStyle(e).position), 'sticky');
   // v38: "Bliv her" – søgningen bevares, markøren hopper ikke op; "Hop til toppen" er standard
   assert.strictEqual(await page.getAttribute('[data-lghop="1"]', 'aria-pressed'), 'true');
   await page.click('[data-lghop="0"]');
