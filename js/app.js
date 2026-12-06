@@ -80,7 +80,24 @@
     gaa(maal);
   });
   // Nyt køb i menubjælken: vælg brugt køb eller nyt LEGO-køb
-  $('fb-koeb').addEventListener('click', function () { $('koebvalg').hidden = false; });
+  $('fb-koeb').addEventListener('click', function () { $('koebvalg-koeb').hidden = true; $('koebvalg').hidden = false; });
+  // v38: "Tilføj sæt til et køb" – vælg købet (nyeste øverst, 250000 Eget LEGO nederst) → klargøring med "Tilføj sæt" åben
+  $('koebvalg-tilfoej').addEventListener('click', function () {
+    var antal = {};
+    Data.lager().forEach(function (r) { var d = String(r.dato); antal[d] = (antal[d] || 0) + 1; });
+    var datoer = Object.keys(antal).sort(function (a, b) { return (a === '250000') - (b === '250000') || (a < b ? 1 : a > b ? -1 : 0); });
+    if (!datoer.length) { toast('Ingen køb fundet – er data hentet?'); return; }
+    $('kv-dato').innerHTML = datoer.map(function (d) {
+      return '<option value="' + esc(d) + '">' + esc(d) + (d === '250000' ? ' – Eget LEGO' : '') + ' (' + antal[d] + ' sæt)</option>';
+    }).join('');
+    $('koebvalg-koeb').hidden = false; $('kv-dato').focus();
+  });
+  $('kv-videre').addEventListener('click', function () {
+    var d = $('kv-dato').value; if (!d) return;
+    $('koebvalg').hidden = true;
+    aabnKlargoering(d, null, 'forside');
+    $('k3-tilfoej').click();
+  });
   $('koebvalg-luk').addEventListener('click', function () { $('koebvalg').hidden = true; });
   $('koebvalg').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
 

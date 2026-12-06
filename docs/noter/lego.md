@@ -192,6 +192,11 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   **Menubjælken:** "Nyt køb" åbner et valg: **Nyt brugt køb** (koeb1) / **Nyt LEGO-køb** (nyt). "Lager" åbner én side med fanerne **Brugt | Nyt LEGO**
   (husker sidst brugte fane). Senere evt. fane "Alle" – kræver aftale om, hvad kortene viser (brugt: stand/eBay; nyt: antal/fotos).
   **Nyt LEGO-lager:** linje "**X sæt mangler fotos** · tryk for at se dem" (sæt på lager uden fotos) → viser kun dem; tryk igen = alle.
+- **App v38 (06-12, bygget + testet i testtilstand `tests/nytsaet-e2e.js` + alle tests grønne; IKKE lagt ud – venter på "læg det ud"):**
+  Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
+  klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
+- **7965 Millennium Falcon (06-12):** ren liste `1lsQ8J5bAZTLxk_jMoeoJeTAxCXBn8Mqgc-ylJwaiMH0` (228 dele/1.229 stk. + 6 figurer; billeder: alle undtagen mærkatark;
+  rød 4623b har sort billede). DB række 2534. **250000-7965 oprettes af Thomas i appen.**
 - **Fotos i appen – app v35 + maskinrum 2.7.0 (04-12; testet i testtilstand + `tests/fotos-gs.test.js`; ✅ Thomas 04-12 "det virker"):**
   Gælder **Nyt LEGO (kassefotos), Brugt LEGO (klargøring) og Retro**. Appen viser fotoene i Drive (01, 02 …; Drives egne miniaturer, ellers telefonens).
   Tryk på et foto → **Flyt til venstre/højre**, **Gør til nr. 1 (forside)**, **Beskær / drej** (drej-knap kun ved redigering; erstatter fotoet),

@@ -133,7 +133,11 @@ Når appen åbner, vælger du, hvad du skal arbejde med: **Lego**, **Retro Desig
 
 ## Menubjælken i bunden
 
-Nederst i appen er der altid fem faner: **Hjem · Nyt køb · Lager · Salg · Mere**. Under **Mere** ligger *Venter på at blive sendt* og *Indstillinger*. Den fane, du er på, er blå.
+Nederst i appen er der altid fem faner: **Hjem · Nyt sæt · Lager · Salg · Mere**. Under **Mere** ligger *Venter på at blive sendt* og *Indstillinger*. Den fane, du er på, er blå.
+
+**Nyt sæt** (app v38) åbner tre valg: **Nyt brugt sæt** (nyt køb af brugt LEGO) · **Nyt ubrugt sæt** (nye, forseglede sæt) ·
+**Tilføj sæt til et køb** → vælg købet (nyeste øverst, *250000 – Eget LEGO* nederst) → **Videre** → skriv sætnummer, OVP → **Tilføj**.
+Klargøringen for det nye sæt åbner bagefter; noten skrives i feltet **Noter** dér.
 
 ## Nummerorden
 
