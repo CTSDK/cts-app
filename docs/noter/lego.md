@@ -192,7 +192,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   **Menubjælken:** "Nyt køb" åbner et valg: **Nyt brugt køb** (koeb1) / **Nyt LEGO-køb** (nyt). "Lager" åbner én side med fanerne **Brugt | Nyt LEGO**
   (husker sidst brugte fane). Senere evt. fane "Alle" – kræver aftale om, hvad kortene viser (brugt: stand/eBay; nyt: antal/fotos).
   **Nyt LEGO-lager:** linje "**X sæt mangler fotos** · tryk for at se dem" (sæt på lager uden fotos) → viser kun dem; tryk igen = alle.
-- **App v38 (06-12, bygget + testet i testtilstand `tests/nytsaet-e2e.js` + alle tests grønne; IKKE lagt ud – venter på "læg det ud"):**
+- **App v38 (06-12, testet i testtilstand, alle tests grønne; **lagt ud 06-12** – ikke set hos Thomas endnu):**
   Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
   klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
   **Sortér dele:** omskifter **"Efter ✓: Hop til toppen | Bliv her"** (gælder også "Alle"); Bliv her = søgning og placering bevares. Huskes på enheden (`cts.lgHop`), standard = Hop til toppen. Test i `tests/lgs-e2e.js`.
