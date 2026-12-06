@@ -22,7 +22,7 @@ Status pr. 04-12-2026: app **v37** + maskinrum **2.7.0** (v35 fotos ✅ Thomas "
 - **Formler i Sheets** ligger i overskriftsrækken som `LET(... INDIRECT("'Fane'!X3:X") ...)` (tåler rækkeindsættelse).
   Skriv formler mens arket er `en_US` (`medEngelsk_`); SUMIFS udvider ikke i ARRAYFORMULA (brug MAP+SUMIFS); LET-navne må ikke ligne celler;
   tekst som "7236-2" skrives med apostrof (`tekst_`).
-- **Tests:** `node tests/beregn.test.js`, `tests/listing.test.js`, `tests/sortering.test.js`, `tests/fragtbilag.test.js`; Playwright (server: `python3 -m http.server 8765`):
+- **Tests:** `node tests/version.test.js` (versionsnumre), `node tests/beregn.test.js`, `tests/listing.test.js`, `tests/sortering.test.js`, `tests/fragtbilag.test.js`; Playwright (server: `python3 -m http.server 8765`):
   `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`, `tests/beskaer-e2e.js` (beskæring, v37), `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js` (v28/v29-knapperne), `tests/nyt-e2e.js` (Nyt LEGO, mock), `tests/fotos-e2e.js` (fotos v35, mock).
   **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js` (fotofunktionerne 2.7.0). Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
   ✅ 04-12: alle tests grønne. Rettet: retro.test (versionstjek), e2e/tilfoejdb (Nyt køb-valget fra v34) og en ægte fejl i beskæringen
@@ -196,6 +196,9 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
   klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
   **Sortér dele:** omskifter **"Efter ✓: Hop til toppen | Bliv her"** (gælder også "Alle"); Bliv her = søgning og placering bevares. Huskes på enheden (`cts.lgHop`), standard = Hop til toppen. Test i `tests/lgs-e2e.js`.
+- **App v40 (06-12, rettelse, IKKE lagt ud – venter på "læg det ud"):** v36–v39 havde stadig `?v=35` på js/css, så telefonen kunne bruge GAMMEL kode
+  fra sin gemte kopi med ny side (Thomas så farvemenuen med kun "Alle farver"). **Regel ved hver ny version: hæv tallet 3 steder – `CACHE` i sw.js,
+  `?v=` i index.html + sw.js, "App-version" i index.html.** `node tests/version.test.js` tjekker det. Opdatering fra gammel til ny version testet i browser.
 - **App v39 (06-12, testet i testtilstand, alle tests grønne; **lagt ud 06-12** – ikke set hos Thomas endnu):** Sortér dele: **farvevalg** (rullemenu "Alle farver /
   <farve> (antal)", farve = BrickLink-navnets start via `BL_NAVNE`; Minifigurer og "Uden farve" sidst; nulstilles ved skift af sæt) · omskifteren
   "Efter ✓" er **fast øverst ved rulning** (sticky). Klargør i stort køb: søgning med **ét træf** (eller præcis sætnummer) vælger sættet med det samme.
