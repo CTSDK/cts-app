@@ -341,3 +341,4 @@ body.laast { overflow: hidden; }
 .nyt-linje .nyt-ekstra input[data-n] { min-height: 44px; min-width: 0; font-family: inherit; }
 .nyt-kort { text-align: left; border: 0; width: 100%; cursor: pointer; font: inherit; color: inherit; }
 #n-dato:disabled, #n-butik:disabled { opacity: .45; }
+.lg-hop { align-items: center; margin-top: 8px; }

@@ -63,6 +63,18 @@ fs.mkdirSync(UD, { recursive: true });
   await raekke('Saddle').locator('.pm-chk').click();
   assert.strictEqual(await page.inputValue('#lg-q'), '');
   assert.strictEqual(await page.evaluate(() => document.activeElement.id), 'lg-q');
+  // v38: "Bliv her" – søgningen bevares, markøren hopper ikke op; "Hop til toppen" er standard
+  assert.strictEqual(await page.getAttribute('[data-lghop="1"]', 'aria-pressed'), 'true');
+  await page.click('[data-lghop="0"]');
+  assert.strictEqual(await page.evaluate(() => localStorage.getItem('cts.lgHop')), '0');
+  await page.fill('#lg-q', 'light gray');
+  await raekke('Light Gray Brick 1 x 2').locator('.pm-chk').click();
+  assert.strictEqual(await page.inputValue('#lg-q'), 'light gray');
+  assert.notStrictEqual(await page.evaluate(() => document.activeElement.id), 'lg-q');
+  await skud('0-bliv-her');
+  await raekke('Light Gray Brick 1 x 2').locator('.pm-chk').click(); // fjern ✓ igen
+  await page.click('[data-lghop="1"]');
+  await page.fill('#lg-q', '');
   const saetAntal = async (t, n) => { const f = raekke(t).locator('.pm-taeller input'); await f.fill(String(n)); await f.blur(); };
   await saetAntal('Black Brick 1 x 2', 9);
   await saetAntal('Light Gray Brick 1 x 2', 89);

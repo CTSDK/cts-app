@@ -139,6 +139,8 @@ Nederst i appen er der altid fem faner: **Hjem · Nyt sæt · Lager · Salg · M
 **Tilføj sæt til et køb** → vælg købet (nyeste øverst, *250000 – Eget LEGO* nederst) → **Videre** → skriv sætnummer, OVP → **Tilføj**.
 Klargøringen for det nye sæt åbner bagefter; noten skrives i feltet **Noter** dér.
 
+**Sortér dele – Efter ✓:** vælg **Hop til toppen** (søgning ryddes, markøren i søgefeltet) eller **Bliv her** (søgning og placering bevares). Appen husker valget.
+
 ## Nummerorden
 
 - Sættene i et køb står i **nummerorden efter sætnummer** i arket (677 før 6044). Det sker automatisk ved nyt køb, tilføj sæt og ret sæt.

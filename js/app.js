@@ -1533,12 +1533,12 @@
       // "Alle" (v28): antal = Skal være og ✓ i ét tryk
       el.querySelector('.lg-fuld').addEventListener('click', function () {
         lgAendr(d, { fundet: d.skal, ok: true }, 200);
-        $('lg-q').value = ''; lgv.redigerer = false; lgTegn(); window.scrollTo(0, 0); $('lg-q').focus();
+        lgv.redigerer = false; lgEfterOk();
       });
       chk.addEventListener('click', function () {
         var ok = !d.ok;
         lgAendr(d, { ok: ok }, 200);
-        if (ok) { $('lg-q').value = ''; lgv.redigerer = false; lgTegn(); window.scrollTo(0, 0); $('lg-q').focus(); }
+        if (ok) { lgv.redigerer = false; lgEfterOk(); }
         else lgTegn();
       });
       var fk = el.querySelector('.pm-foto'), fi = fk.querySelector('input'), fa = fk.querySelector('.pm-antal');
@@ -1560,6 +1560,17 @@
     if (oenskes.length) Data.lgHentBilleder(oenskes);
   }
   $('lg-q').addEventListener('input', function () { lgTegn(); window.scrollTo(0, 0); });
+  // v38: efter ✓/Alle – "Hop til toppen" (som før: søgning ryddes, markør i søgefeltet) eller "Bliv her" (søgning og placering bevares)
+  function lgHop() { return localStorage.getItem('cts.lgHop') !== '0'; }
+  function lgVisHop() { document.querySelectorAll('[data-lghop]').forEach(function (b) { var til = (b.getAttribute('data-lghop') === '1') === lgHop(); b.classList.toggle('til', til); b.setAttribute('aria-pressed', til ? 'true' : 'false'); }); }
+  document.querySelectorAll('[data-lghop]').forEach(function (b) {
+    b.addEventListener('click', function () { localStorage.setItem('cts.lgHop', b.getAttribute('data-lghop')); lgVisHop(); });
+  });
+  lgVisHop();
+  function lgEfterOk() {
+    if (lgHop()) { $('lg-q').value = ''; lgTegn(); window.scrollTo(0, 0); $('lg-q').focus(); return; }
+    var y = window.scrollY; lgTegn(); window.scrollTo(0, y);
+  }
   $('lg-ryd').addEventListener('click', function () { $('lg-q').value = ''; lgTegn(); $('lg-q').focus(); });
   document.querySelectorAll('[data-lgfilter]').forEach(function (b) {
     b.addEventListener('click', function () {
