@@ -457,7 +457,8 @@
       var fotos = (r.fotos || 0) + (r.ventendeFotos || 0);
       b.innerHTML = '<div class="post-top"><span class="navn">' + esc(r.navn) + '</span><span class="mono">' + esc(r.lagernr) + '</span></div>' +
         '<div class="lille"><b>' + r.paaLager + ' på lager</b> af ' + r.koebt + ' købt · ' + (fotos ? fotos + ' foto' + (fotos > 1 ? 's' : '') : '<span class="ikke-off">ingen fotos</span>') +
-        (r.naesteKoebspris != null ? ' · købspris ' + B.kr(r.naesteKoebspris) + ' kr' : '') + (r.ventende ? ' · venter på at blive sendt' : '') + '</div>';
+        (r.naesteKoebspris != null ? ' · købspris ' + B.kr(r.naesteKoebspris) + ' kr' : '') + (r.ikkeSendteFotos ? ' · <b>' + r.ikkeSendteFotos + ' foto' + (r.ikkeSendteFotos > 1 ? 's' : '') + ' ikke sendt</b>' : '') +
+        (r.ventende ? ' · venter på at blive sendt' : '') + '</div>';
       b.addEventListener('click', function () { aabnNytFoto(r.lagernr); });
       c.appendChild(b);
     });
@@ -577,7 +578,7 @@
     var ok = { sorteret: $('k3-sorteret').checked, stand: k3.stand !== '', fotos: iDrive > 0 || venter > 0 || s.fotos };
     $('k3-krav').innerHTML = 'Klar til salg kræver: ' +
       [['sorteret', 'Sorteret'], ['stand', 'Stand'], ['fotos', 'Mindst ét foto']].map(function (k) { return (ok[k[0]] ? '✓ ' : '○ ') + k[1]; }).join(' · ') +
-      ' — ' + iDrive + ' foto(s) i Drive' + (venter ? ', ' + venter + ' venter på at blive sendt' : '');
+      ' — ' + iDrive + ' foto(s) i Drive' + (venter ? ', ' + venter + ' venter på at blive sendt' : '') + (s.ikkeSendteFotos ? ', ' + s.ikkeSendteFotos + ' ikke sendt (tryk "Send alle")' : '');
     var klarKnap = $('k3-klar');
     if (s.klar) { klarKnap.textContent = 'Markér som ikke klar'; klarKnap.disabled = false; }
     else { klarKnap.textContent = 'Klar til salg'; klarKnap.disabled = !(ok.sorteret && ok.stand && ok.fotos); }
@@ -617,6 +618,14 @@
     await Data.tilfoej(type, Object.assign({ sku: sku, billede: jpg.base64, uploadId: uploadId }, ekstra || {}), { sku: sku, thumb: thumb });
     return true;
   }
+  // v41: Nyt LEGO, brugt LEGO og Retro – fotoet gemmes på telefonen som "ikke sendt" (ingen beskæring nu).
+  // Thomas beskærer/drejer bagefter og trykker "Send alle".
+  async function gemIkkeSendt(raa, sku, type, ekstra) {
+    var k = Foto.kladde(raa);
+    var uploadId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    await Data.tilfoej(type, Object.assign({ sku: sku, billede: null, uploadId: uploadId }, ekstra || {}), { sku: sku, thumb: k.thumb, raa: k.raa }, { kladde: true });
+    return Data.kladder(type, sku).length;
+  }
   // p = id-forstavelse ('k3' / 'rk2'): <p>-video, -start, -tag, -fil, -kamera-tom, -kamerainfo, -kamerafejl
   function lavKamera(p, type, skuFn, ekstraFn) {
     var video = $(p + '-video');
@@ -652,7 +661,8 @@
       try {
         var raa = Foto.tagRaa(video);
         beskaerer = true;
-        await beskaerOgSend(raa, sku, type, ekstraFn && ekstraFn());
+        var n = await gemIkkeSendt(raa, sku, type, ekstraFn && ekstraFn());
+        toast('Foto taget ✓ – ' + n + ' ikke sendt');
       } catch (e) { $(p + '-kamerafejl').textContent = e.message; }
       finally { beskaerer = false; }
     });
@@ -662,7 +672,7 @@
       beskaerer = true;
       try {
         for (var i = 0; i < filer.length; i++) {
-          try { await beskaerOgSend(await Foto.filTilRaa(filer[i]), sku, type, ekstraFn && ekstraFn()); }
+          try { await gemIkkeSendt(await Foto.filTilRaa(filer[i]), sku, type, ekstraFn && ekstraFn()); }
           catch (e) { $(p + '-kamerafejl').textContent = e.message; }
         }
       } finally { beskaerer = false; }
@@ -700,10 +710,19 @@
     var drive = L && L.fotos;
     var vis = drive ? drive.map(function (f, i) { return { thumb: Data.fotos.thumb(f), tekst: (f.nr < 10 ? '0' : '') + f.nr, kl: 'ok', i: i }; })
       : Data.sendteFotos(sku).map(function (f) { return { thumb: f.thumb, tekst: f.navn.replace(sku, ''), kl: 'ok' }; });
-    Data.poster().filter(function (p) { return p.type === type && p.data.sku === sku; }).forEach(function (p) {
+    Data.poster().filter(function (p) { return p.type === type && p.data.sku === sku && p.status !== 'kladde'; }).forEach(function (p) {
       vis.push({ thumb: p.meta.thumb, kl: p.status, tekst: p.status === 'sender' ? 'sender …' : p.status === 'fejl' ? 'fejlede' : 'venter', post: p });
     });
+    var kl = Data.kladder(type, sku);
+    kl.forEach(function (p, i) { vis.push({ thumb: p.meta.thumb, kl: 'kladde', tekst: 'ikke sendt', k: i }); });
     vis.forEach(function (f) {
+      if (f.k !== undefined) {
+        var kb = document.createElement('button'); kb.type = 'button'; kb.className = 'foto kladde';
+        kb.setAttribute('aria-label', 'Foto der ikke er sendt – tryk for at beskære, dreje, flytte eller slette');
+        kb.innerHTML = '<img alt="" src="' + esc(f.thumb || '') + '"><span>' + esc(f.tekst) + '</span>';
+        kb.addEventListener('click', function () { aabnKladdeMenu(type, sku, f.k); });
+        c.appendChild(kb); return;
+      }
       var trykbar = f.i !== undefined || (f.post && f.post.status !== 'sender');
       var d = document.createElement(trykbar ? 'button' : 'div'); d.className = 'foto ' + f.kl;
       if (trykbar) { d.type = 'button'; d.setAttribute('aria-label', f.post ? 'Foto der venter – tryk for at slette' : 'Foto ' + f.tekst + ' – tryk for at slette, flytte eller redigere'); }
@@ -729,15 +748,48 @@
       hb.addEventListener('click', function () { Data.fotos.hent(ft, sku); });
       st.appendChild(hb);
     } else if (!drive) st.textContent = 'Fotos i Drive vises, når der er net.';
-    else if (vis.length) st.textContent = 'Tryk på et foto for at slette, flytte eller redigere det.';
+    else if (vis.length > kl.length) st.textContent = 'Tryk på et foto for at slette, flytte eller redigere det.';
     if (st.textContent) c.appendChild(st);
+    if (kl.length) {
+      var ks = document.createElement('div'); ks.className = 'kladde-linje';
+      ks.innerHTML = '<p><b>' + kl.length + ' foto' + (kl.length > 1 ? 's' : '') + ' ikke sendt.</b> Tryk på et foto for at beskære, dreje, flytte eller slette det. Intet sendes, før du trykker "Send alle".</p>';
+      var sb = document.createElement('button'); sb.type = 'button'; sb.className = 'knap knap-gul';
+      sb.textContent = kladdeSender ? 'Gør fotos klar …' : 'Send alle ' + kl.length + ' fotos';
+      sb.disabled = kladdeSender;
+      sb.addEventListener('click', function () { sendKladder(type, sku, sb); });
+      ks.appendChild(sb); c.appendChild(ks);
+    }
+  }
+  var kladdeSender = false;
+  async function sendKladder(type, sku, knap) {
+    if (kladdeSender || beskaerer) return;
+    kladdeSender = true; knap.disabled = true;
+    try {
+      var n = await Data.kladde.send(type, sku, async function (p, i, ialt) {
+        knap.textContent = 'Gør fotos klar … ' + (i + 1) + '/' + ialt;
+        if (p.data.billede) return;
+        var raa = await Foto.dataTilRaa(p.meta.raa);
+        p.data.billede = Foto.beskaerTilJpg(raa, null).base64;
+      });
+      toast(n + ' foto' + (n > 1 ? 's' : '') + ' lagt i udbakken – sendes nu ✓');
+    } catch (e) { toast('Ikke sendt: ' + (e.message || e)); }
+    finally { kladdeSender = false; knap.disabled = false; Data.koer(); }
   }
 
   // ---------- Foto-menu: flyt, gør til forside, beskær/drej, slet ----------
-  var fm = { type: '', sku: '', i: 0, travl: false };
-  function fmFotos() { var L = Data.fotos.liste(fm.type, fm.sku); return (L && L.fotos) || []; }
+  // fm.ptype sat = foto der ikke er sendt (kladde, v41): alt sker på telefonen, intet i Drive.
+  var fm = { type: '', sku: '', i: 0, travl: false, ptype: '' };
+  function fmFotos() {
+    if (fm.ptype) return Data.kladder(fm.ptype, fm.sku);
+    var L = Data.fotos.liste(fm.type, fm.sku); return (L && L.fotos) || [];
+  }
+  function aabnKladdeMenu(ptype, sku, i) {
+    fm = { type: FOTO_TYPE[ptype], sku: sku, i: i, travl: false, ptype: ptype };
+    $('fm-status').textContent = ''; $('fm-status').className = 'besked';
+    $('fm').hidden = false; tegnFotoMenu();
+  }
   function aabnFotoMenu(type, sku, i) {
-    fm = { type: type, sku: sku, i: i, travl: false };
+    fm = { type: type, sku: sku, i: i, travl: false, ptype: '' };
     $('fm-status').textContent = ''; $('fm-status').className = 'besked';
     $('fm').hidden = false; tegnFotoMenu();
   }
@@ -746,9 +798,18 @@
     if ($('fm').hidden) return;
     var l = fmFotos(), f = l[fm.i];
     if (!f) { if (!fm.travl) $('fm').hidden = true; return; }
-    $('fm-titel').textContent = 'Foto ' + (fm.i + 1) + ' af ' + l.length + (fm.i === 0 ? ' · forside' : '');
-    $('fm-billede').src = Data.fotos.thumb(f) || '';
-    $('fm-navn').textContent = f.navn;
+    if (fm.ptype) {
+      var L = Data.fotos.liste(fm.type, fm.sku), iDrive = (L && L.fotos && L.fotos.length) || 0;
+      $('fm-titel').textContent = 'Ikke sendt · foto ' + (fm.i + 1) + ' af ' + l.length;
+      $('fm-billede').src = f.meta.thumb || '';
+      $('fm-navn').textContent = 'Ligger kun på telefonen, til du trykker "Send alle".';
+      $('fm-forside').hidden = iDrive > 0;   // med fotos i Drive bliver de nye ikke nr. 1
+    } else {
+      $('fm-titel').textContent = 'Foto ' + (fm.i + 1) + ' af ' + l.length + (fm.i === 0 ? ' · forside' : '');
+      $('fm-billede').src = Data.fotos.thumb(f) || '';
+      $('fm-navn').textContent = f.navn;
+      $('fm-forside').hidden = false;
+    }
     $('fm-venstre').disabled = fm.travl || fm.i === 0;
     $('fm-forside').disabled = fm.travl || fm.i === 0;
     $('fm-hoejre').disabled = fm.travl || fm.i === l.length - 1;
@@ -762,6 +823,7 @@
     finally { fm.travl = false; tegnFotoMenu(); }
   }
   function fmFlyt(til) {
+    if (fm.ptype) { var fra = fm.i; fmKoer('', async function () { await Data.kladde.flyt(fm.ptype, fm.sku, fra, til); fm.i = til; }); return; }
     var ids = fmFotos().map(function (f) { return f.id; }), id = ids.splice(fm.i, 1)[0];
     ids.splice(til, 0, id);
     fmKoer('Flytter …', async function () { await Data.fotos.flyt(fm.type, fm.sku, ids); fm.i = til; });
@@ -771,6 +833,11 @@
   $('fm-forside').addEventListener('click', function () { fmFlyt(0); });
   $('fm-slet').addEventListener('click', function () {
     var f = fmFotos()[fm.i]; if (!f) return;
+    if (fm.ptype) {
+      if (!confirm('Slette dette foto? Det er ikke sendt og bliver ikke sendt.')) return;
+      fmKoer('', async function () { await Data.slet(f.seq); var n = fmFotos().length; if (!n) $('fm').hidden = true; else fm.i = Math.min(fm.i, n - 1); toast('Foto slettet ✓'); });
+      return;
+    }
     if (!confirm('Slette foto ' + (fm.i + 1) + '?\n\nDet lægges i papirkurven i Drive (kan hentes tilbage i 30 dage). Fotoene efter rykker et nummer op.')) return;
     fmKoer('Sletter …', async function () {
       await Data.fotos.slet(fm.type, fm.sku, f.id);
@@ -781,6 +848,7 @@
   });
   $('fm-rediger').addEventListener('click', function () {
     var f = fmFotos()[fm.i]; if (!f || beskaerer) return;
+    if (fm.ptype) { redigerKladde(f); return; }
     var type = fm.type, sku = fm.sku;
     fmKoer('Henter fotoet …', async function () {
       var b = await Data.fotos.billede(type, sku, f.id);
@@ -795,6 +863,19 @@
       toast('Foto gemt ✓');
     });
   });
+  function redigerKladde(p) {
+    fmKoer('Åbner …', async function () {
+      var raa = await Foto.dataTilRaa(p.meta.raa);
+      $('fm').hidden = true; beskaerer = true;
+      var r;
+      try { r = await Beskaer.aabn(raa, { rediger: true, ramme: p.meta.ramme }); } finally { beskaerer = false; $('fm').hidden = false; }
+      if (!r) return;
+      var jpg = Foto.beskaerTilJpg(r.kilde, r), meta = { thumb: await Foto.miniature(jpg.dataUrl), ramme: { x: r.x, y: r.y, w: r.w, h: r.h } };
+      if (r.kilde !== raa) meta.raa = Foto.kladde(r.kilde).raa;   // drejet: gem det drejede billede
+      await Data.kladde.opdater(p.seq, { billede: jpg.base64 }, meta);
+      toast('Foto gemt på telefonen ✓');
+    });
+  }
   $('fm-luk').addEventListener('click', lukFotoMenu);
   $('fm').addEventListener('click', function (e) { if (e.target === this) lukFotoMenu(); });
 
@@ -1032,7 +1113,7 @@
       var maerke = s.lagerstatus === 'Solgt' ? ['solgt', 'Solgt'] : erKlar(s) ? ['klar', 'Klar'] : ['', 'Ikke klar'];
       b.innerHTML = '<span class="mono">' + esc(s.sku) + '</span><span class="maerke ' + maerke[0] + '">' + maerke[1] + '</span>' +
         '<span class="navn">' + esc(s.navn) + '</span>' +
-        '<span class="lille">' + [s.tema !== UDEN_TEMA ? s.tema : '', s.stand ? 'Stand ' + s.stand : '', s.platform, s.ovp ? 'OVP' : '', s.ventende || s.ventendeFotos ? 'venter på at blive sendt' : ''].filter(Boolean).join(' · ') + '</span>';
+        '<span class="lille">' + [s.tema !== UDEN_TEMA ? s.tema : '', s.stand ? 'Stand ' + s.stand : '', s.platform, s.ovp ? 'OVP' : '', s.ventende || s.ventendeFotos ? 'venter på at blive sendt' : '', s.ikkeSendteFotos ? s.ikkeSendteFotos + ' fotos ikke sendt' : ''].filter(Boolean).join(' · ') + '</span>';
       b.addEventListener('click', function () {
         if (s.lagerstatus === 'Solgt') { toast('Sættet er solgt.'); return; }
         aabnKlargoering(s.dato, s.sku, 'lager');
@@ -1344,7 +1425,7 @@
   function rk2Info(t) {
     var n = (t.antalFotos || 0), v = t.ventendeFotos || 0;
     return 'Købspris ' + B.kr(t.koebspris) + ' kr' + (t.lagerstatus ? ' · ' + t.lagerstatus : '') + ' · ' + n + ' foto(s) i Drive' +
-      (v ? ', ' + v + ' venter' : '') + (t.ventende ? ' · venter på at blive sendt' : '');
+      (v ? ', ' + v + ' venter' : '') + (t.ikkeSendteFotos ? ', ' + t.ikkeSendteFotos + ' ikke sendt' : '') + (t.ventende ? ' · venter på at blive sendt' : '');
   }
   function rk2Koeb() {
     var k = Data.retroKoeb(rk2.dato);
@@ -1647,7 +1728,8 @@
   function tegnUdbakke() {
     var c = $('u-liste'); c.innerHTML = '';
     var p = Data.poster();
-    $('u-antal').textContent = p.length ? p.length + ' venter' + (Data.status().online ? '' : ' · offline') : 'Alt er sendt ✓';
+    var nk = p.filter(function (x) { return x.status === 'kladde'; }).length, nv = p.length - nk;
+    $('u-antal').textContent = (nv ? nv + ' venter' + (Data.status().online ? '' : ' · offline') : 'Alt er sendt ✓') + (nk ? ' · ' + nk + ' foto' + (nk > 1 ? 's' : '') + ' ikke sendt' : '');
     p.forEach(function (x) {
       var d = document.createElement('div'); d.className = 'post';
       var hvad = x.type === 'opretBatch' ? 'Batch ' + x.data.dato + ' · ' + x.data.saet.length + ' sæt · ' + B.kr(x.data.pris) + ' kr'
@@ -1662,7 +1744,7 @@
         : x.type === 'retroOpretKoeb' ? 'Køb ' + x.meta.dato + ' · ' + R.udvid(x.data.ting).length + ' ting · ' + B.kr(x.data.pris) + ' kr' + (x.data.tilfoej ? ' (tilføjet)' : '')
         : x.data.sku;
       d.innerHTML = '<div class="post-top"><span class="navn">' + TYPENAVN[x.type] + '</span><span class="mono">' + esc(hvad) + '</span></div>' +
-        '<div class="lille">' + (x.status === 'fejl' ? '<span class="ikke-off">Fejlede:</span> ' + esc(x.fejl) : x.status === 'sender' ? 'Sender …' : 'Venter på net') + '</div>';
+        '<div class="lille">' + (x.status === 'fejl' ? '<span class="ikke-off">Fejlede:</span> ' + esc(x.fejl) : x.status === 'sender' ? 'Sender …' : x.status === 'kladde' ? 'Ikke sendt – tryk "Send alle" ved sættet' : 'Venter på net') + '</div>';
       if (x.status === 'fejl') {
         var k = document.createElement('div'); k.className = 'knapper';
         var b1 = document.createElement('button'); b1.className = 'knap'; b1.textContent = 'Prøv igen'; b1.addEventListener('click', function () { Data.proevIgen(x.seq); });

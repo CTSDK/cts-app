@@ -74,14 +74,12 @@ fs.mkdirSync(UD, { recursive: true });
   // Live-kamera + foto via fil-input (beskæring som Lego)
   await page.click('#rk2-start');
   await page.waitForFunction(() => document.getElementById('rk2-video').videoWidth > 0);
-  await page.click('#rk2-tag');
-  await page.waitForSelector('.beskaer:not([hidden])');
-  await page.click('[data-b="hele"]');
-  await page.click('[data-b="ok"]');
+  await page.click('#rk2-tag');   // v41: intet beskæringsvindue, fotoet bliver ikke sendt endnu
   const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 2000; c.height = 1500; c.getContext('2d').fillRect(0, 0, 10, 10); return c.toDataURL('image/png').split(',')[1]; });
   await page.setInputFiles('#rk2-fil', { name: 'IMG_0002.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
-  await page.waitForSelector('.beskaer:not([hidden])');
-  await page.click('[data-b="ok"]');
+  await page.waitForFunction(() => document.querySelectorAll('#rk2-fotos button.foto.kladde').length === 2);
+  assert.ok((await page.textContent('#rk2-info')).includes('2 ikke sendt'));
+  await page.click('#rk2-fotos .kladde-linje button');
   await page.waitForFunction(() => document.querySelectorAll('#rk2-fotos button.foto.ok').length === 2 && !/Henter/.test(document.getElementById('rk2-fotos').textContent));
   assert.deepStrictEqual(await page.$$eval('#rk2-fotos .foto span', e => e.map(x => x.textContent)), ['01', '02']);   // v35: fotos i Drive med nummer
 

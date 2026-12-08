@@ -89,6 +89,14 @@
     return tilJpg(c, c.width, c.height);
   }
 
+  // Foto der ikke er sendt endnu (v41): råbilledet gemmes på telefonen som JPG + miniature. Hurtigt – ingen beskæring her.
+  function kladde(raa) {
+    return {
+      raa: raa.toDataURL('image/jpeg', KVALITET),
+      thumb: tilLaerred(raa, raa.width, raa.height, 240).toDataURL('image/jpeg', 0.7)
+    };
+  }
+
   // Lille miniature til visning i appen (gemmes sammen med fotoet i udbakken)
   function miniature(dataUrl) {
     return new Promise(function (ok) {
@@ -99,5 +107,5 @@
     });
   }
 
-  rod.Foto = { startKamera: startKamera, stopKamera: stopKamera, kameraKoerer: kameraKoerer, tagRaa: tagRaa, filTilRaa: filTilRaa, dataTilRaa: dataTilRaa, beskaerTilJpg: beskaerTilJpg, miniature: miniature };
+  rod.Foto = { startKamera: startKamera, stopKamera: stopKamera, kameraKoerer: kameraKoerer, tagRaa: tagRaa, filTilRaa: filTilRaa, dataTilRaa: dataTilRaa, kladde: kladde, beskaerTilJpg: beskaerTilJpg, miniature: miniature };
 })(this);

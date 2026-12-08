@@ -1,6 +1,7 @@
 // Fri beskæring af ét foto: træk i hjørner/kanter, træk inde i rammen for at flytte.
 // Beskaer.aabn(kilde, valg) → Promise med {x, y, w, h, kilde} i kildens pixels, eller null ved "Tag om"/"Annullér".
 // valg.rediger (v35): redigér et gemt foto – knappen "Drej" vises, rammen starter om hele billedet, og kilde kan være drejet.
+// valg.ramme (v41): start med denne ramme {x,y,w,h} i kildens pixels (fx sidste beskæring af et foto, der ikke er sendt).
 (function (rod) {
   'use strict';
 
@@ -60,6 +61,7 @@
     lærred.style.top = Math.round((maksH - visH) / 2) + 'px';
     lærred.getContext('2d').drawImage(kilde, 0, 0, visB, visH);
     if (gl) r = { x: gl.x * skala, y: gl.y * skala, w: gl.w * skala, h: gl.h * skala };
+    else if (valg.ramme) r = { x: valg.ramme.x * skala, y: valg.ramme.y * skala, w: valg.ramme.w * skala, h: valg.ramme.h * skala };
     else if (valg.rediger) r = { x: 0, y: 0, w: visB, h: visH };
     else { var m = Math.round(Math.min(visB, visH) * 0.06); r = { x: m, y: m, w: visB - 2 * m, h: visH - 2 * m }; }
     tegn();
@@ -122,7 +124,7 @@
     c.width = kilde.height; c.height = kilde.width;
     var x = c.getContext('2d');
     x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(kilde, 0, 0);
-    kilde = c; r = null; layout(false);
+    kilde = c; r = null; valg.ramme = null; layout(false);
   }
 
   function aabn(k, v) {

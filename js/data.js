@@ -59,7 +59,7 @@
   }
 
   function anvend(raekker, poster) {
-    var res = raekker.map(function (r) { return Object.assign({}, r, { ventendeFotos: 0, ventende: false }); });
+    var res = raekker.map(function (r) { return Object.assign({}, r, { ventendeFotos: 0, ikkeSendteFotos: 0, ventende: false }); });
     var idx = {}; res.forEach(function (r) { idx[r.sku] = r; });
     poster.forEach(function (p) {
       if (p.type === 'opretBatch') {
@@ -74,6 +74,7 @@
         r.ventende = true;
       } else if (p.type === 'uploadFoto') {
         var f = idx[p.data.sku]; if (!f) return;
+        if (p.status === 'kladde') { f.ikkeSendteFotos = (f.ikkeSendteFotos || 0) + 1; return; }
         f.fotos = true; f.ventendeFotos++;
       } else if (p.type === 'saetListet') {
         var li = idx[p.data.sku]; if (li) { li.listet = p.data.listet; li.ventende = true; }
@@ -132,16 +133,51 @@
   }
 
   // ---------------- Udbakke ----------------
-  async function tilfoej(type, data, meta) {
-    var post = { type: type, data: data, meta: meta || {}, status: 'venter', fejl: '', tid: Date.now() };
+  // valg.kladde (v41): fotoet bliver på telefonen som "ikke sendt", til Thomas trykker "Send alle".
+  async function tilfoej(type, data, meta, valg) {
+    var kladde = !!(valg && valg.kladde);
+    var post = { type: type, data: data, meta: meta || {}, status: kladde ? 'kladde' : 'venter', fejl: '', tid: Date.now() };
     post.seq = await Lokal.udbakke.tilfoej(post);
     udbakke.push(post);
     fyr();
-    koer();
+    if (!kladde) koer();
     return post;
   }
 
-  function venter() { return udbakke.filter(function (p) { return p.status !== 'fejl'; }); }
+  // ---------------- Fotos der ikke er sendt endnu (kladder, v41) ----------------
+  function kladder(type, sku) {
+    return udbakke.filter(function (p) { return p.status === 'kladde' && (!type || p.type === type) && (sku === undefined || p.data.sku === sku); })
+      .sort(function (a, b) { return a.seq - b.seq; });
+  }
+  async function kladdeOpdater(seq, data, meta) {
+    var p = udbakke.find(function (x) { return x.seq === seq && x.status === 'kladde'; }); if (!p) return;
+    Object.assign(p.data, data || {}); Object.assign(p.meta, meta || {});
+    await Lokal.udbakke.opdater(p); fyr();
+  }
+  // Flyt foto nr. fra → til blandt kladderne for ét sæt. Rækkefølgen i udbakken (seq) beholdes; indholdet byttes rundt.
+  async function kladdeFlyt(type, sku, fra, til) {
+    var l = kladder(type, sku); if (fra === til || !l[fra] || !l[til]) return;
+    var ind = l.map(function (p) { return { data: p.data, meta: p.meta }; });
+    ind.splice(til, 0, ind.splice(fra, 1)[0]);
+    for (var i = 0; i < l.length; i++) { l[i].data = ind[i].data; l[i].meta = ind[i].meta; await Lokal.udbakke.opdater(l[i]); }
+    fyr();
+  }
+  // Send alle kladder for ét sæt. klargoer(post) laver det færdige billede, hvis det mangler (sker i app.js).
+  async function kladdeSend(type, sku, klargoer) {
+    var l = kladder(type, sku);
+    for (var i = 0; i < l.length; i++) {
+      var p = l[i];
+      if (klargoer) await klargoer(p, i, l.length);
+      if (!p.data.billede) throw new Error('Foto ' + (i + 1) + ' kunne ikke gøres klar.');
+      delete p.meta.raa; delete p.meta.ramme;
+      p.status = 'venter';
+      await Lokal.udbakke.opdater(p);
+    }
+    fyr(); koer();
+    return l.length;
+  }
+
+  function venter() { return udbakke.filter(function (p) { return p.status !== 'fejl' && p.status !== 'kladde'; }); }
   function fejlede() { return udbakke.filter(function (p) { return p.status === 'fejl'; }); }
   function poster() { return udbakke.slice(); }
 
@@ -406,7 +442,7 @@
   // Visning = lokal kopi + det der venter i udbakken (samme mønster som Lego).
   function retroAnvend() {
     var R = rod.Retro;
-    var ting = retro.ting.map(function (t) { return Object.assign({}, t, { ventende: false, ventendeFotos: 0 }); });
+    var ting = retro.ting.map(function (t) { return Object.assign({}, t, { ventende: false, ventendeFotos: 0, ikkeSendteFotos: 0 }); });
     var log = {}; Object.keys(retro.log).forEach(function (k) { log[k] = Object.assign({}, retro.log[k]); });
     udbakke.forEach(function (p) {
       if (p.type === 'retroOpretKoeb') {
@@ -433,6 +469,7 @@
         t.ventende = true;
       } else if (p.type === 'retroUploadFoto') {
         var f = ting.find(function (x) { return x.sku === p.data.sku; }); if (!f) return;
+        if (p.status === 'kladde') { f.ikkeSendteFotos = (f.ikkeSendteFotos || 0) + 1; return; }
         f.fotos = true; f.ventendeFotos++;
       }
     });
@@ -583,7 +620,7 @@
 
   // Nyt LEGO: lagernumre med "på lager" – ventende køb lægges til, ventende salg trækkes fra
   function nyt() {
-    var res = kopi.nyt.map(function (r) { return Object.assign({}, r, { ventende: false, ventendeFotos: 0 }); });
+    var res = kopi.nyt.map(function (r) { return Object.assign({}, r, { ventende: false, ventendeFotos: 0, ikkeSendteFotos: 0 }); });
     var idx = {}; res.forEach(function (r) { idx[r.lagernr] = r; });
     udbakke.forEach(function (p) {
       if (p.type === 'nytKoeb') {
@@ -595,7 +632,7 @@
       } else if (p.type === 'registrerSalg') {
         (p.data.varer || []).forEach(function (v) { var r = idx[String(v.sku).toUpperCase()]; if (r) { r.paaLager--; r.ventende = true; } });
       } else if (p.type === 'nytFoto') {
-        var f = idx[p.data.sku]; if (f) f.ventendeFotos++;
+        var f = idx[p.data.sku]; if (f) { if (p.status === 'kladde') f.ikkeSendteFotos = (f.ikkeSendteFotos || 0) + 1; else f.ventendeFotos++; }
       }
     });
     return res.sort(function (a, b) { return (a.tema || '').localeCompare(b.tema || '') || (Number(a.setnr) || 0) - (Number(b.setnr) || 0); });
@@ -608,7 +645,7 @@
   rod.Data = {
     start: start, paa: function (fn) { lyttere.push(fn); }, paaHaendelse: function (fn) { haendelser.push(fn); },
     lager: lager, nyt: nyt, batch: batch, batchFindes: batchFindes, harDb: harDb, slaaOp: slaaOp, tilfoejDb: tilfoejDb, temaer: temaer, dbNummer: dbNummer,
-    tilfoej: tilfoej, venter: venter, fejlede: fejlede, poster: poster, proevIgen: proevIgen, slet: slet, koer: koer,
+    tilfoej: tilfoej, venter: venter, kladder: kladder, kladde: { opdater: kladdeOpdater, flyt: kladdeFlyt, send: kladdeSend }, fejlede: fejlede, poster: poster, proevIgen: proevIgen, slet: slet, koer: koer,
     hentAlt: hentAlt, opdaterFotos: opdaterFotos, status: function () { return status; },
     retKoeb: retKoeb, koebStatus: koebStatus, lavListings: lavListings,
     listing: function (sku) { return listings.saet[sku] || null; }, listingDoc: function (dato) { return listings.doc[String(dato)] || ''; },
