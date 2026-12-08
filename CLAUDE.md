@@ -70,7 +70,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
    fejlende test). Alle tests grønne 04-12. v36/v37 ikke set hos Thomas endnu. Se lego.md.
    **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
    **LEGO-tilbudsvagt (repo cts-tilbud): sat på PAUSE af Thomas 04-12** (ntfy virker ikke for ham; kunne ikke slettes herfra). Pristjek laves i stedet i samtalerne.
-0. **CTS Web:** live; 3 brugte sæt med pris + **77 nye sæt** uden pris (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **45 nye sæt har fotos på web**.
+0. **CTS Web:** live; 3 brugte sæt med pris + **79 nye sæt** uden pris (08-12: 60120 + 71013 tilføjet, tema Collectible Minifigures; **57 nye sæt har fotos**, 12 mere lagt ud 08-12) (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **45 nye sæt har fotos på web**.
    Lagt ud 04-12: 6550800/6605178 med fotos + tema-fotos HP/BrickHeadz/Icons. Lagt ud 04-12: fotos på 15 sæt mere (i alt 45).
    tjek-nyt tjekker nu også fotos (kolonne R). Næste: fotos af de øvrige 32 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
@@ -84,6 +84,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 7. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
 ## Status pr. 04-12-2026
+- **App v42 bygget 08-12, IKKE lagt ud** ("Redigér alle": beskær/drej/slet alle fotos der ikke er sendt efter hinanden, Forrige/Næste gemmer selv; alle tests grønne) – venter på Thomas' "læg det ud".
 - ✅ **App v41** (08-12: fotos bliver på telefonen som "ikke sendt" → beskær/drej/flyt → "Send alle"; lagt ud, ikke set hos Thomas endnu) + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas; Playmobil fjernet fra appen).
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
@@ -97,5 +98,5 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - ✅ Drive: `CTS/Indbakke til Claude` (flyttet/omdøbt 27-11, samme id). Claude kan selv hente bilag fra CTS-Gmailen og lægge dem i Drive.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ Bilagsnr: 2026 næste **B189**; 2025 næste B029.
-- ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 77 nye sæt, 45 med fotos (seneste udgivelse 04-12).
+- ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 79 nye sæt, 57 med fotos (seneste udgivelse 08-12, `442b6e1`).
 - ✅ Noter kopieres til Drive CTS/Noter hver nat. Gmail-forbindelse virker.
