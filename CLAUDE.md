@@ -75,6 +75,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
    kassen kun "Cole's Mission Mech" – rette arket? Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
    App v25 (Lager: "Alle købsdatoer") ikke testet hos Thomas.
+   Idé (05-12, ikke aftalt): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked. Spørg Thomas.
 2. **Playmobil (Retro):** færdig 04-12 – 3 salgsmapper med engelsk tekst, collage-forside og fotos i Drive `CTS/Retro/Playmobil`. Thomas lægger dem på
    eBay/Catawiki. Fjernet fra appen (v36); **maskinrummets Playmobil-kode fjernes ved næste kodeindkopiering**. Se retro.md.
 3. **Retro:** Thomas tester et rigtigt køb i appen → Claude tjekker "CTS Retro". Derefter Lager + annoncer. Se retro.md.
