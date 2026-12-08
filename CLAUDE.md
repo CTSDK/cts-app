@@ -53,7 +53,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 04-12-2026)
+## Næste (pr. 08-12-2026)
 000. **Køb af sæt der udgår 2027 – se lego.md → "Udgår 2027 og priser".** Fanerne "Udgår 2027 (Brickset)" (403 sæt) og "Prislog" er bygget og
    kontrolleret 04-12 (0 fejl). **Næste (Claude foreslog, Thomas ikke valgt endnu):** 1) købsliste (rating + bedste rabat + udgår, juli 2027 først),
    2) kampagner hos LEGO (x2/x4 point, GWP) via Brickset-nyheder, 3) nyt pristjek → nye linjer i Prislog. **Skriv altid efter sætnummer** (Thomas sorterer fanerne).
@@ -66,13 +66,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
    Cashback afventer: 2.027,40 kr i arket (= 1.784,26 fra 20.–27.11 + 243,14 fra 30-11), op til 12 uger.
    **Rigtige penge pr. 04-12** (arkets række 1): betalt 87.321,12 kr (inkl. fragt) − cashback 2.027,40 − optjente point 58.484 p (2.924,20 kr) = **82.369,52 kr**.
    Point mangler stadig for restordrerne 76300 ×2, 11387 ×4, 76470 ×2 (kommer ved fakturering). Amazon 40809 ×3 ikke med (kronebeløb mangler). Skat af insiderpoint: venter – revisor senere.
-   **App v37 (lagt ud 04-12):** v35 fotos (flyt, forside, beskær/drej, slet) ✅ Thomas; v36 Playmobil fjernet; v37 rettelse i beskæring (fandt via
-   fejlende test). Alle tests grønne 04-12. v36/v37 ikke set hos Thomas endnu. Se lego.md.
+   **App v42 (lagt ud 08-12):** fotos tages uden beskæringsvindue og bliver på telefonen ("ikke sendt") → **Redigér alle** (Forrige/Næste/Slet/Drej)
+   → **Send alle**. v41 ✅ Thomas 08-12 ("ser ud til at virke"); v42 ikke set hos Thomas endnu. Se lego.md.
    **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
    **LEGO-tilbudsvagt (repo cts-tilbud): sat på PAUSE af Thomas 04-12** (ntfy virker ikke for ham; kunne ikke slettes herfra). Pristjek laves i stedet i samtalerne.
-0. **CTS Web:** live; 3 brugte sæt med pris + **79 nye sæt** uden pris (08-12: 60120 + 71013 tilføjet, tema Collectible Minifigures; **57 nye sæt har fotos**, 12 mere lagt ud 08-12) (04-12: 11 nye + temaer Creator/Pokémon, lagt ud); **45 nye sæt har fotos på web**.
-   Lagt ud 04-12: 6550800/6605178 med fotos + tema-fotos HP/BrickHeadz/Icons. Lagt ud 04-12: fotos på 15 sæt mere (i alt 45).
-   tjek-nyt tjekker nu også fotos (kolonne R). Næste: fotos af de øvrige 32 nye sæt. Husk start-rutinen (tjek-nyt). Se web.md.
+0. **CTS Web:** live; 3 brugte sæt med pris + **79 nye sæt** uden pris; **57 har fotos** (08-12: 60120 + 71013 nye, tema Collectible Minifigures, fotos på 12 sæt, lagt ud).
+   Næste: fotos af de øvrige 22 nye sæt (Thomas tager dem i appen). Husk start-rutinen (tjek-nyt). Spørg Thomas: arket siger 71854 "Cole's Mission Mech & Dragon Zane",
+   kassen kun "Cole's Mission Mech" – rette arket? Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
    App v25 (Lager: "Alle købsdatoer") ikke testet hos Thomas.
 2. **Playmobil (Retro):** færdig 04-12 – 3 salgsmapper med engelsk tekst, collage-forside og fotos i Drive `CTS/Retro/Playmobil`. Thomas lægger dem på
@@ -83,9 +83,8 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 6. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr (okonomi.md); webshop (web.md).
 7. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
-## Status pr. 04-12-2026
-- ✅ **App v42 lagt ud 08-12** ("Redigér alle": beskær/drej/slet alle fotos der ikke er sendt efter hinanden, Forrige/Næste gemmer selv; alle tests grønne).
-- ✅ **App v41** (08-12: fotos bliver på telefonen som "ikke sendt" → beskær/drej/flyt → "Send alle"; lagt ud, ikke set hos Thomas endnu) + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas; Playmobil fjernet fra appen).
+## Status pr. 08-12-2026
+- ✅ **App v42** (lagt ud 08-12, alle tests grønne; v42 ikke set hos Thomas) + **maskinrum 2.7.0** (indkopieret 04-12). Fotos: "ikke sendt" → Redigér alle → Send alle.
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt.

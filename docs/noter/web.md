@@ -1,7 +1,7 @@
 # Område: CTS Web (hjemmeside)
 
-Status pr. 04-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `8fee156` (04-12) grøn.
-Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **77 nye, forseglede sæt** (lagernumre N-sætnr) uden pris.
+Status pr. 08-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `442b6e1` (08-12) grøn.
+Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **79 nye, forseglede sæt** (lagernumre N-sætnr) uden pris, **57 med fotos** (08-12).
 Tjek-nyt 04-12: arket og web ens (77/77). **Lagt ud 04-12** (Thomas "læg ud"; skærmbilleder pc + iPhone, ikke set live af Claude):
 11 nye sæt (11387, 30718, 30719, 40902, 40911, 6550800, 6605178, 40795, 76470, 40809, 76450), 40786 lager 2, nye tema-cirkler **Creator** og **Pokémon**.
 **Lagt ud 04-12 (`8fee156`):** Barracuda Seas/Fish Tank med nr. fra kassen 6550800/6605178 + fotos (4/3),
@@ -91,7 +91,7 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige 32 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+1. **Fotos af kasserne** til de øvrige 22 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
    hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
 2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
 3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).
