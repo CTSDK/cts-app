@@ -79,7 +79,7 @@ fs.mkdirSync(UD, { recursive: true });
   await page.setInputFiles('#rk2-fil', { name: 'IMG_0002.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
   await page.waitForFunction(() => document.querySelectorAll('#rk2-fotos button.foto.kladde').length === 2);
   assert.ok((await page.textContent('#rk2-info')).includes('2 ikke sendt'));
-  await page.click('#rk2-fotos .kladde-linje button');
+  await page.click('#rk2-fotos .kladde-linje button:has-text("Send alle")');
   await page.waitForFunction(() => document.querySelectorAll('#rk2-fotos button.foto.ok').length === 2 && !/Henter/.test(document.getElementById('rk2-fotos').textContent));
   assert.deepStrictEqual(await page.$$eval('#rk2-fotos .foto span', e => e.map(x => x.textContent)), ['01', '02']);   // v35: fotos i Drive med nummer
 

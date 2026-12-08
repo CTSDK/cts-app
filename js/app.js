@@ -757,7 +757,11 @@
       sb.textContent = kladdeSender ? 'Gør fotos klar …' : 'Send alle ' + kl.length + ' fotos';
       sb.disabled = kladdeSender;
       sb.addEventListener('click', function () { sendKladder(type, sku, sb); });
-      ks.appendChild(sb); c.appendChild(ks);
+      var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'knap';
+      rb.textContent = 'Redigér alle (' + kl.length + ' foto' + (kl.length > 1 ? 's' : '') + ')';
+      rb.disabled = kladdeSender;
+      rb.addEventListener('click', function () { redigerAlle(type, sku, 0); });
+      ks.appendChild(rb); ks.appendChild(sb); c.appendChild(ks);
     }
   }
   var kladdeSender = false;
@@ -848,7 +852,7 @@
   });
   $('fm-rediger').addEventListener('click', function () {
     var f = fmFotos()[fm.i]; if (!f || beskaerer) return;
-    if (fm.ptype) { redigerKladde(f); return; }
+    if (fm.ptype) { redigerAlle(fm.ptype, fm.sku, fm.i); return; }
     var type = fm.type, sku = fm.sku;
     fmKoer('Henter fotoet …', async function () {
       var b = await Data.fotos.billede(type, sku, f.id);
@@ -863,18 +867,37 @@
       toast('Foto gemt ✓');
     });
   });
-  function redigerKladde(p) {
-    fmKoer('Åbner …', async function () {
-      var raa = await Foto.dataTilRaa(p.meta.raa);
-      $('fm').hidden = true; beskaerer = true;
-      var r;
-      try { r = await Beskaer.aabn(raa, { rediger: true, ramme: p.meta.ramme }); } finally { beskaerer = false; $('fm').hidden = false; }
-      if (!r) return;
-      var jpg = Foto.beskaerTilJpg(r.kilde, r), meta = { thumb: await Foto.miniature(jpg.dataUrl), ramme: { x: r.x, y: r.y, w: r.w, h: r.h } };
-      if (r.kilde !== raa) meta.raa = Foto.kladde(r.kilde).raa;   // drejet: gem det drejede billede
-      await Data.kladde.opdater(p.seq, { billede: jpg.base64 }, meta);
-      toast('Foto gemt på telefonen ✓');
-    });
+  // v42: redigér alle fotos der ikke er sendt, efter hinanden (Forrige/Næste gemmer af sig selv på telefonen).
+  async function redigerAlle(ptype, sku, i) {
+    if (beskaerer) return;
+    beskaerer = true;
+    var menuVar = !$('fm').hidden; $('fm').hidden = true;
+    try {
+      for (;;) {
+        var l = Data.kladder(ptype, sku); if (!l.length) break;
+        i = Math.max(0, Math.min(i, l.length - 1));
+        var p = l[i], raa = await Foto.dataTilRaa(p.meta.raa);
+        var r = await Beskaer.aabn(raa, { rediger: true, ramme: p.meta.ramme,
+          serie: { tekst: 'Foto ' + (i + 1) + ' af ' + l.length + ' · ikke sendt', forrige: i > 0, naeste: i < l.length - 1 } });
+        if (!r) break;
+        if (r.handling === 'slet') {
+          if (confirm('Slette foto ' + (i + 1) + '? Det er ikke sendt og bliver ikke sendt.')) { await Data.slet(p.seq); toast('Foto slettet ✓'); }
+          continue;
+        }
+        var gl = p.meta.ramme || { x: 0, y: 0, w: raa.width, h: raa.height };
+        var aendret = r.kilde !== raa || ['x', 'y', 'w', 'h'].some(function (k) { return Math.abs(r[k] - gl[k]) > 1; });
+        if (aendret) {
+          var jpg = Foto.beskaerTilJpg(r.kilde, r), meta = { thumb: await Foto.miniature(jpg.dataUrl), ramme: { x: r.x, y: r.y, w: r.w, h: r.h } };
+          if (r.kilde !== raa) meta.raa = Foto.kladde(r.kilde).raa;   // drejet: gem det drejede billede
+          await Data.kladde.opdater(p.seq, { billede: jpg.base64 }, meta);
+        }
+        if (r.handling === 'forrige') i--; else if (r.handling === 'naeste') i++; else break;
+      }
+    } catch (e) { toast('Fejl: ' + (e.message || e)); }
+    finally {
+      beskaerer = false;
+      if (menuVar) { var n = Data.kladder(ptype, sku).length; if (n) { fm.i = Math.min(i, n - 1); $('fm').hidden = false; tegnFotoMenu(); } }
+    }
   }
   $('fm-luk').addEventListener('click', lukFotoMenu);
   $('fm').addEventListener('click', function (e) { if (e.target === this) lukFotoMenu(); });

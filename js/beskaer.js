@@ -1,6 +1,7 @@
 // Fri beskæring af ét foto: træk i hjørner/kanter, træk inde i rammen for at flytte.
 // Beskaer.aabn(kilde, valg) → Promise med {x, y, w, h, kilde} i kildens pixels, eller null ved "Tag om"/"Annullér".
 // valg.rediger (v35): redigér et gemt foto – knappen "Drej" vises, rammen starter om hele billedet, og kilde kan være drejet.
+// valg.serie (v42): {tekst, forrige, naeste} – redigér alle fotos efter hinanden; svaret har handling faerdig/forrige/naeste/slet.
 // valg.ramme (v41): start med denne ramme {x,y,w,h} i kildens pixels (fx sidste beskæring af et foto, der ikke er sendt).
 (function (rod) {
   'use strict';
@@ -18,6 +19,10 @@
       '<div class="b-ramme">' +
       ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].map(function (h) { return '<i data-h="' + h + '"></i>'; }).join('') +
       '</div></div>' +
+      '<div class="beskaer-serie" hidden>' +
+      '<button type="button" class="knap" data-b="forrige">◀ Forrige</button>' +
+      '<button type="button" class="knap knap-slet" data-b="slet">Slet</button>' +
+      '<button type="button" class="knap" data-b="naeste">Næste ▶</button></div>' +
       '<div class="beskaer-knapper">' +
       '<button type="button" class="knap" data-b="om">Tag om</button>' +
       '<button type="button" class="knap" data-b="drej" hidden>Drej ↻</button>' +
@@ -35,15 +40,21 @@
     el.querySelector('[data-b="om"]').addEventListener('click', function () { luk(null); });
     el.querySelector('[data-b="drej"]').addEventListener('click', drej);
     el.querySelector('[data-b="hele"]').addEventListener('click', function () { r = { x: 0, y: 0, w: visB, h: visH }; tegn(); });
-    el.querySelector('[data-b="ok"]').addEventListener('click', function () {
-      if (!gyldig()) layout(false);
-      if (!gyldig()) { luk({ x: 0, y: 0, w: kilde.width, h: kilde.height, kilde: kilde }); return; } // nødløsning: hele billedet
-      luk({
-        x: Math.round(r.x / skala), y: Math.round(r.y / skala),
-        w: Math.round(r.w / skala), h: Math.round(r.h / skala), kilde: kilde
-      });
-    });
+    el.querySelector('[data-b="ok"]').addEventListener('click', function () { svar(valg.serie ? 'faerdig' : 'ok'); });
+    el.querySelector('[data-b="forrige"]').addEventListener('click', function () { svar('forrige'); });
+    el.querySelector('[data-b="naeste"]').addEventListener('click', function () { svar('naeste'); });
+    el.querySelector('[data-b="slet"]').addEventListener('click', function () { luk({ handling: 'slet' }); });
     window.addEventListener('resize', function () { if (!el.hidden) layout(true); });
+  }
+
+  // Luk med rammen i kildens pixels. handling: ok / faerdig / forrige / naeste (serie, v42)
+  function svar(handling) {
+    if (!gyldig()) layout(false);
+    if (!gyldig()) { luk({ x: 0, y: 0, w: kilde.width, h: kilde.height, kilde: kilde, handling: handling }); return; } // nødløsning: hele billedet
+    luk({
+      x: Math.round(r.x / skala), y: Math.round(r.y / skala),
+      w: Math.round(r.w / skala), h: Math.round(r.h / skala), kilde: kilde, handling: handling
+    });
   }
 
   function layout(behold) {
@@ -133,8 +144,17 @@
     el.querySelector('[data-b="drej"]').hidden = !valg.rediger;
     el.querySelector('[data-b="om"]').textContent = valg.rediger ? 'Annullér' : 'Tag om';
     el.querySelector('[data-b="ok"]').textContent = valg.rediger ? 'Gem' : 'Brug foto';
-    el.querySelector('.beskaer-knapper').classList.toggle('fire', !!valg.rediger);
-    el.querySelector('.beskaer-top').textContent = valg.rediger ? 'Beskær eller drej fotoet' : 'Træk i hjørnerne for at beskære';
+    var serie = valg.serie;
+    el.querySelector('.beskaer-knapper').classList.toggle('fire', !!valg.rediger && !serie);
+    el.querySelector('.beskaer-top').textContent = serie ? serie.tekst : valg.rediger ? 'Beskær eller drej fotoet' : 'Træk i hjørnerne for at beskære';
+    // Serie (v42): flere fotos efter hinanden – Forrige/Næste/Slet, "Færdig" i stedet for Gem, ingen Annullér
+    el.querySelector('.beskaer-serie').hidden = !serie;
+    el.querySelector('[data-b="om"]').hidden = !!serie;
+    if (serie) {
+      el.querySelector('[data-b="ok"]').textContent = 'Færdig';
+      el.querySelector('[data-b="forrige"]').disabled = !serie.forrige;
+      el.querySelector('[data-b="naeste"]').disabled = !serie.naeste;
+    }
     el.hidden = false;
     document.body.classList.add('laast');
     return new Promise(function (ok) {

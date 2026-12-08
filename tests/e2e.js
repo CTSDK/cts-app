@@ -77,41 +77,58 @@ fs.mkdirSync(UD, { recursive: true });
   assert.ok((await page.textContent('#k3-fotos')).includes('3 fotos ikke sendt'));
   assert.ok((await page.textContent('#k3-krav')).includes('3 ikke sendt'));
   await skud('4a-ikke-sendt', true);
-  // Foto 1: tryk → menu → Beskær / drej → træk hjørnet nederst til højre ind → Gem
-  await page.locator('#k3-fotos button.foto.kladde').nth(0).click();
-  await page.waitForSelector('#fm:not([hidden])');
-  assert.strictEqual(await page.textContent('#fm-titel'), 'Ikke sendt · foto 1 af 3');
-  await page.click('#fm-rediger');
+  // v42: "Redigér alle" – foto 1 beskæres, Næste, foto 2 uændret, Næste, foto 3 drejes, Forrige/Næste, Færdig
+  await page.click('#k3-fotos .kladde-linje button:has-text("Redigér alle")');
   await page.waitForSelector('.beskaer:not([hidden])');
+  assert.strictEqual(await page.textContent('.beskaer-top'), 'Foto 1 af 3 · ikke sendt');
+  assert.ok(await page.isDisabled('[data-b="forrige"]'), 'ingen forrige på foto 1');
   assert.ok(await page.locator('[data-b="drej"]').isVisible(), 'drej-knap');
-  await skud('4b-beskaer');
+  assert.ok(await page.locator('[data-b="om"]').isHidden(), 'ingen Annullér i serien');
+  await page.waitForTimeout(200);
+  await skud('4b-redigerAlle');
   const h = await page.locator('.b-ramme i[data-h="se"]').boundingBox();
   // rammen starter om hele billedet, så halvdelen af hjørnet ligger uden for fladen – tag fat i den indre del
   await page.mouse.move(h.x + h.width / 4, h.y + h.height / 4);
   await page.mouse.down();
   await page.mouse.move(h.x - 80, h.y - 60, { steps: 5 });
   await page.mouse.up();
+  await page.click('[data-b="naeste"]');
+  await page.waitForFunction(() => document.querySelector('.beskaer-top').textContent === 'Foto 2 af 3 · ikke sendt');
+  await page.click('[data-b="naeste"]');
+  await page.waitForFunction(() => document.querySelector('.beskaer-top').textContent === 'Foto 3 af 3 · ikke sendt');
+  assert.ok(await page.isDisabled('[data-b="naeste"]'), 'ingen næste på sidste foto');
+  await page.click('[data-b="drej"]');
+  await page.click('[data-b="forrige"]');
+  await page.waitForFunction(() => document.querySelector('.beskaer-top').textContent === 'Foto 2 af 3 · ikke sendt');
+  await page.click('[data-b="naeste"]');
+  await page.waitForFunction(() => document.querySelector('.beskaer-top').textContent === 'Foto 3 af 3 · ikke sendt');
+  await page.waitForTimeout(200);
+  let cv = await page.locator('.beskaer canvas').boundingBox();
+  assert.ok(cv.height > cv.width, 'foto 3 er stadig drejet, når man kommer tilbage');
   await page.click('[data-b="ok"]');
   await page.waitForSelector('.beskaer', { state: 'hidden' });
-  await page.waitForFunction(() => !document.getElementById('fm').hidden && document.getElementById('fm-status').textContent === '');
-  // Åbn igen: rammen huskes (ikke hele billedet)
-  await page.click('#fm-rediger');
+  // Igen: foto 1 husker beskæringen
+  await page.click('#k3-fotos .kladde-linje button:has-text("Redigér alle")');
   await page.waitForSelector('.beskaer:not([hidden])');
   await page.waitForTimeout(200);
-  const rm = await page.locator('.b-ramme').boundingBox(), cv = await page.locator('.beskaer canvas').boundingBox();
+  const rm = await page.locator('.b-ramme').boundingBox(); cv = await page.locator('.beskaer canvas').boundingBox();
   assert.ok(rm.width < cv.width - 20, 'beskæringen huskes');
-  await page.click('[data-b="om"]');
-  await page.waitForSelector('.beskaer', { state: 'hidden' });
-  await page.waitForFunction(() => !document.getElementById('fm').hidden && document.getElementById('fm-status').textContent === '');
-  // Foto 3: drej → Gem, flyt til venstre (bliver nr. 2)
-  await page.click('#fm-luk');
-  await page.locator('#k3-fotos button.foto.kladde').nth(2).click();
-  await page.click('#fm-rediger');
-  await page.waitForSelector('.beskaer:not([hidden])');
-  await page.click('[data-b="drej"]');
+  // Slet i serien: lav et ekstra foto og slet det
   await page.click('[data-b="ok"]');
   await page.waitForSelector('.beskaer', { state: 'hidden' });
-  await page.waitForFunction(() => !document.getElementById('fm').hidden && document.getElementById('fm-status').textContent === '');
+  await page.click('#k3-tag');
+  await page.waitForFunction(() => document.querySelectorAll('#k3-fotos button.foto.kladde').length === 4);
+  await page.locator('#k3-fotos button.foto.kladde').nth(3).click();
+  await page.waitForSelector('#fm:not([hidden])');
+  assert.strictEqual(await page.textContent('#fm-titel'), 'Ikke sendt · foto 4 af 4');
+  await page.click('#fm-rediger');   // fra menuen: serien starter på dette foto
+  await page.waitForFunction(() => document.querySelector('.beskaer-top').textContent === 'Foto 4 af 4 · ikke sendt');
+  await page.click('[data-b="slet"]');
+  await page.waitForFunction(() => document.querySelector('.beskaer-top').textContent === 'Foto 3 af 3 · ikke sendt');
+  await page.click('[data-b="ok"]');
+  await page.waitForSelector('.beskaer', { state: 'hidden' });
+  await page.waitForFunction(() => !document.getElementById('fm').hidden && document.getElementById('fm-titel').textContent === 'Ikke sendt · foto 3 af 3');
+  // Flyt foto 3 til venstre (bliver nr. 2)
   await page.click('#fm-venstre');
   await page.waitForFunction(() => document.getElementById('fm-titel').textContent === 'Ikke sendt · foto 2 af 3');
   await skud('4c-menu-ikke-sendt');
@@ -119,7 +136,7 @@ fs.mkdirSync(UD, { recursive: true });
   const kladdeMaal = await page.$$eval('#k3-fotos .foto.kladde img', e => e.map(x => [x.naturalWidth, x.naturalHeight]));
   assert.ok(kladdeMaal[1][1] > kladdeMaal[1][0], 'det drejede foto står nu som nr. 2 (højformat)');
   // Send alle
-  await page.click('#k3-fotos .kladde-linje button');
+  await page.click('#k3-fotos .kladde-linje button:has-text("Send alle")');
   await page.waitForFunction(() => document.querySelectorAll('#k3-fotos button.foto.ok').length === 3 && !/Henter/.test(document.getElementById('k3-fotos').textContent));
   const navne = await page.$$eval('#k3-fotos .foto span', e => e.map(x => x.textContent));
   assert.deepStrictEqual(navne, ['01', '02', '03']);   // v35: fotos i Drive vises med nummer
@@ -291,8 +308,8 @@ fs.mkdirSync(UD, { recursive: true });
   assert.strictEqual(await page.textContent('#k3-sku'), '261028-41711');
   // Foto offline (telefonens kamera-knap) → ikke sendt → Send alle → venter på net
   await page.setInputFiles('#k3-fil', fil);
-  await page.waitForSelector('#k3-fotos .kladde-linje button');
-  await page.click('#k3-fotos .kladde-linje button');
+  await page.waitForSelector('#k3-fotos .kladde-linje button:has-text("Send alle")');
+  await page.click('#k3-fotos .kladde-linje button:has-text("Send alle")');
   await page.waitForFunction(() => [...document.querySelectorAll('#k3-fotos .foto span')].some(e => e.textContent === 'venter'));
   await page.click('#k3-plus');
   await page.check('#k3-sorteret', { force: true });

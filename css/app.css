@@ -351,3 +351,7 @@ body.laast { overflow: hidden; }
 .foto.kladde span { color: var(--navy); font-weight: 700; }
 .kladde-linje { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .kladde-linje p { margin: 0; }
+.beskaer-serie { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 6px 16px 0; }
+.beskaer-serie[hidden] { display: none; }
+.beskaer-serie .knap { color: var(--tekst); font-size: 15px; padding: 0 8px; }
+.beskaer-serie .knap:disabled { opacity: .4; }
