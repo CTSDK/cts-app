@@ -71,8 +71,8 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
    **Hjemmesiden følger ikke med**, når fotos ændres i appen – se web.md.
    **LEGO-tilbudsvagt (repo cts-tilbud): sat på PAUSE af Thomas 04-12** (ntfy virker ikke for ham; kunne ikke slettes herfra). Pristjek laves i stedet i samtalerne.
 0. **CTS Web:** live; 3 brugte sæt med pris + **79 nye sæt** uden pris; **57 har fotos** (08-12: 60120 + 71013 nye, tema Collectible Minifigures, fotos på 12 sæt, lagt ud).
-   Næste: fotos af de øvrige 22 nye sæt (Thomas tager dem i appen). Husk start-rutinen (tjek-nyt). Spørg Thomas: arket siger 71854 "Cole's Mission Mech & Dragon Zane",
-   kassen kun "Cole's Mission Mech" – rette arket? Se web.md.
+   Næste: fotos af de øvrige 22 nye sæt (Thomas tager dem i appen). Husk start-rutinen (tjek-nyt). 71854: navnet i arket beholdes ("… & Dragon Zane",
+   Thomas 08-12), selv om kassen og Brickset kun skriver "Cole's Mission Mech". Se web.md.
 1. **Lego-sortering:** app v29 ✅. Køb 261118: Thomas sorterer i appen. **Første rigtige "Færdig – overfør" mangler** – tjek Indkøb bagefter.
    App v25 (Lager: "Alle købsdatoer") ikke testet hos Thomas.
    Idé (05-12, ikke aftalt): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked. Spørg Thomas.
