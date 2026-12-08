@@ -84,7 +84,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 7. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
 ## Status pr. 04-12-2026
-- **App v42 bygget 08-12, IKKE lagt ud** ("Redigér alle": beskær/drej/slet alle fotos der ikke er sendt efter hinanden, Forrige/Næste gemmer selv; alle tests grønne) – venter på Thomas' "læg det ud".
+- ✅ **App v42 lagt ud 08-12** ("Redigér alle": beskær/drej/slet alle fotos der ikke er sendt efter hinanden, Forrige/Næste gemmer selv; alle tests grønne).
 - ✅ **App v41** (08-12: fotos bliver på telefonen som "ikke sendt" → beskær/drej/flyt → "Send alle"; lagt ud, ikke set hos Thomas endnu) + **maskinrum 2.7.0** (lagt ud og indkopieret 04-12; fotos i appen virker hos Thomas; Playmobil fjernet fra appen).
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).

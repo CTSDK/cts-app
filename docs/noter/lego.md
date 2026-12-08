@@ -196,7 +196,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
   klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
   **Sortér dele:** omskifter **"Efter ✓: Hop til toppen | Bliv her"** (gælder også "Alle"); Bliv her = søgning og placering bevares. Huskes på enheden (`cts.lgHop`), standard = Hop til toppen. Test i `tests/lgs-e2e.js`.
-- **App v42 (08-12, testet i testtilstand, alle tests grønne; IKKE lagt ud):** **"Redigér alle (X fotos)"** under fotos der ikke er sendt (og "Beskær / drej" i
+- **App v42 (08-12, testet i testtilstand, alle tests grønne; **lagt ud 08-12** – ikke set hos Thomas endnu):** **"Redigér alle (X fotos)"** under fotos der ikke er sendt (og "Beskær / drej" i
   foto-menuen starter samme serie på det valgte foto): beskæringsvinduet med **◀ Forrige / Slet / Næste ▶** + Drej / Hele billedet / **Færdig**; skift gemmer
   ændringen på telefonen (kun hvis ændret). Kun fotos der ikke er sendt (Thomas valgte 08-12). Kode: `redigerAlle` (app.js), `Beskaer` valg.serie.
 - **App v41 (08-12, testet i testtilstand, alle tests grønne; **lagt ud 08-12** – ikke set hos Thomas endnu):** Fotos (Nyt LEGO, brugt, Retro) tages
