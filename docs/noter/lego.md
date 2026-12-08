@@ -1,6 +1,6 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 04-12-2026: app **v37** + maskinrum **2.7.0** (v35 fotos ✅ Thomas "det virker"; v36 = Playmobil fjernet; v37 = rettelse i beskæring, lagt ud 04-12 – ikke set hos Thomas endnu). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Status pr. 08-12-2026: app **v41** (fotos "ikke sendt" + Send alle, lagt ud 08-12) + maskinrum **2.7.0**. Tidligere: app v37 (v35 fotos ✅ Thomas "det virker"; v36 = Playmobil fjernet; v37 = rettelse i beskæring, lagt ud 04-12 – ikke set hos Thomas endnu). v28/v29 (Lego-sortering) ✅. v25 (købsdato-vælger i Lager) ikke testet hos Thomas. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 ## Arkitektur
 - **App:** statisk webapp i roden (`index.html`, `css/`, `js/`) på GitHub Pages: https://ctsdk.github.io/cts-app/ (testtilstand `?mock=1`).
@@ -196,6 +196,11 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Menubjælken "Nyt køb" → **"Nyt sæt"**; valg: Nyt brugt sæt · Nyt ubrugt sæt · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst →
   klargøring med "+ Tilføj sæt" åben). Ingen ændring i maskinrummet (bruger `tilfoejSaet`).
   **Sortér dele:** omskifter **"Efter ✓: Hop til toppen | Bliv her"** (gælder også "Alle"); Bliv her = søgning og placering bevares. Huskes på enheden (`cts.lgHop`), standard = Hop til toppen. Test i `tests/lgs-e2e.js`.
+- **App v41 (08-12, testet i testtilstand, alle tests grønne; **lagt ud 08-12** – ikke set hos Thomas endnu):** Fotos (Nyt LEGO, brugt, Retro) tages
+  **uden beskæringsvindue** og bliver på telefonen som **"ikke sendt"** (status `kladde` i udbakken – sendes aldrig af sig selv). Tryk på foto →
+  beskær/drej (husker ramme), flyt, slet – uden net/ventetid. **"Send alle X fotos"** → udbakken. Lagerkort/klargøring viser "X fotos ikke sendt".
+  "Gør til nr. 1" skjult, hvis sættet har fotos i Drive. Lego-sortering (fotos af dele) uændret. Thomas' ønske 08-12: drej/beskær mens man fotograferer var for langsomt
+  (drej fandtes kun efter upload → hent fra Drive). Kode: `Data.kladder/kladde.*` (data.js), `gemIkkeSendt`, `sendKladder`, `aabnKladdeMenu` (app.js), `Foto.kladde`, `Beskaer` valg.ramme.
 - **App v40 (06-12, rettelse, **lagt ud 06-12**):** v36–v39 havde stadig `?v=35` på js/css, så telefonen kunne bruge GAMMEL kode
   fra sin gemte kopi med ny side (Thomas så farvemenuen med kun "Alle farver"). **Regel ved hver ny version: hæv tallet 3 steder – `CACHE` i sw.js,
   `?v=` i index.html + sw.js, "App-version" i index.html.** `node tests/version.test.js` tjekker det. Opdatering fra gammel til ny version testet i browser.
