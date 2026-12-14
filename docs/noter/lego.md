@@ -241,6 +241,23 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
 - **Næste:** købsliste (rating + rabat + udgår), kampagne-overvågning (LEGO via Brickset-nyheder og /buy …/order-percentdiscount), nyt pristjek → Prislog.
 - **Point-gaver:** pointprisen fra Thomas' skærmbilleder (100 point = 5 kr) er vejl. pris; ikke gæt.
 
+## eBay Managed Seller Program (fra 14-12-2026)
+- **Status:** invitation fra "Ducky Raymundo", eBay Account Management Team (henviser til eBay SEA / export.ebay.com), modtaget i Thomas' **eBay-indbakke**
+  (eBay-appen, eBay-logo, login via eBay-appen) → **ægte** (Thomas 14-12). Gratis ifølge beskeden. Thomas har **svaret 14-12** (via eBay-appen) – venter på Ducky.
+- **Svaret indeholdt:** deltid nu, fuldtid snart · lager ca. 590 LEGO-sæt (205 nye/forseglede, 385 brugte – tal fra arket 14-12) + retro ·
+  385 brugte var listet før og er klar til genlistning (fotos/tekst) · 40–60 nye listings/uge · On-hand + Buy and sell + delvis egen samling ·
+  køb mest lokalt (DK), lidt EU · fragt: CoolRunner + GLS · mål: fuldtid, flere udenlandske købere (især Europa), interesse for eBays internationale
+  fragtprogram · utilfreds med at ikke blive hørt ved en uberettiget dårlig anmeldelse → ønsker fast kontaktperson.
+- **Spørgsmål til Ducky (når han svarer):**
+  1. Hvad giver programmet konkret? Er det gratis permanent?
+  2. Fragt til udlandet fra Danmark: eBay International Shipping og SpeedPAK – kan de bruges fra DK? (Item Location skal altid være Danmark, så længe varerne sendes herfra.)
+  3. Kan Account Manageren hjælpe med urimelig feedback?
+  4. Tjek af kontoen for EU-regler: GPSR (produktsikkerhed) og LUCID (tysk emballagelov).
+- **Ikke tjekket:** en anden AI (Thomas' Google-opslag 14-12) beskrev fordele som hurtigere hjælp ved feedback, højere salgsgrænser,
+  rabat på Promoted Listings, gratis eBay Store, EIS via Duisburg-hub for eBay.de. Ingen kilde vist → brug som spørgsmål, ikke som fakta.
+- **Sikkerhed:** giv aldrig adgangskode, SMS-koder, bank-/kortoplysninger. Beder de om betaling → stop og spørg Claude.
+- Bemærk: kolonne W "Listet" i Indkøb er FALSE for alle, selv om de brugte sæt tidligere var listet (Thomas tog dem af eBay).
+
 ## Kendte forhold / næste i Lego
 - Tom række 12 i Salg 2026 (var række 5; sandsynligvis fra importen) – ikke rørt; spørg før sletning.
 - Køb 261028: fotos slettet 07-11 (for lav opløsning) – Thomas tager dem om med v16.
