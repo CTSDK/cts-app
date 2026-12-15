@@ -54,9 +54,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 15-12-2026)
-0000. **FØRSTE OPGAVE (Thomas 15-12: "der skal arbejdes med det samme på det"): fanen Bilag mister rækkerne.** Udfør bilagsplan siger "X tilføjet – skrevet
-   fra række N", men rækkerne er tomme lige bagefter (sket hver gang siden 27-11, senest 2 gange 15-12). Claude har skrevet dem selv – fanen Bilag er komplet til **B195**.
-   Plan: find årsagen i `apps-script/Code.gs` (se okonomi.md → "Fejl at undersøge"), foreslå rettelse + tjek (flush + læs tilbage), vent på ja, byg, Thomas kopierer ind, test.
+0000. **Bilag-fejlen: rettet i maskinrum 2.7.1 (15-12), ikke indkopieret/testet hos Thomas.** Årsag (sandsynlig): rækkerne blev først gemt, når Thomas trykkede OK.
+   Thomas kopierer 2.7.1 ind fra grenen: https://raw.githubusercontent.com/CTSDK/cts-app/claude/happy-fermi-ruq1v2/apps-script/Code.gs
+   Ved næste Udfør bilagsplan: Thomas skriver til Claude før OK → Claude tjekker. Se okonomi.md.
+   **Mails (Thomas' ja 15-12):** mærk behandlede mails som læst + flyt til etiketter CTS/Regnskab/Varekøb nye sæt (2020), …/Varekøb private (2010), …/Fragt (3030),
+   …/Cashback; behold "CTS/Bilag behandlet"; sæt den også på CoolRunner-mailen 15-12. Uafsluttede (2 LEGO-fakturaer, Amazon 40809, ikke-regnskab) bliver i Indbakken.
+   **Ikke gjort:** Gmail-forbindelsen mangler tilladelse til at ændre mails (15-12) → Thomas forbinder Gmail igen og tillader ændringer, så gør Claude det.
+   **LEGO-fakturaer 1247342458 + 1247342456 (04.12)** ligger i CTS-Gmail siden 05-12 uden bilag → med ved næste bilag (B196+).
 000. **Køb af sæt der udgår 2027 – se lego.md → "Udgår 2027 og priser".** Fanerne "Udgår 2027 (Brickset)" (403 sæt) og "Prislog" er bygget og
    kontrolleret 04-12 (0 fejl). **Næste (Claude foreslog, Thomas ikke valgt endnu):** 1) købsliste (rating + bedste rabat + udgår, juli 2027 først),
    2) kampagner hos LEGO (x2/x4 point, GWP) via Brickset-nyheder, 3) nyt pristjek → nye linjer i Prislog. **Skriv altid efter sætnummer** (Thomas sorterer fanerne).

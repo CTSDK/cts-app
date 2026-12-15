@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.7.0';
+var VERSION = '2.7.1';
 
 // ---------- Faner ----------
 var FANE = {
@@ -379,6 +379,7 @@ function udfoerBilagsplan() {
   if (oss && udfoert.length) {   // nye bilag kommer også i fanen Bilag (hvis de ikke står der)
     try { res.bilag = tilfoejTilBilag_(ss, oss, udfoert, res.bilagInfo); } catch (e) { res.fejl.push('Fanen Bilag: ' + e.message); }
   }
+  SpreadsheetApp.flush();   // 2.7.1: alt gemt, før beskeden vises
   return res;
 }
 
@@ -406,6 +407,16 @@ function tilfoejTilBilag_(lego, oss, planRaekker, info) {
   b.getRange(start, 3, nye.length, 1).setNumberFormat('dd-mm-yyyy');
   b.getRange(start, 8, nye.length, 1).setNumberFormat('#,##0.00');
   b.getRange(start, 10, nye.length, 2).setNumberFormat('#,##0.00');
+  // 2.7.1: gem med det samme (før beskeden vises) og læs rækkerne tilbage som kontrol
+  SpreadsheetApp.flush();
+  var tilbage = b.getRange(start, 1, nye.length, 2).getDisplayValues(), ok = 0, mangler = [];
+  nye.forEach(function (r, i) {
+    if (String(tilbage[i][0]).trim() === String(r[0]) && String(tilbage[i][1]).trim() === String(r[1])) ok++;
+    else mangler.push(r[0]);
+  });
+  info.push('kontrolleret: ' + ok + ' af ' + nye.length + ' står i Bilag (række ' + start + '–' + (start + nye.length - 1) + ')' +
+    (mangler.length ? ' – MANGLER: ' + mangler.join(', ') : ''));
+  if (mangler.length) throw new Error('rækkerne kunne ikke læses tilbage: ' + mangler.join(', ') + ' (send skærmbillede til Claude)');
   return nye.length;
 }
 

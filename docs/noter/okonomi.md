@@ -65,18 +65,12 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
 - **Mangler:** 9 LEGO.com-fakturaer fra 20.–27.11 + fakturaer for restordrerne fra 30-11 (liste i lego.md) og Amazon.de 40809 ×3 (ikke trukket) – Claude laver bilag, når Thomas videresender dem.
   føtex sender ingen PDF – PDF laves af Claude fra mailens tekst (B187/B188).
 - Bilag fra point-køb: beløb = fakturabeløb (betalt i kroner). Pointværdien står kun i "Nyt LEGO køb" (kolonne V/W).
-- **Fejl at undersøge:** Udfør bilagsplan omdøber/flytter filer og skriver bilagsnr i cellerne, men tilføjer **ikke** rækkerne i fanen Bilag
-  (27-11 og 28-11, "Fejl 0"). Claude skrev B169–B183 i Bilag selv. Version var 2.6.0 (tjekket). En simulering af `tilfoejTilBilag_` med de rigtige data
-  tilføjer rækken korrekt → årsagen er noget i det rigtige ark/miljø. **2.6.1+ viser "Fanen Bilag: X tilføjet" + grund** (fx "står allerede", "mangler dato",
-  hvilken række der skrives fra) → bed Thomas om skærmbillede ved næste kørsel og ret ud fra det.
-  **04-12 (2.7.0), B184–B188:** beskeden sagde "Udført 5, Fejl 0, Fanen Bilag: 5 tilføjet – skrevet fra række 213 i CTS Økonomi → Bilag"
-  (213 = rigtig næste række), men lige bagefter var række 213+ tomme (læst via Sheets-forbindelsen; kun én fil hedder "CTS Økonomi").
-  Altså skrives rækkerne og forsvinder igen – årsagen er ukendt. Claude skrev B184–B188 i Bilag selv (række 213–217, tjekket).
-  Næste forsøg: efter `setValues` kald `SpreadsheetApp.flush()` og læs rækkerne tilbage i samme kørsel, og vis resultatet i beskeden.
-  **15-12: sket igen 2 gange** (B189–B191 "skrevet fra række 218", B192–B195 "fra række 221" – begge gange tomme bagefter). Claude skrev rækkerne selv (218–224, tjekket).
-  **Thomas 15-12: skal løses med det samme (første opgave i næste samtale).** Gå koden igennem (`apps-script/Code.gs`, `tilfoejTilBilag_` og alt der rører
-  fanen Bilag, sortering/oprydning, onEdit/triggers, synkNoter m.m.), find hvad der sletter/overskriver rækkerne, foreslå rettelse + tjek (flush + læs tilbage),
-  vent på ja, byg, Thomas kopierer koden ind, test med næste bilag.
+- **Bilag-fejlen (rækker i fanen Bilag "forsvinder"):** sandsynlig årsag fundet 15-12 (ikke bevist): Apps Script gemmer skrivninger samlet. Statusfelterne i
+  Bilagsplan blev gemt med det samme (programmet læste bagefter), men rækkerne i Bilag blev skrevet til sidst og først gemt, da Thomas trykkede OK i beskeden.
+  Claude kiggede, mens beskeden stod åben → tomme. Bagefter skrev Claude det samme ind, så ingen forskel/dubletter (tjekket 15-12: B195 i række 224, intet efter).
+  **Rettet i maskinrum 2.7.1** (gren `claude/happy-fermi-ruq1v2`, ikke indkopieret endnu): `SpreadsheetApp.flush()` + læser rækkerne tilbage → beskeden viser
+  "kontrolleret: X af Y står i Bilag (række a–b)" eller "MANGLER: …" som fejl. Test: `node tests/bilag-gs.test.js`.
+  **Næste kørsel:** Thomas skriver til Claude, FØR han trykker OK → Claude kigger i Bilag (skal være der nu) og igen efter OK. Skriv IKKE rækkerne selv, hvis de står der.
 - **Skat af insiderpoint:** venter (Thomas 28-11). Spørg revisor ved CVR: er optjente point rabat/indkomst, og er kostprisen for point-køb 0, pointværdien
   eller betalt beløb? Claudes søgning 28-11 nåede ikke skat.dk (blokeret); intet sikkert svar fundet.
 - CVR senere: CTS ApS køber lageret af Thomas til kostpris → "Nyt LEGO køb" er grundlaget.
