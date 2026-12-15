@@ -12,12 +12,18 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
 - **Plan (Thomas' tegning):** Økonomi samler Lego, Retro Design og andre udgifter (Claude, emballage, Excel). CTS er ét firma (CVR kommer) → én skatteopgørelse.
 - **Moms:** CTS er ikke momsregistreret → hele beløbet inkl. moms er udgiften. Købsmoms bygges til, når CTS bliver momsregistreret.
 
+## Mails i CTS-Gmailen (Thomas 15-12)
+- Mails bliver i Gmail (det lovpligtige bilag er PDF'en i Drive). Når en mail er brugt til et bilag: markér som læst + fjern fra Indbakken + etiket
+  `CTS/Regnskab/Varekøb nye sæt (2020)` (Label_4), `…/Varekøb private (2010)` (Label_5), `…/Fragt (3030)` (Label_6) eller `…/Cashback` (Label_7).
+  `CTS/Bilag behandlet` (Label_1, sættes af maskinrummet) beholdes. Ikke-regnskab (Google, PostNord, Light My Bricks = privat) markeres bare som læst.
+- Ordre uden faktura endnu (fx Amazon 40809) må gerne få etiket – det, der mangler, står i noterne.
+
 ## Bilag i Drive: `CTS/Økonomi/Bilag`
 - **`CTS/Indbakke til Claude`** (17xqS57VoqpSHcmY0AuKGmouoCnRiR-t7 – den gamle `Økonomi/Bilag/Indbakke`, flyttet + omdøbt 27-11; maskinrummet finder den på id):
   alt nyt lander her. **Claude kan selv hente bilag fra CTS-Gmailen** (download_gmail_attachment → kopi under /home/user → Drive create_file med
   `sha256:<hash>:<sti>`; virker ikke fra /root-stier). Mails uden PDF (BR, ToySpace) → Claude printer mailens HTML til PDF (Playwright).
   Thomas skal derfor bare videresende købsmails til CTS-Gmailen.
-- `2025` (1tAEpFv5WH62PRmJEO4n_kpGLFBl1Olou) og `2026` (1PaUb_K1AwHbSDeC3A9VNOauzqLzJhoZR), hver med Salg, Fragt, Udgifter, eBay-rapporter (afregningsbilag slettet 08-11 – bruges ikke)
+- `2025` (1tAEpFv5WH62PRmJEO4n_kpGLFBl1Olou) og `2026` (1PaUb_K1AwHbSDeC3A9VNOauzqLzJhoZR), hver med Salg, Fragt, Udgifter, eBay-rapporter (2026: kun eBay-rapporter + Bilag 2026 i brug) (afregningsbilag slettet 08-11 – bruges ikke)
   + Bilagsjournal <år>.csv (gammel journal – kun arkiv). 2025 har også `Privat før CTS` (fragt før 07-07-2025, intet nr).
   2025 Fragt 1pFhj2wAjespGcBo43wHQM_qs7WT41xfq.
 - **2026: ALLE bilag i ÉN mappe `2026/Bilag 2026` (1B5Z2P9_p2kjxgRcBl9oBgZxDOIBdgBak)** – Thomas 15-12 ("plan B", som en bogholders ringbind).
@@ -25,9 +31,9 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
   (`B010 260713 Fragt CoolRunner Riga LV - 154,76 DKK.pdf`). Bilag til bilag (Messenger-/DBA-tråde, ordrebekræftelser) har samme nr forrest.
   Kørselsregnskab 2026.xlsx ligger der også (bruges af flere bilag, beholder navnet). 2026 Salg/Fragt/Udgifter er tomme; eBay-rapporter uændret.
   **Nye bilag (fra B198): Bilagsplan kolonne D = 1B5Z2P9_p2kjxgRcBl9oBgZxDOIBdgBak**, også bilag til bilag. 2025 er ikke samlet (Thomas: "kun 2026 for nu").
-- Gamle bilag (før 07-11) har gamle navne (`2026-09-02 - 3030 - CoolRunner Latina IT - 191,53 DKK.pdf`). Nye: **bilagsnr forrest**,
+- 2025-bilag har gamle navne (`2026-09-02 - 3030 - CoolRunner Latina IT - 191,53 DKK.pdf`); 2026 er omdøbt 15-12. Nye: **bilagsnr forrest**,
   fx `B159 261012 Fragt CoolRunner 000110673818 01-15293-04134.pdf`, `B155 261009 eBay 01-15293-04134 251001-6695.pdf`.
-- **Dokumentation til et bilag** (fx DBA-/Messenger-samtale om et køb): samme bilagsnr, filnavn `B166 260916 Varekøb DBA-tråd.pdf`, samme mappe.
+- **Dokumentation til et bilag** (fx DBA-/Messenger-samtale om et køb): samme bilagsnr, filnavn `B166 260916 Varekøb DBA-tråd.pdf`, samme mappe (2026: Bilag 2026).
   Thomas laver hele samtalen som én PDF med Chrome-udvidelsen **GoFullPage** (virker, testet af Thomas 08-11) og lægger den direkte i Drive Indbakke.
 - **Vi starter på en frisk (Thomas 08-11):** den gamle Claudes regler (Bilagssystem, afregningsbilag osv.) gælder IKKE. Gamle filer bevares kun som arkiv.
 - **Varekøb dokumenteres med:** (1) betalingskvitteringen (fx MobilePay) og (2) samtalen om købet (DBA/Messenger, én PDF via GoFullPage) – samme bilagsnr.

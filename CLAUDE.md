@@ -53,14 +53,12 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 15-12-2026, aften)
-0000. **Bilag-fejlen LØST 15-12** (maskinrum 2.7.1 indkopieret + testet med B196–B197): alt fra Udfør bilagsplan bliver først synligt, når Thomas trykker OK.
-   Claude tjekker først efter OK og skriver aldrig rækkerne selv. Se okonomi.md.
-   **Mails (Thomas' ja 15-12):** mærk behandlede mails som læst + flyt til etiketter CTS/Regnskab/Varekøb nye sæt (2020), …/Varekøb private (2010), …/Fragt (3030),
-   …/Cashback; behold "CTS/Bilag behandlet"; sæt den også på CoolRunner-mailen 15-12. Uafsluttede (2 LEGO-fakturaer, Amazon 40809, ikke-regnskab) bliver i Indbakken.
-   **Ikke gjort:** Gmail-forbindelsen mangler tilladelse til at ændre mails (afvist 2 gange 15-12). Thomas forbinder Gmail igen (alle tilladelser) → NY samtale →
-   "sortér mailene" → Claude gør det uden at spørge igen (Thomas' ja 15-12). Virker det stadig ikke: foreslå at maskinrummet gør det (GmailApp har adgang) – kræver ja.
-   LEGO-fakturaer 1247342458 + 1247342456 (11387 restordrer) = B196–B197 ✅ 15-12. Mangler stadig faktura: 11387 i T525003578 (K105) og T525539507 (K117).
+## Næste (pr. 15-12-2026, sen aften)
+0000. **Bilag + mails – ✅ 15-12.** Udfør bilagsplan: alt bliver først synligt, når Thomas trykker OK (Claude tjekker efter OK, skriver aldrig rækkerne selv).
+   **Alle 2026-bilag ligger nu i ÉN mappe `2026/Bilag 2026`** (maskinrum 2.8.0 kørt + tjekket i Drive 15-12). Nye bilag (fra B198) og bilag til bilag
+   (tråde, ordrebekræftelser) kommer dertil med bilagsnr forrest. 2025 ikke samlet ("kun 2026 for nu"). Se okonomi.md.
+   **Gmail sorteret 15-12** (forbindelsen kan nu ændre mails): behandlede mails læst + etiketter CTS/Regnskab/… (se okonomi.md → "Mails"). Indbakken: kun ikke-regnskab (læst).
+   Mangler stadig faktura: 11387 i T525003578 (K105) og T525539507 (K117); Amazon 40809 ×3 (ikke trukket – mailen ligger under Varekøb nye sæt).
 000. **Køb af sæt der udgår 2027 – se lego.md → "Udgår 2027 og priser".** Fanerne "Udgår 2027 (Brickset)" (403 sæt) og "Prislog" er bygget og
    kontrolleret 04-12 (0 fejl). **Næste (Claude foreslog, Thomas ikke valgt endnu):** 1) købsliste (rating + bedste rabat + udgår, juli 2027 først),
    2) kampagner hos LEGO (x2/x4 point, GWP) via Brickset-nyheder, 3) nyt pristjek → nye linjer i Prislog. **Skriv altid efter sætnummer** (Thomas sorterer fanerne).
@@ -95,9 +93,9 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 8. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
 ## Status pr. 15-12-2026
-- ✅ **App v42** (lagt ud 08-12, alle tests grønne; v42 ikke set hos Thomas) + **maskinrum 2.7.1** (indkopieret 15-12). Fotos: "ikke sendt" → Redigér alle → Send alle.
+- ✅ **App v42** (lagt ud 08-12, alle tests grønne; v42 ikke set hos Thomas) + **maskinrum 2.8.0** (indkopieret + kørt 15-12). Fotos: "ikke sendt" → Redigér alle → Send alle.
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
-- ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
+- ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, Saml 2026-bilag i én mappe (2.8.0), økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt.
   **Brickset:** siderne læses direkte med curl (testet 04-12, fx brickset.com/sets/10367-1 → navn, tema, år, klodser, RRP £/$/€, Launch/exit, EAN).
   **Brickset API v3** (https://brickset.com/api/v3.asmx/{metode}, `apiKey`): nøgle i miljøvariabel `BRICKSET_API_KEY` (vis ALDRIG værdien). ✅ Testet og brugt 04-12
@@ -109,4 +107,4 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ Bilagsnr: 2026 næste **B198**; 2025 næste B029.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 79 nye sæt, 64 med fotos (seneste udgivelse 15-12, `24888c9`).
-- ✅ Noter kopieres til Drive CTS/Noter hver nat. Gmail-forbindelse virker.
+- ✅ Noter kopieres til Drive CTS/Noter hver nat. Gmail-forbindelse virker (læse + etiketter/læst, testet 15-12).
