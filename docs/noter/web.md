@@ -1,14 +1,15 @@
 # Område: CTS Web (hjemmeside)
 
-Status pr. 08-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `442b6e1` (08-12) grøn.
-Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **79 nye, forseglede sæt** (lagernumre N-sætnr) uden pris, **57 med fotos** (08-12).
+Status pr. 15-12-2026: **live på https://ctsdk.github.io/cts-web/** (EN; tysk under `/de/`). Seneste udgivelse `24888c9` (15-12) grøn (ikke set live af Claude – ctsdk.github.io ikke i netværket).
+**15-12 lagt ud (Thomas "læg det ud"):** fotos af 7 sæt (10326, 11387, 75328, 75372, 75399, 75410, 75414) → **64 af 79 med fotos**; 10367 lager 2 (ét sendt retur); 10326 dele 4015 → 4014 (kassen). 75399.02 (forsiden skråt) uskarp – ikke brugt. App-rækkefølgen var .01 forside, .02 forside skråt, .03 bagside, .04 bagside skråt.
+Brugte sæt til salg: **75135** (€60), **3845** (€15), **70783** (€30). **79 nye, forseglede sæt** (lagernumre N-sætnr) uden pris, **64 med fotos** (15-12).
 Tjek-nyt 04-12: arket og web ens (77/77). **Lagt ud 04-12** (Thomas "læg ud"; skærmbilleder pc + iPhone, ikke set live af Claude):
 11 nye sæt (11387, 30718, 30719, 40902, 40911, 6550800, 6605178, 40795, 76470, 40809, 76450), 40786 lager 2, nye tema-cirkler **Creator** og **Pokémon**.
 **Lagt ud 04-12 (`8fee156`):** Barracuda Seas/Fish Tank med nr. fra kassen 6550800/6605178 + fotos (4/3),
 tema-fotos **Harry Potter** (Harry fra kassen 76450) og **BrickHeadz** (Luke 40795), **Icons** zoomet ind (fra 10367/01, kanten foroven væk).
 **Fotos – 28 nye sæt har galleri:** 30-11 Speed Champions 76924, 77253, 77255, 77256, 77257, 77259; 01-12 76451, 76424, 30724, 76934, 76920, 76935, 76917,
 6671142, 6671145, 40918, 40914, 76467, 40789, 40912, 40916, 21348 (3 fotos); **02-12** 77117 (2), 10351 (4), 75373 (3), 10367 (4), 75412 (4), 75400 (4).
-Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). **57 nye sæt har fotos** (08-12: 12 sæt mere + 60120/71013 nye på web, lagt ud `442b6e1`; sprunget over som uskarpe: 43217.02, 77076.04, 77077.04, 42204.01, 71854.03, 60120.03–.05) (04-12: 15 sæt mere, lagt ud); 32 har ingen fotos i appen endnu.
+Rækkefølge: 01 forside lige på, 02 bagside, 03/04 skrå fotos (forside/bagside). **64 nye sæt har fotos** (15-12: 7 sæt mere; 08-12: 12 sæt mere + 60120/71013 nye på web, lagt ud `442b6e1`; sprunget over som uskarpe: 43217.02, 77076.04, 77077.04, 42204.01, 71854.03, 60120.03–.05) (04-12: 15 sæt mere, lagt ud); 15 har ingen fotos endnu.
 Dele rettet efter kassen: 76451 → 639, 21348 → 3745, 6671142 → 150, 6671145 → 135, 77257 → 287, **10367 → 1201** (02-12). 75373: dele står ikke på kassen (110 fra Rebrickable).
 
 **Lagt ud 02-12 (Thomas sagde "læg det ud"; testet med Playwright pc + iPhone, Thomas har set det live og siger det virker):**
@@ -91,7 +92,7 @@ Mål: sæt i arket "Nyt LEGO lager" står på hjemmesiden samtidig eller lige ef
    Så `npm run build` → skærmbilleder pc + iPhone → push arbejdsgren → Thomas "læg det ud" → `main`.
 
 ## NÆSTE (forslag – kræver Thomas' ja)
-1. **Fotos af kasserne** til de øvrige 22 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
+1. **Fotos af kasserne** til de øvrige 15 nye sæt → Thomas tager dem i appen (appen viser nu "X sæt mangler fotos") → galleri (fast måde ovenfor;
    hjælpe-agent henter fra Drive, laver 01/02(/03/04) + oversigt, tjekker nr./dele på kassen). Når Thomas siger "læg dem ud", må de lægges ud.
 2. Flere tema-fotos fra Thomas' egne fotos af kasserne (som Sonic/Icons) – Thomas sender, Claude viser prøver først.
 3. **Priser** på de nye sæt (mål ≥ vejl. pris +30 %) – først når de er udgået. Købsknapper (eBay-links eller webshop).

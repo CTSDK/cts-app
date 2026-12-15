@@ -156,9 +156,12 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Skattemæssig behandling af point **ikke tjekket** – venter (Thomas 28-11); spørg revisor ved CVR. Thomas: point har værdi og er en del af økonomien. Mailtider er 1 time bagud → LEGO-ordrer kl. 23:xx hører til næste dag.
 - **Salg (først købt, først solgt):** appen sælger lagernummeret; maskinrummet vælger ældste købslinje med sæt tilbage og skriver SKU `N-21348.K015` i Salg.
   Salg 2026 E (indkøbspris) slår op i "Nyt LEGO køb" via linje-id; N (skattepligtigt) = "Ja" for N-. (Formlerne rettet direkte i arket 27-11 + i Code.gs formlerSalg_.)
-- **Indhold pr. 04-12:** 132 linjer (K001–K132), **202 sæt, 77 lagernumre**.
+- **Indhold pr. 15-12:** 132 linjer (K001–K132), **204 sæt** (række 1: 86.331,12 kr), 77 lagernumre.
+  **Rettet 15-12 (Thomas' ja):** K064 ToySpace 10367 = 0 stk (sendt retur, skadet under fragt; kreditnota −692 = B190; O66 `=IF(I66=0;"";N66/I66)` så MIN i lager ignorerer den);
+  K001/K002 tulli: 20 % rabat for skadede kasser trukket fra (kreditnota DK26_00448 −248 = B191; K001 887,80, K002 739,20; gamle tal i U);
+  K126 76470 ×2: faktura 1247668586 (979,92, B189) – restordren er leveret/faktureret 10-12.
   **Tilføjet 04-12 af Claude (mails videresendt af Thomas):** K105–K130 køb 261130 – LEGO.com 5 ordrer: T525003578, T525440589, T525539507, T525539956
-  (hver 11387 Holiday House 949,95, cashback 47,49 – **restordre, ikke leveret/faktureret**) + T525542258 (76470 ×2 489,96, cashback 48,99 – **restordre**);
+  (hver 11387 Holiday House 949,95, cashback 47,49 – **restordre, ikke leveret/faktureret**) + T525542258 (76470 ×2 489,96, cashback 48,99 – faktureret 10-12, B189);
   gaver 30718/30719/40902 (0 kr) på alle 5 ordrer; T525539956 også 40795 Luke Skywalker 83,96 (faktura 1246960917, B184).
   Point-gaver: T525003578 6550800 Barracuda Seas 2.400 p, 6605178 Fish Tank 2.400 p (nr. fra kassen; Brickset 5009044/5009626), 40911 Mini Pokémon Center 2.500 p; T525440589 40786 2.250 p.
   Fakturaer modtaget: 1246960917 (B184), 1246960915 (T525542258, gaver 0 kr, B185), 1246960916 (T525539507, gaver 0 kr, B186).
@@ -177,7 +180,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   6671145 Mini Santa's Workshop (faktura: 5010881) 2.400 p.
   **Fakturaer modtaget** (5 af 14 LEGO.com-ordrer 20.–27.11): T522734486, T522729146, T524151800, T524241833, T524254323. **Mangler 9:** T521830819, T522732263,
   T522735353, T522736079, T523197322 + T523317188 (restordrer Arkham Asylum), T524109835, T524149664, T524151417.
-  **Mangler også (køb 30-11):** fakturaer for de 5 restordrer (4 × 11387, 76470 ×2) og for gaverne/point-gaverne i T525003578 og T525440589.
+  **Mangler også (køb 30-11):** fakturaer for restordrerne 4 × 11387 (76470 ×2 kom 10-12) og for gaverne/point-gaverne i T525003578 og T525440589.
   Vejl. pris DKK kun for 11377/10333/10354 (Thomas' skærmbilleder lego.com). Tema = Brickset (fx 40786 under Ideas, 40910 BrickHeadz, 6671145 Seasonal – Thomas: fint).
   Alt til salg. DB: 50 sæt tilføjet 27-11 (F = "Tilføjet af Claude 27-11-2026 (Rebrickable navn/år, Brickset tema)").
 - **App v30:** Lego-forsiden → **"Nyt LEGO – køb"** (dato, butik, ordre-/fakturanr., cashback %, point-faktor; linjer med sæt nr., antal, stykpris, gave) og
