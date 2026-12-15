@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.7.1';
+var VERSION = '2.8.0';
 
 // ---------- Faner ----------
 var FANE = {
@@ -70,6 +70,7 @@ function onOpen() {
     .addSeparator()
     .addItem('Gem bilag fra Gmail (fragt + andre)', 'gemFragtbilagMenu')
     .addItem('Udfør bilagsplan', 'udfoerBilagsplanMenu')
+    .addItem('Saml 2026-bilag i én mappe', 'samlBilagMenu')
     .addSeparator()
     .addItem('Opret økonomi-ark', 'opretOekonomiMenu')
     .addItem('Afslut flytning til økonomi-ark (sletter gamle faner)', 'afslutFlytningMenu')
@@ -449,6 +450,96 @@ function flettBilagsnr_(gl, nr) {
   var alle = (gl + ',' + nr).split(/[,;\s]+/).map(function (x) { return x.trim().toUpperCase(); }).filter(function (x) { return /^B\d+$/.test(x); });
   var set = {}; alle.forEach(function (x) { set[x] = true; });
   return Object.keys(set).sort(function (a, b) { return Number(a.slice(1)) - Number(b.slice(1)); }).join(', ');
+}
+
+// ======================================================================
+//  SAML BILAG (2.8.0, Thomas 15-12 "plan B"): alle bilag for et år i ÉN mappe "<år>/Bilag <år>", sorteret efter bilagsnr.
+//  Fanen Bilag (økonomi-arket) styrer: hver rækkes fil (kolonne O) flyttes dertil og får navnet "B### ÅÅMMDD Type …".
+//  Filer i Salg/Fragt/Udgifter, der ikke står i Bilag, men hører til et bilag ("(til B123)", "B166 …" eller samme navn + tillæg,
+//  fx en ordrebekræftelse), flyttes med og får samme bilagsnr foran. En fil, som flere bilag bruger (Kørselsregnskab), flyttes,
+//  men beholder sit navn. Alt andet bliver liggende og nævnes i beskeden. Linkene i Bilag virker stadig (de peger på filen).
+//  Kan køres igen uden at gøre noget to gange.
+// ======================================================================
+var SAML_UNDERMAPPER = ['Salg', 'Fragt', 'Udgifter'];
+
+function samlBilagMenu() {
+  var ui = SpreadsheetApp.getUi(), r;
+  try { r = samlBilag_('2026'); } catch (e) { ui.alert('Saml bilag', 'Fejl: ' + e.message, ui.ButtonSet.OK); return; }
+  ui.alert('Saml bilag 2026', 'Mappe: 2026/' + r.navn +
+    '\nFlyttet: ' + r.flyttet + '\nOmdøbt: ' + r.omdoebt + '\nLå der allerede: ' + r.allerede +
+    (r.ikke.length ? '\n\nIkke flyttet (hører ikke til et bilag):\n– ' + r.ikke.slice(0, 15).join('\n– ') : '') +
+    (r.mere ? '\n\nDer er mere – kør igen.' : '') +
+    (r.fejl.length ? '\n\nFejl:\n' + r.fejl.slice(0, 10).join('\n') : ''), ui.ButtonSet.OK);
+}
+
+function samlBilag_(aar) {
+  var oss = oekonomi_();
+  if (!oss) throw new Error('Økonomi-arket blev ikke fundet.');
+  var b = oss.getSheetByName(BILAG_FANE);
+  if (!b) throw new Error('Fanen "' + BILAG_FANE + '" findes ikke.');
+  if (!BILAG_AAR_MAPPE[aar]) throw new Error('Ingen mappe for ' + aar + '.');
+  var aarMappe = DriveApp.getFolderById(BILAG_AAR_MAPPE[aar]), navn = 'Bilag ' + aar, it = aarMappe.getFoldersByName(navn);
+  var maal = it.hasNext() ? it.next() : aarMappe.createFolder(navn);
+  var res = { navn: navn, mappeId: maal.getId(), flyttet: 0, omdoebt: 0, allerede: 0, ikke: [], fejl: [], mere: false }, start = Date.now();
+  var rows = b.getLastRow() > 1 ? b.getRange(2, 1, b.getLastRow() - 1, 15).getDisplayValues() : [];
+  var perFil = {}, perNr = {};
+  rows.forEach(function (r) {
+    if (String(r[1]).trim() !== aar || !r[0]) return;
+    perNr[r[0].trim()] = r;
+    var id = samlFilId_(r[14]);
+    if (id) (perFil[id] = perFil[id] || []).push(r);
+  });
+  var tid = function () { if (Date.now() - start > 4.5 * 60 * 1000) { res.mere = true; return true; } return false; };
+  var flyt = function (f, nytNavn) {
+    if (nytNavn && nytNavn !== f.getName()) { f.setName(nytNavn); res.omdoebt++; }
+    if (samlLiggerI_(f, maal)) res.allerede++; else { f.moveTo(maal); res.flyttet++; }
+  };
+  // 1) Filer i Salg/Fragt/Udgifter, der ikke står i Bilag: find deres bilagsnr
+  var prefiks = [], loese = [];
+  SAML_UNDERMAPPER.forEach(function (u) {
+    var m = aarMappe.getFoldersByName(u);
+    if (!m.hasNext()) return;
+    var fi = m.next().getFiles();
+    while (fi.hasNext()) {
+      var f = fi.next(), id = f.getId(), fn = f.getName();
+      if (perFil[id]) { if (perFil[id].length === 1) prefiks.push({ p: samlUdenEndelse_(fn), nr: perFil[id][0][0].trim() }); }
+      else loese.push(f);
+    }
+  });
+  prefiks.sort(function (x, y) { return y.p.length - x.p.length; });
+  for (var i = 0; i < loese.length && !tid(); i++) {
+    var f = loese[i], fn = f.getName(), nr = samlNrINavn_(fn);
+    if (!nr) { var u = samlUdenEndelse_(fn); for (var j = 0; j < prefiks.length; j++) if (u.indexOf(prefiks[j].p) === 0 && u !== prefiks[j].p) { nr = prefiks[j].nr; break; } }
+    if (!nr || !perNr[nr]) { res.ikke.push(fn); continue; }
+    try { flyt(f, samlFilnavn_(perNr[nr], fn)); } catch (e) { res.fejl.push(fn + ': ' + e.message); }
+  }
+  // 2) Alle filer, som fanen Bilag peger på (uanset hvor de ligger)
+  var ids = Object.keys(perFil);
+  for (var k = 0; k < ids.length && !res.mere && !tid(); k++) {
+    var rr = perFil[ids[k]];
+    try {
+      var g = DriveApp.getFileById(ids[k]);
+      flyt(g, rr.length === 1 ? samlFilnavn_(rr[0], g.getName()) : null);
+    } catch (e) { res.fejl.push(rr.map(function (r) { return r[0]; }).join('/') + ': ' + e.message); }
+  }
+  return res;
+}
+
+function samlFilId_(url) { var m = String(url || '').match(/\/d\/([^\/?]+)/) || String(url || '').match(/[?&]id=([^&]+)/); return m ? m[1] : ''; }
+function samlUdenEndelse_(n) { return String(n).replace(/\.[A-Za-z0-9]{2,5}$/, ''); }
+function samlNrINavn_(n) { var m = String(n).match(/^(B\d{3}) /) || String(n).match(/\(til (B\d{3})\)/); return m ? m[1] : ''; }
+function samlLiggerI_(f, mappe) { var p = f.getParents(); while (p.hasNext()) if (p.next().getId() === mappe.getId()) return true; return false; }
+
+// Bilag-række + gammelt navn → "B045 260713 Fragt CoolRunner Riga LV - 154,76 DKK.pdf". Navne, der allerede starter med B###, beholdes.
+function samlFilnavn_(r, gl) {
+  var nr = String(r[0]).trim();
+  if (/^B\d{3} /.test(gl)) return gl;
+  var ext = (String(gl).match(/\.[A-Za-z0-9]{2,5}$/) || [''])[0], rest = samlUdenEndelse_(gl);
+  var m = rest.match(/^\d{4}-\d{2}-\d{2} - \d{4} - (.+)$/);
+  rest = m ? m[1] : (rest.trim() || String(r[6] || '').trim());
+  rest = rest.replace(/\s*\(til B\d{3}\)/g, '');
+  var d = String(r[2]).match(/^(\d{2})-(\d{2})-\d{2}(\d{2})$/), dato = d ? d[3] + d[2] + d[1] : '';
+  return [nr, dato, String(r[3] || '').trim(), rest].filter(function (x) { return x; }).join(' ').replace(/\s+/g, ' ') + ext;
 }
 
 function visNoegle() {
