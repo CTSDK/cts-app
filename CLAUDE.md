@@ -66,6 +66,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 4. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
 5. **CTS Web:** fotos af de sidste 15 nye sæt (Thomas tager dem i appen). Start-rutinen tjek-nyt hver gang.
 6. **App:** v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. Lego-sortering: første rigtige "Færdig – overfør" mangler (`sortering.md`).
+6b. **Maskinrum 2.8.1:** Thomas kopierer koden ind (faste kodetrin) og kører CTS → Kopiér noter til Drive → Claude tjekker CTS/Noter (10 filer).
 7. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen; Playmobil-koden fjernes ved næste kodeindkopiering.
 8. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 9. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
@@ -76,4 +77,4 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 79 nye sæt, 64 med fotos.
 - ✅ Netværk: Rebrickable, Brickset (sider + API-nøgle i `BRICKSET_API_KEY`), Toyspace, Legekæden. Blokeret: se teknik.md.
-- ✅ Noter kopieres til Drive CTS/Noter hver nat (kun filerne i listen `NOTER` i Code.gs). Gmail-forbindelse virker (læse + etiketter/læst).
+- ✅ Noter kopieres til Drive CTS/Noter hver nat (kun filerne i listen `NOTER` i Code.gs). **Maskinrum 2.8.1** (også undernoter + web.md) ligger i GitHub – Thomas kopierer ind. Gmail-forbindelse virker (læse + etiketter/læst).

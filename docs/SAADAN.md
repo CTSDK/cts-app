@@ -41,7 +41,7 @@ En ny forbindelse (fx Gmail) kan kræve en ny samtale – men Gmail dukkede op i
 ## 7. Noterne
 - **CTS.md** – hovednoten: firma, regler, arbejdsform, områder.
 - **lego.md**, **retro.md**, **okonomi.md** – ét notat pr. område.
-- Lego har undernoter (sortering, køb/fakturaer, priser) og der er en teknik-note. De ligger i GitHub (`docs/noter/`) – ikke i Drive-kopien.
-- Hjemmesidens note ligger i repoet **cts-web**.
+- Lego har undernoter (sortering, køb/fakturaer, priser) og der er en teknik-note. Fra maskinrum 2.8.1 kommer de også i Drive-kopien (navne "lego – …", "teknik.md").
+- Hjemmesidens note ligger i repoet **cts-web** (i Drive som web.md fra 2.8.1).
 - **Sådan arbejder du med Claude.md** – denne vejledning.
 Du finder dem i Google Drive **CTS/Noter** (læse-kopi). Ret ikke i Drive-kopien – sig det til Claude, så rettes originalen.

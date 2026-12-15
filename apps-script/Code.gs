@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.8.0';
+var VERSION = '2.8.1';
 
 // ---------- Faner ----------
 var FANE = {
@@ -83,12 +83,17 @@ function onOpen() {
 // Hovednoten og områdenoterne hentes fra GitHub og skrives i CTS/Noter (backup, og så Thomas kan læse dem).
 var NOTER_MAPPE = '1dCTDB4xGkJTLc7bL156aiNAGqDjHkxJ0';
 var NOTER_KILDE = 'https://raw.githubusercontent.com/CTSDK/cts-app/main/';
+// 2.8.1 (Thomas 15-12): undernoter + web-noten (fra repo cts-web – fuld adresse) kopieres også.
 var NOTER = [['CLAUDE.md', 'CTS.md'], ['docs/noter/lego.md', 'lego.md'], ['docs/noter/retro.md', 'retro.md'],
-  ['docs/noter/okonomi.md', 'okonomi.md'], ['docs/SAADAN.md', 'Sådan arbejder du med Claude.md']];
+  ['docs/noter/okonomi.md', 'okonomi.md'], ['docs/SAADAN.md', 'Sådan arbejder du med Claude.md'],
+  ['docs/noter/sortering.md', 'lego – sortering.md'], ['docs/noter/nyt-lego-koeb.md', 'lego – nyt LEGO køb.md'],
+  ['docs/noter/priser.md', 'lego – priser.md'], ['docs/noter/teknik.md', 'teknik.md'],
+  ['https://raw.githubusercontent.com/CTSDK/cts-web/main/docs/noter/web.md', 'web.md']];
 function synkNoter() {
   var mappe = DriveApp.getFolderById(NOTER_MAPPE), res = [];
   NOTER.forEach(function (n) {
-    var svar = UrlFetchApp.fetch(NOTER_KILDE + n[0] + '?t=' + Date.now(), { muteHttpExceptions: true });
+    var url = (/^https:/.test(n[0]) ? n[0] : NOTER_KILDE + n[0]) + '?t=' + Date.now();
+    var svar = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
     if (svar.getResponseCode() !== 200) { res.push(n[1] + ': ikke fundet (' + svar.getResponseCode() + ')'); return; }
     var tekst = svar.getContentText('UTF-8'), it = mappe.getFilesByName(n[1]);
     if (it.hasNext()) {

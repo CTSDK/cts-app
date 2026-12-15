@@ -10,14 +10,15 @@
   `Beskaer` valg.ramme / valg.serie. "Ikke sendt" = status `kladde` i udbakken (sendes aldrig af sig selv).
 
 ## Maskinrum (Google Apps Script)
-- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.8.0**).
+- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.8.0** hos Thomas; **2.8.1** i GitHub – ikke indkopieret endnu).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin for Thomas (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
   (5) evt. test. Menuændringer kræver kun gem. Send ikke filer i stedet.
 - Kald (udvalg): Nyt LEGO `nytKoeb`, `nytFoto`, `nytLager` (hentAlt giver `nyt`); fotos `fotoListe`, `fotoHent`, `fotoSlet`, `fotoErstat`, `fotoRaekkefoelge`
   (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
-- `synkNoter` kopierer noterne fra GitHub til Drive `CTS/Noter` (fast liste `NOTER` øverst i Code.gs).
+- `synkNoter` kopierer noterne fra GitHub til Drive `CTS/Noter` (fast liste `NOTER` øverst i Code.gs; fra 2.8.1 også undernoterne og web-noten fra cts-web – fuld adresse).
+  Ny note? Tilføj den til `NOTER` (kræver kodeindkopiering).
 - Gammel Playmobil-kode (pmHent/pmGem/pmNytSaet/pmUploadFoto, PM_STANDARD_ID) fjernes ved næste kodeindkopiering (aftalt).
 
 ## Formler i Sheets
