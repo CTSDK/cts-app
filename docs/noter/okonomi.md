@@ -19,7 +19,12 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
   Thomas skal derfor bare videresende købsmails til CTS-Gmailen.
 - `2025` (1tAEpFv5WH62PRmJEO4n_kpGLFBl1Olou) og `2026` (1PaUb_K1AwHbSDeC3A9VNOauzqLzJhoZR), hver med Salg, Fragt, Udgifter, eBay-rapporter (afregningsbilag slettet 08-11 – bruges ikke)
   + Bilagsjournal <år>.csv (gammel journal – kun arkiv). 2025 har også `Privat før CTS` (fragt før 07-07-2025, intet nr).
-  2026 Fragt 12itNKTOELmSr1TNIQR3V2oy4NRPLzLAE · 2026 Salg 1wsJRYQnIQpmh5jCKQxhDnqRcqEB1gRST · 2025 Fragt 1pFhj2wAjespGcBo43wHQM_qs7WT41xfq.
+  2025 Fragt 1pFhj2wAjespGcBo43wHQM_qs7WT41xfq.
+- **2026: ALLE bilag i ÉN mappe `2026/Bilag 2026` (1B5Z2P9_p2kjxgRcBl9oBgZxDOIBdgBak)** – Thomas 15-12 ("plan B", som en bogholders ringbind).
+  Maskinrum 2.8.0 (CTS → Saml 2026-bilag i én mappe, kørt + tjekket 15-12) flyttede alle 207 filer og satte bilagsnr forrest
+  (`B010 260713 Fragt CoolRunner Riga LV - 154,76 DKK.pdf`). Bilag til bilag (Messenger-/DBA-tråde, ordrebekræftelser) har samme nr forrest.
+  Kørselsregnskab 2026.xlsx ligger der også (bruges af flere bilag, beholder navnet). 2026 Salg/Fragt/Udgifter er tomme; eBay-rapporter uændret.
+  **Nye bilag (fra B198): Bilagsplan kolonne D = 1B5Z2P9_p2kjxgRcBl9oBgZxDOIBdgBak**, også bilag til bilag. 2025 er ikke samlet (Thomas: "kun 2026 for nu").
 - Gamle bilag (før 07-11) har gamle navne (`2026-09-02 - 3030 - CoolRunner Latina IT - 191,53 DKK.pdf`). Nye: **bilagsnr forrest**,
   fx `B159 261012 Fragt CoolRunner 000110673818 01-15293-04134.pdf`, `B155 261009 eBay 01-15293-04134 251001-6695.pdf`.
 - **Dokumentation til et bilag** (fx DBA-/Messenger-samtale om et køb): samme bilagsnr, filnavn `B166 260916 Varekøb DBA-tråd.pdf`, samme mappe.
