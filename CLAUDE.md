@@ -53,12 +53,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 15-12-2026)
+## Næste (pr. 15-12-2026, aften)
 0000. **Bilag-fejlen LØST 15-12** (maskinrum 2.7.1 indkopieret + testet med B196–B197): alt fra Udfør bilagsplan bliver først synligt, når Thomas trykker OK.
-   Claude tjekker først efter OK og skriver aldrig rækkerne selv. Se okonomi.md. (2.7.1 ligger på grenen `claude/happy-fermi-ruq1v2`, ikke main.)
+   Claude tjekker først efter OK og skriver aldrig rækkerne selv. Se okonomi.md.
    **Mails (Thomas' ja 15-12):** mærk behandlede mails som læst + flyt til etiketter CTS/Regnskab/Varekøb nye sæt (2020), …/Varekøb private (2010), …/Fragt (3030),
    …/Cashback; behold "CTS/Bilag behandlet"; sæt den også på CoolRunner-mailen 15-12. Uafsluttede (2 LEGO-fakturaer, Amazon 40809, ikke-regnskab) bliver i Indbakken.
-   **Ikke gjort:** Gmail-forbindelsen mangler tilladelse til at ændre mails (15-12) → Thomas forbinder Gmail igen og tillader ændringer, så gør Claude det.
+   **Ikke gjort:** Gmail-forbindelsen mangler tilladelse til at ændre mails (afvist 2 gange 15-12). Thomas forbinder Gmail igen (alle tilladelser) → NY samtale →
+   "sortér mailene" → Claude gør det uden at spørge igen (Thomas' ja 15-12). Virker det stadig ikke: foreslå at maskinrummet gør det (GmailApp har adgang) – kræver ja.
    LEGO-fakturaer 1247342458 + 1247342456 (11387 restordrer) = B196–B197 ✅ 15-12. Mangler stadig faktura: 11387 i T525003578 (K105) og T525539507 (K117).
 000. **Køb af sæt der udgår 2027 – se lego.md → "Udgår 2027 og priser".** Fanerne "Udgår 2027 (Brickset)" (403 sæt) og "Prislog" er bygget og
    kontrolleret 04-12 (0 fejl). **Næste (Claude foreslog, Thomas ikke valgt endnu):** 1) købsliste (rating + bedste rabat + udgår, juli 2027 først),
