@@ -1,6 +1,6 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 15-12-2026: app **v42** + maskinrum **2.8.0**. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Status pr. 15-12-2026: app **v42** + maskinrum **2.8.1**. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 **Undernoter – læs kun den, opgaven kræver:**
 | Note | Hvornår |
