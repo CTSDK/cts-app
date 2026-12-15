@@ -1,6 +1,6 @@
 # Område: Økonomi (overordnet for hele CTS)
 
-Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0). Bilag til **B188**. Varekøb af nye sæt (konto 2020) fra 27-11.
+Status pr. 15-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.8.0). Bilag til **B197** (næste B198). Varekøb af nye sæt (konto 2020) fra 27-11.
 
 ## Sådan er det nu
 - **CTS Økonomi** (id `1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`, mappe `CTS/Økonomi`): Overblik, Bilag, Udgifter 2025/2026, Skat 2025/2026,
@@ -62,6 +62,11 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
   Brünzow-retur 07-02-2026 = Udgifter 2026 række 18 (B136).
 - Delvise refusioner = som regel fragt refunderet ved køb i flere omgange. Står nogle gange netto uden kolonne J – Thomas: lad det være.
 
+## Salg registreres af Claude (Thomas 15-12: "det skal jeg ikke. det skal du")
+- Claude registrerer eBay-salg direkte i Salg 2026 ud fra eBay-ordre + CoolRunner-mail – samme kolonner som appen: A dato, B SKU, C by+land, D eBay,
+  F fragt ud kr, G gebyr €, H sæt €, I fragt ind €, O ordrenr.; rækker indsættes øverst fra række 4. **Vis først, vent på ja.** Bilag som sædvanligt.
+- 15-12: 6509 (14-12, Laigueglia) og 6633 (20-11, Karlsruhe) registreret, bilag B192–B195.
+
 ## Åbne punkter (Thomas tjekker)
 - ✅ Afklaret 08-11: Feucht 6083 = 260217-6083-1 (eneste i Indkøb; "-1" er sætnummerets version, ikke a/b). 6846/6881 = 260906 (solgt før de blev gjort klar –
   det sker: en kunde spørger til et sæt, der lige er kommet hjem). Amöneburg: 6678-a og 6630-a er rigtige (B er på lager).
@@ -73,7 +78,7 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
 - Konto **2020 "Varekøb – nye sæt fra butikker"** (Kontoplan række 6). Ét bilag pr. faktura/ordre, mappe `2026/Udgifter`, Celle = `Nyt LEGO køb!T<række>`.
   Beløb = fakturabeløb inkl. moms (CTS ikke momsregistreret); cashback bogføres først, når den er udbetalt (fradrag på samme køb – ikke bygget).
 - ToySpace har kun sendt ordrebekræftelser (B173–B176) – skift til faktura, hvis den kommer. BR-PDF'erne (B177/B178) er lavet fra mailen; beløbene er tjekket.
-- **Mangler:** 9 LEGO.com-fakturaer fra 20.–27.11 + fakturaer for restordrerne fra 30-11 (liste i lego.md) og Amazon.de 40809 ×3 (ikke trukket) – Claude laver bilag, når Thomas videresender dem.
+- **Mangler:** 9 LEGO.com-fakturaer fra 20.–27.11 + fakturaer for restordrerne fra 30-11 (liste i nyt-lego-koeb.md) og Amazon.de 40809 ×3 (ikke trukket) – Claude laver bilag, når Thomas videresender dem.
   føtex sender ingen PDF – PDF laves af Claude fra mailens tekst (B187/B188).
 - Bilag fra point-køb: beløb = fakturabeløb (betalt i kroner). Pointværdien står kun i "Nyt LEGO køb" (kolonne V/W).
 - **Bilag-fejlen – LØST 15-12 (maskinrum 2.7.1, testet med B196–B197):** Udfør bilagsplan virkede hele tiden, men ALT (fanen Bilag, status "OK",
