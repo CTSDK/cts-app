@@ -213,6 +213,17 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Bemærk: "Alt i orden – kryds resten af" gælder stadig HELE sættet, ikke kun den valgte farve.
 - **7965 Millennium Falcon (06-12):** ren liste `1lsQ8J5bAZTLxk_jMoeoJeTAxCXBn8Mqgc-ylJwaiMH0` (228 dele/1.229 stk. + 6 figurer; billeder: alle undtagen mærkatark;
   rød 4623b har sort billede). DB række 2534. **250000-7965 oprettes af Thomas i appen.**
+- **9 Star Wars-sæt (15-12, lister fra Thomas' BrickLink-tekst, stk.-tal tjekket mod BrickLinks Parts/Minifigures for alle og læst tilbage fra arkene):**
+  7667 Imperial Dropship `1MxsJp8YrOJDql2DZ3ue27XTZpIx5M9f-mul3c_pvBEk` (65+4) · 7676 Republic Attack Gunship `1kiZk380Uxwtm23ubEut2PAqVgZTnPiX3L8D2hVhR6TI` (1.004+7) ·
+  7749 Echo Base `1UZCOZuIbrNZMQAB9T6-YMvjWC-rZl90FdY8Tjke3fRY` (131+5) · 7914 Mandalorian Battle Pack `12IKEQOBPRLupk9PMyvCnxy_DG35Qe47_bZaxhbQjB9Y` (48+4) ·
+  7957 Sith Nightspeeder `1z1eQktsvhGlHdwrEcdJnyjRizJA3BcnmCvtDFEei6uo` (202+3) · 8036 Separatist Shuttle `1vDVKOyOhmd2w3Vrx47xNWlsquiDSIIG5i0R7eIQSoZY` (237+5) ·
+  8083 Rebel Trooper Battle Pack `1l3Ax_u-7zKInmzRMo0rMzNrqayLEoOzUoP3PAyCTTuQ` (57+4) · 8084 Snowtrooper Battle Pack `1etE5D6qNNRunbHl5JI4HLoll9vEpEOqULn1ZcOJG1kY` (58+4) ·
+  9489 Endor Rebel Trooper & Imperial Trooper Battle Pack `1HomOqmD8PALqWiiqCHg2nMk5uYfqW97ZconOaaK1FwY` (61+4).
+  Billeder: 502 af 505 dele (også mærkatark) + alle 29 figurer. Uden billede: 4623u, 44301u, 48729u ("Undetermined Type").
+  **Lært 15-12:** (1) Kopieret BrickLink-tekst kan have et ekstra tal sidst på nogle linjer (fortløbende nr.) – det er IKKE antal; tjek altid summen mod "xx Parts".
+  Tekst uden links (7676) går også: farve-id findes fra farvenavnet via `BL_FARVER`. (2) `parts/?bricklink_id=` kan give flere dele – vælg den med elementer
+  i den rigtige farve (4623b → Rebrickable 88072, ikke 4623a, ellers sort billede). (3) Figurer matchet på navn kan ramme forkert (AT-AT Driver fik Snowtrooper,
+  Stormtrooper fik Scout Trooper) – tjek hver figur mod sættets figurliste. (4) Arket skrives hurtigst med `pasteData` (tab-adskilt) efter kolonne A er sat til tekstformat.
 - **Fotos i appen – app v35 + maskinrum 2.7.0 (04-12; testet i testtilstand + `tests/fotos-gs.test.js`; ✅ Thomas 04-12 "det virker"):**
   Gælder **Nyt LEGO (kassefotos), Brugt LEGO (klargøring) og Retro**. Appen viser fotoene i Drive (01, 02 …; Drives egne miniaturer, ellers telefonens).
   Tryk på et foto → **Flyt til venstre/højre**, **Gør til nr. 1 (forside)**, **Beskær / drej** (drej-knap kun ved redigering; erstatter fotoet),
