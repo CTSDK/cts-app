@@ -54,20 +54,19 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 15-12-2026)
-0000. **Bilag-fejlen: rettet i maskinrum 2.7.1 (15-12), ikke indkopieret/testet hos Thomas.** Årsag (sandsynlig): rækkerne blev først gemt, når Thomas trykkede OK.
-   Thomas kopierer 2.7.1 ind fra grenen: https://raw.githubusercontent.com/CTSDK/cts-app/claude/happy-fermi-ruq1v2/apps-script/Code.gs
-   Ved næste Udfør bilagsplan: Thomas skriver til Claude før OK → Claude tjekker. Se okonomi.md.
+0000. **Bilag-fejlen LØST 15-12** (maskinrum 2.7.1 indkopieret + testet med B196–B197): alt fra Udfør bilagsplan bliver først synligt, når Thomas trykker OK.
+   Claude tjekker først efter OK og skriver aldrig rækkerne selv. Se okonomi.md. (2.7.1 ligger på grenen `claude/happy-fermi-ruq1v2`, ikke main.)
    **Mails (Thomas' ja 15-12):** mærk behandlede mails som læst + flyt til etiketter CTS/Regnskab/Varekøb nye sæt (2020), …/Varekøb private (2010), …/Fragt (3030),
    …/Cashback; behold "CTS/Bilag behandlet"; sæt den også på CoolRunner-mailen 15-12. Uafsluttede (2 LEGO-fakturaer, Amazon 40809, ikke-regnskab) bliver i Indbakken.
    **Ikke gjort:** Gmail-forbindelsen mangler tilladelse til at ændre mails (15-12) → Thomas forbinder Gmail igen og tillader ændringer, så gør Claude det.
-   **LEGO-fakturaer 1247342458 + 1247342456 (04.12)** ligger i CTS-Gmail siden 05-12 uden bilag → med ved næste bilag (B196+).
+   LEGO-fakturaer 1247342458 + 1247342456 (11387 restordrer) = B196–B197 ✅ 15-12. Mangler stadig faktura: 11387 i T525003578 (K105) og T525539507 (K117).
 000. **Køb af sæt der udgår 2027 – se lego.md → "Udgår 2027 og priser".** Fanerne "Udgår 2027 (Brickset)" (403 sæt) og "Prislog" er bygget og
    kontrolleret 04-12 (0 fejl). **Næste (Claude foreslog, Thomas ikke valgt endnu):** 1) købsliste (rating + bedste rabat + udgår, juli 2027 først),
    2) kampagner hos LEGO (x2/x4 point, GWP) via Brickset-nyheder, 3) nyt pristjek → nye linjer i Prislog. **Skriv altid efter sætnummer** (Thomas sorterer fanerne).
 00. **Nyt LEGO – se lego.md → "Nyt LEGO".** "Nyt LEGO køb" 132 linjer (K001–K132), **204 sæt, 77 lagernumre** (sidste køb: 30-11 LEGO.com ×5 + Amazon.de, føtex 04-12).
    15-12: 10367 (ToySpace K064) sendt retur → 0 stk (kreditnota B190); tulli-rabat trukket fra K001/K002 (B191); 76470 ×2 faktureret (B189).
    Næste: Thomas videresender **manglende fakturaer** (9 LEGO.com fra 20.–27.11 + restordrer 11387 ×4 fra 30-11, liste i lego.md) og
-   Amazon-kronebeløbet for 40809 ×3, når det er trukket → Claude laver bilag (konto 2020, næste **B196**) og fylder Fakturanr./beløb.
+   Amazon-kronebeløbet for 40809 ×3, når det er trukket → Claude laver bilag (konto 2020, næste **B198**) og fylder Fakturanr./beløb.
    **Spørg Thomas:** skal 30724 (9,60 kr, BR-mærker) have bilag? Skal BR-mærker regnes som værdi (som insiderpoint)? Ikke aftalt.
    Cashback afventer: 2.027,40 kr i arket (= 1.784,26 fra 20.–27.11 + 243,14 fra 30-11), op til 12 uger.
    **Rigtige penge pr. 04-12** (arkets række 1): betalt 87.321,12 kr (inkl. fragt) − cashback 2.027,40 − optjente point 58.484 p (2.924,20 kr) = **82.369,52 kr**.
@@ -95,7 +94,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 8. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (se tidligere aftale i git-historik 22-11).
 
 ## Status pr. 15-12-2026
-- ✅ **App v42** (lagt ud 08-12, alle tests grønne; v42 ikke set hos Thomas) + **maskinrum 2.7.0** (indkopieret 04-12). Fotos: "ikke sendt" → Redigér alle → Send alle.
+- ✅ **App v42** (lagt ud 08-12, alle tests grønne; v42 ikke set hos Thomas) + **maskinrum 2.7.1** (indkopieret 15-12). Fotos: "ikke sendt" → Redigér alle → Send alle.
   Versionen står nederst under Mere. Appen virker på iPhone, iPad og computer (https://ctsdk.github.io/cts-app/).
 - ✅ **Maskinrum** (Code.gs): Gem bilag fra Gmail, Udfør bilagsplan, økonomi-ark, Retro, Lego-sortering, Nyt LEGO (+ gammel Playmobil-kode, fjernes).
 - ✅ Netværk: Rebrickable (API-nøgle som netværkshemmelighed) + img.bricklink.com tilladt.
@@ -104,9 +103,9 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
   (getSets med flere sæt pr. kald – tæller i daglig grænse; checkKey tæller ikke). Giver rating, stemmer, tema, klodser, RRP € (DE), forventet udgår (skøn).
   **Brickset /buy med dansk cookie** giver LEGO.com DK-priser og vejl. pris i kr – se lego.md.
   Blokeret/ubrugeligt: lego.com, Proshop, Prisjagt, Saxo (403), PriceRunner (bot-blok), BR/Elgiganten (JS), Coolshop (ikke i netværk). Virker: Toyspace, Legekæden.
-- ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): Overblik, Bilag (til B195), Udgifter, Skat, Kontoplan (ny konto 2020), Bilagsplan.
+- ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): Overblik, Bilag (til B197), Udgifter, Skat, Kontoplan (ny konto 2020), Bilagsplan.
 - ✅ Drive: `CTS/Indbakke til Claude` (flyttet/omdøbt 27-11, samme id). Claude kan selv hente bilag fra CTS-Gmailen og lægge dem i Drive.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
-- ✅ Bilagsnr: 2026 næste **B196**; 2025 næste B029.
+- ✅ Bilagsnr: 2026 næste **B198**; 2025 næste B029.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ (EN+DE). 79 nye sæt, 64 med fotos (seneste udgivelse 15-12, `24888c9`).
 - ✅ Noter kopieres til Drive CTS/Noter hver nat. Gmail-forbindelse virker.

@@ -30,7 +30,7 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
 
 ## Bilagsnumre
 - **B001, B002 …, én serie pr. år, starter forfra.** Fælles for salg, fragt, udgifter, varekøb. Salg: kolonne P (fx "B155, B159" = eBay + fragt). Udgifter: kolonne A.
-- 2025: B001–B028 brugt → næste **B029**. 2026: B001–B178 brugt (B169–B178 = varekøb af nye sæt 27-11: LEGO 1246808182/1246664993, Proshop, tulli, ToySpace ×4, BR ×2; ✅ Udfør bilagsplan kørt af Thomas 27-11); B179–B183 = LEGO-fakturaer 1246918723/24/25 (27-11), 1242396252 (13-03), 1244279515 (13-07); ✅ kørt 28-11; B184–B188 = LEGO-fakturaer 1246960917/15/16 (01-12) + føtex 0913482765/0913482772 (04-12); ✅ kørt af Thomas 04-12; B189–B191 = LEGO 1247668586 (76470 ×2), kreditnota ToySpace (10367 retur), kreditnota tulli (rabat) – kørt 15-12; B192–B195 = eBay-salg 6633 (20-11, + CoolRunner 67,81) og 6509 (14-12, + CoolRunner 153,71) – kørt 15-12 → næste **B196**. Alle salg 2026 har bilagsnr (pr. 07-11).
+- 2025: B001–B028 brugt → næste **B029**. 2026: B001–B178 brugt (B169–B178 = varekøb af nye sæt 27-11: LEGO 1246808182/1246664993, Proshop, tulli, ToySpace ×4, BR ×2; ✅ Udfør bilagsplan kørt af Thomas 27-11); B179–B183 = LEGO-fakturaer 1246918723/24/25 (27-11), 1242396252 (13-03), 1244279515 (13-07); ✅ kørt 28-11; B184–B188 = LEGO-fakturaer 1246960917/15/16 (01-12) + føtex 0913482765/0913482772 (04-12); ✅ kørt af Thomas 04-12; B189–B191 = LEGO 1247668586 (76470 ×2), kreditnota ToySpace (10367 retur), kreditnota tulli (rabat) – kørt 15-12; B192–B195 = eBay-salg 6633 (20-11, + CoolRunner 67,81) og 6509 (14-12, + CoolRunner 153,71) – kørt 15-12; B196–B197 = LEGO-fakturaer 1247342458/1247342456 (11387 restordrer, 04-12) – kørt 15-12 → næste **B198**. Alle salg 2026 har bilagsnr (pr. 07-11).
 - Uafklaret: kalenderår eller regnskabsår (spørg revisor).
 
 ## Sådan arbejder vi (testet 07-11)
@@ -65,12 +65,10 @@ Status pr. 04-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.7.0
 - **Mangler:** 9 LEGO.com-fakturaer fra 20.–27.11 + fakturaer for restordrerne fra 30-11 (liste i lego.md) og Amazon.de 40809 ×3 (ikke trukket) – Claude laver bilag, når Thomas videresender dem.
   føtex sender ingen PDF – PDF laves af Claude fra mailens tekst (B187/B188).
 - Bilag fra point-køb: beløb = fakturabeløb (betalt i kroner). Pointværdien står kun i "Nyt LEGO køb" (kolonne V/W).
-- **Bilag-fejlen (rækker i fanen Bilag "forsvinder"):** sandsynlig årsag fundet 15-12 (ikke bevist): Apps Script gemmer skrivninger samlet. Statusfelterne i
-  Bilagsplan blev gemt med det samme (programmet læste bagefter), men rækkerne i Bilag blev skrevet til sidst og først gemt, da Thomas trykkede OK i beskeden.
-  Claude kiggede, mens beskeden stod åben → tomme. Bagefter skrev Claude det samme ind, så ingen forskel/dubletter (tjekket 15-12: B195 i række 224, intet efter).
-  **Rettet i maskinrum 2.7.1** (gren `claude/happy-fermi-ruq1v2`, ikke indkopieret endnu): `SpreadsheetApp.flush()` + læser rækkerne tilbage → beskeden viser
-  "kontrolleret: X af Y står i Bilag (række a–b)" eller "MANGLER: …" som fejl. Test: `node tests/bilag-gs.test.js`.
-  **Næste kørsel:** Thomas skriver til Claude, FØR han trykker OK → Claude kigger i Bilag (skal være der nu) og igen efter OK. Skriv IKKE rækkerne selv, hvis de står der.
+- **Bilag-fejlen – LØST 15-12 (maskinrum 2.7.1, testet med B196–B197):** Udfør bilagsplan virkede hele tiden, men ALT (fanen Bilag, status "OK",
+  omdøbning/flytning af filer, bilagsnr i cellerne) bliver først synligt for andre (Claudes forbindelse), når Thomas trykker **OK** i beskeden.
+  Claude kiggede før OK → så tomt → skrev rækkerne selv (samme indhold, ingen dubletter). 2.7.1 viser nu "kontrolleret: X af Y står i Bilag (række a–b)".
+  **Regel:** Claude tjekker først, når Thomas har trykket OK. Står "kontrolleret: X af X" i beskeden, er rækkerne der – skriv dem ALDRIG selv.
 - **Skat af insiderpoint:** venter (Thomas 28-11). Spørg revisor ved CVR: er optjente point rabat/indkomst, og er kostprisen for point-køb 0, pointværdien
   eller betalt beløb? Claudes søgning 28-11 nåede ikke skat.dk (blokeret); intet sikkert svar fundet.
 - CVR senere: CTS ApS køber lageret af Thomas til kostpris → "Nyt LEGO køb" er grundlaget.

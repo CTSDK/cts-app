@@ -8,7 +8,7 @@ Status pr. 08-12-2026: app **v42** (fotos "ikke sendt" + Redigér alle + Send al
   (ASUS, Chrome/Edge → Installér): virker uden ny kode; første åbning på ny enhed skal hente alt, før Lager virker. Bredt layout ikke nødvendigt
   (Thomas 20-11). Find computer-appen igen (ikke tjekket – Googles hjælpeside kunne ikke åbnes): Windows-knap → skriv CTS, eller chrome://apps; højreklik på ikonet → Fastgør til proceslinjen. Fotos tages kun med telefonen; computeren bruges til almindeligt arbejde. Offline: service worker (`sw.js`), lokal kopi + udbakke i IndexedDB (`js/lokal.js`, `js/data.js`).
   Cache-version i `sw.js` (CACHE + listen FILER) og `?v=` i index.html hæves ved hver app-ændring (nu **v37**, lagt ud 04-12; versionen står nederst under Mere). Efter udlægning kan GitHub Pages' cache give gammel version i ca. 10 min (ikke tjekket). v25 (Lager: vælger "Alle købsdatoer") ikke testet hos Thomas.
-- **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.7.0** ✅ hos Thomas 04-12; **2.7.1** (Bilag-kontrol) klar på grenen `claude/happy-fermi-ruq1v2`, ikke indkopieret; Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
+- **Maskinrum:** Google Apps Script bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.7.0** ✅ hos Thomas 04-12; **2.7.1** (Bilag-kontrol) ✅ indkopieret og testet 15-12 (kode på grenen `claude/happy-fermi-ruq1v2`, ikke main endnu); Udgifter/Skat/Kontoplan/Bilagsplan ligger i økonomi-arket – se okonomi.md).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
@@ -180,7 +180,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   6671145 Mini Santa's Workshop (faktura: 5010881) 2.400 p.
   **Fakturaer modtaget** (5 af 14 LEGO.com-ordrer 20.–27.11): T522734486, T522729146, T524151800, T524241833, T524254323. **Mangler 9:** T521830819, T522732263,
   T522735353, T522736079, T523197322 + T523317188 (restordrer Arkham Asylum), T524109835, T524149664, T524151417.
-  **Mangler også (køb 30-11):** fakturaer for restordrerne 4 × 11387 (76470 ×2 kom 10-12) og for gaverne/point-gaverne i T525003578 og T525440589.
+  **Mangler også (køb 30-11):** fakturaer for restordrerne 11387 i T525003578 (K105) og T525539507 (K117) – T525440589 (K112, 1247342458 = B196) og T525539956 (K121, 1247342456 = B197) kom 04-12. Tidligere: 4 × 11387 (76470 ×2 kom 10-12) og for gaverne/point-gaverne i T525003578 og T525440589.
   Vejl. pris DKK kun for 11377/10333/10354 (Thomas' skærmbilleder lego.com). Tema = Brickset (fx 40786 under Ideas, 40910 BrickHeadz, 6671145 Seasonal – Thomas: fint).
   Alt til salg. DB: 50 sæt tilføjet 27-11 (F = "Tilføjet af Claude 27-11-2026 (Rebrickable navn/år, Brickset tema)").
 - **App v30:** Lego-forsiden → **"Nyt LEGO – køb"** (dato, butik, ordre-/fakturanr., cashback %, point-faktor; linjer med sæt nr., antal, stykpris, gave) og
