@@ -4,12 +4,14 @@ Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres d
 Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knapper v28 ✅ 22-11.
 
 ## Status og næste
-- **"Færdig – overfør til klargøring" er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
-- **Pak i poser (16-12):** lagt ud (app v43 + maskinrum 2.9.0 indkopieret). ✅ Virker hos Thomas: 250000-7965, 6 poser, **pose 6 optalt** (62 slags/140 stk.;
-  "Poser" og "Dele" passer sammen, tjekket af Claude 16-12). Næste: pose 5→1, derefter "Færdig – tjek mod listen" → Overfør (første gang – tjek Indkøb bagefter).
+- **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
+- **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (6 poser + Diverse): alle poser talt, Overfør kørt → Indkøb række 894 fik Sorteret ✓,
+  Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
+  Lære: en figur, der mangler dele, lægges i en pose (fx Diverse) med note om hvad der mangler – ellers står hele figuren under "Missing".
+  Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
+- **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
-- **7965 Millennium Falcon:** 250000-7965 oprettes af Thomas i appen (DB række 2534).
 - Idé (05-12, ikke aftalt – spørg Thomas): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked.
 - Senere (ikke besluttet): SKU-sorteringsark slettes, når sættet er solgt; "Ny sorteringsliste" direkte i appen (indsæt BrickLink-tekst fra telefonen).
 
@@ -66,7 +68,7 @@ Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterp
 - **Farvenumre (BrickLink):** kilde = BrickLinks Color Guide, kopieret af Thomas 18-11 (176 farver, Modulex udeladt). Tabellen ligger i appen
   (`BL_FARVER` i js/app.js). Nye sæt kræver kun BrickLink-listen.
 
-## "Pak i poser" (v43 + maskinrum 2.9.0, testet med testdata og lagt ud 16-12 – ikke prøvet af Thomas endnu)
+## "Pak i poser" (v43 + maskinrum 2.9.0, lagt ud og testet hos Thomas 16-12)
 - Til byggede sæt, der skilles ad baglæns og pakkes i nummererede poser som vejledningen. Klargør → **"Pak i poser →"** (under "Sortér dele").
 - Første gang: "Hvor mange poser?" (+ evt. Diverse-pose) → **Start pakning**. Det nulstiller en tidligere optælling af sættet (listen og noter bevares).
   "Ret antal poser" og "+ Diverse-pose" kan bruges senere (færre poser/ingen Diverse kun hvis de er tomme).
