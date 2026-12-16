@@ -493,14 +493,25 @@
     var s = findSaet(k3.sku), el = $('k3-sorter-info'); if (!s) return;
     var lk = Data.lgKoeb(k3.dato), ls = lk.saet.find(function (x) { return x.sku === s.sku; });
     var dele = lk.dele.filter(function (d) { return d.sku === s.sku; });
+    var ops = lk.opsaet[s.sku], fordelt = dele.filter(function (d) { return d.ok; }).length;
     el.textContent = s.sorteret ? 'Sorteret ✓' + (s.komplet ? ' · komplet' : '')
-      : dele.length ? 'Tæl og kryds delene af · ' + dele.filter(function (d) { return d.ok; }).length + ' af ' + dele.length + ' afkrydset'
+      : ops ? 'Pakkes i poser – brug knappen nedenfor'
+      : dele.length ? 'Tæl og kryds delene af · ' + fordelt + ' af ' + dele.length + ' afkrydset'
       : ls && !ls.harListe ? 'Ingen sorteringsliste for ' + s.setnr + ' endnu' : ls ? 'Ikke startet' : '';
+    $('k3-sorter').hidden = !!ops && !s.sorteret;
+    $('k3-poser-info').textContent = ops ? ops.antal + ' poser' + (ops.diverse ? ' + diverse' : '') + ' · ' + fordelt + ' af ' + dele.length + ' dele lagt i poser' + (s.sorteret ? ' · overført ✓' : '')
+      : 'Skil sættet ad baglæns i nummererede poser';
   }
   $('k3-sorter').addEventListener('click', async function () {
     if (!findSaet(k3.sku)) return;
     if (erAendret()) await gem(false, true);
     aabnLg(k3.dato, k3.sku);
+  });
+  // v43: Pak i poser – samme skærm, men delene lægges i nummererede poser
+  $('k3-poser').addEventListener('click', async function () {
+    if (!findSaet(k3.sku)) return;
+    if (erAendret()) await gem(false, true);
+    aabnLg(k3.dato, k3.sku, true);
   });
   $('k3-tilbage').addEventListener('click', function () { gaa(k3.fra); });
 
@@ -1503,11 +1514,47 @@
   var KAMERA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
   // Regler (+ sætter ikke ✓, grøn kant ved fuldt antal, ✓ = færdig, markør tilbage i søgefeltet).
   // Første gang et sæt åbnes, kopierer maskinrummet sættets rene liste ind i købets sorteringsark (kræver net).
-  var lgv = { dato: null, sku: null, filter: 'alle', pend: {}, timere: {}, redigerer: false, starter: false };
+  var lgv = { dato: null, sku: null, filter: 'alle', pend: {}, timere: {}, redigerer: false, starter: false, vilPoser: false, pose: '', ppend: {}, ptimere: {}, retOps: false };
   function lgNoegle(d) { return d.sku + '|' + d.nr + '|' + d.del; }
+  function lgSamme(a, b) { return a.sku === b.sku && a.nr === b.nr && a.del === b.del; }
+  // v43: Pak i poser – opsætning (antal poser, diverse) for det valgte sæt, og om skærmen er i pose-tilstand
+  function lgOps() { return lgv.dato ? Data.lgKoeb(lgv.dato).opsaet[lgv.sku] || null : null; }
+  function lgErPoser() { return !!(lgv.vilPoser || lgOps()); }
+  function lgPoserAlle() {
+    var p = Data.lgKoeb(lgv.dato).poser.slice();
+    Object.keys(lgv.ppend).forEach(function (k) {
+      var x = lgv.ppend[k];
+      p = p.filter(function (y) { return !(lgSamme(y, x) && y.pose === x.pose); });
+      if (x.antal > 0) p.push(Object.assign({ gemmer: true }, x));
+    });
+    return p.filter(function (x) { return x.sku === lgv.sku; });
+  }
+  function lgPoseOrden(p) { return p === 'Diverse' ? 1000 : p === 'Monteret' ? 1001 : Number(p) || 999; }
+  function lgPoseNavn(p) { return p === 'Diverse' ? 'Diverse-posen' : p === 'Monteret' ? 'Monteret' : 'Pose ' + p; }
+  function lgErMaerkat(d) { return /sticker sheet/i.test(String(d.del)) || /stk\d*$/i.test(String(d.nr)); }
   function lgDele() {
-    return Data.lgKoeb(lgv.dato).dele.filter(function (d) { return d.sku === lgv.sku; })
+    var dele = Data.lgKoeb(lgv.dato).dele.filter(function (d) { return d.sku === lgv.sku; })
       .map(function (d) { var p = lgv.pend[lgNoegle(d)]; return p ? Object.assign(d, p, { gemmer: true }) : d; });
+    if (!lgOps()) return dele;
+    var poser = lgPoserAlle();
+    return dele.map(function (d) {
+      var mine = poser.filter(function (x) { return lgSamme(x, d); }).sort(function (a, b) { return lgPoseOrden(b.pose) - lgPoseOrden(a.pose); }), sum = 0;
+      mine.forEach(function (x) { sum += x.antal; });
+      return Object.assign(d, { fundet: mine.length ? sum : null, ok: sum === d.skal, poser: mine, gemmer: d.gemmer || mine.some(function (x) { return x.gemmer; }) });
+    });
+  }
+  function lgPoseAendr(d, pose, antal) {
+    var k = lgNoegle(d) + '|' + pose;
+    lgv.ppend[k] = { sku: d.sku, nr: d.nr, del: d.del, r: d.r, pose: pose, antal: antal };
+    clearTimeout(lgv.ptimere[k]);
+    lgv.ptimere[k] = setTimeout(function () { lgPoseSend(k); }, 700);
+  }
+  async function lgPoseSend(k) {
+    var x = lgv.ppend[k];
+    clearTimeout(lgv.ptimere[k]); delete lgv.ptimere[k];
+    if (!x) return;
+    await Data.tilfoej('lgPose', { dato: lgv.dato, r: x.r, sku: x.sku, nr: x.nr, del: x.del, pose: x.pose, antal: x.antal }, { sku: x.sku, nr: x.nr, pose: x.pose });
+    if (lgv.ppend[k] === x) delete lgv.ppend[k];
   }
   function lgAendr(d, felter, ms) {
     var k = lgNoegle(d);
@@ -1522,12 +1569,16 @@
     delete lgv.pend[k];
     Data.tilfoej('lgGem', Object.assign({ dato: lgv.dato, r: d.r, sku: d.sku, nr: d.nr, del: d.del }, f), { sku: d.sku, nr: d.nr });
   }
-  function lgSendAlt() { if (lgv.dato) Data.lgKoeb(lgv.dato).dele.forEach(function (d) { if (lgv.pend[lgNoegle(d)]) lgSend(d); }); }
+  function lgSendAlt() {
+    if (lgv.dato) Data.lgKoeb(lgv.dato).dele.forEach(function (d) { if (lgv.pend[lgNoegle(d)]) lgSend(d); });
+    Object.keys(lgv.ppend).forEach(function (k) { if (lgv.ptimere[k]) lgPoseSend(k); });
+  }
   document.addEventListener('visibilitychange', function () { if (document.hidden) lgSendAlt(); });
   function lgBesked(t, fejl) { var b = $('lg-besked'); b.hidden = !t; b.textContent = t || ''; b.className = 'besked' + (fejl ? ' fejl' : ''); }
 
-  async function aabnLg(dato, sku) {
+  async function aabnLg(dato, sku, poser) {
     lgv.dato = String(dato); lgv.sku = sku; lgv.redigerer = false; lgv.farve = ''; $('lg-q').value = '';
+    lgv.vilPoser = !!poser; lgv.pose = ''; lgv.retOps = false;
     gaa('lgs');
     lgBesked('');
     lgTegn();
@@ -1559,16 +1610,55 @@
   function lgTegnStatus() {
     var dele = lgDele(), saet = findSaet(lgv.sku) || Data.lager().find(function (x) { return x.sku === lgv.sku; }) || {};
     $('lg-info').textContent = 'Køb ' + lgv.dato + ' · ' + lgv.sku + (saet.navn ? ' ' + saet.navn : '') + (saet.sorteret ? ' · sorteret ✓' : '') + (Data.status().lgFejl ? ' · ' + Data.status().lgFejl : '');
-    var ok = dele.filter(function (d) { return d.ok; }).length, q = soegNorm($('lg-q').value);
-    $('lg-status').textContent = dele.length ? ok + ' af ' + dele.length + ' afkrydset' + (q ? ' · ' + lgFiltrer(dele).length + ' træf' : '') : '';
-    var venter = Object.keys(lgv.pend).length || Data.poster().some(function (p) { return (p.type === 'lgGem' || p.type === 'lgGemAlle') && p.data.sku === lgv.sku && p.status !== 'fejl'; });
+    var ok = dele.filter(function (d) { return d.ok; }).length, q = soegNorm($('lg-q').value), ops = lgOps(), pm = lgErPoser();
+    var iPose = 0; if (ops && lgv.pose) lgPoserAlle().forEach(function (x) { if (x.pose === lgv.pose) iPose += x.antal; });
+    $('lg-status').textContent = !dele.length || (pm && !ops) ? '' : pm
+      ? ok + ' af ' + dele.length + ' dele lagt i poser · ' + lgPoseNavn(lgv.pose) + ': ' + iPose + ' stk.' + (q ? ' · ' + lgFiltrer(dele).length + ' træf' : '')
+      : ok + ' af ' + dele.length + ' afkrydset' + (q ? ' · ' + lgFiltrer(dele).length + ' træf' : '');
+    var venter = Object.keys(lgv.pend).length || Object.keys(lgv.ppend).length || Data.poster().some(function (p) { return /^lg(Gem|GemAlle|Pose|PoseOpsaet)$/.test(p.type) && p.data.sku === lgv.sku && p.status !== 'fejl'; });
     document.querySelectorAll('[data-lgtilbage]').forEach(function (b) { b.textContent = '← Tilbage til klargøring – ' + lgv.sku; });
+    $('lg-titel').textContent = pm ? 'Pak i poser' : 'Sortér dele';
+    $('lg-filter-ok').textContent = pm ? 'Lagt i poser' : 'Afkrydset';
     var rest = dele.length - ok;
-    $('lg-alle').hidden = !(dele.length && rest > 0);
+    $('lg-alle').hidden = pm || !(dele.length && rest > 0);
     $('lg-alle').textContent = 'Alt i orden – kryds resten af (' + rest + ')';
-    $('lg-faerdig').hidden = !(dele.length && ok === dele.length);
+    $('lg-faerdig').hidden = pm ? !(dele.length && ops) : !(dele.length && ok === dele.length);
     $('lg-faerdig').disabled = !!venter;
-    $('lg-faerdig').textContent = venter ? 'Gemmer … (vent et øjeblik)' : 'Færdig – overfør til klargøring';
+    $('lg-faerdig').textContent = venter ? 'Gemmer … (vent et øjeblik)' : pm ? 'Færdig – tjek mod listen' : 'Færdig – overfør til klargøring';
+  }
+  // v43: pose-panelet – opsætning første gang, ellers knapper for poserne (sidste pose først, Thomas arbejder baglæns)
+  function lgTegnPoser(dele) {
+    var pm = lgErPoser(), ops = lgOps(), vis = pm && dele.length > 0;
+    $('lgp').hidden = !vis;
+    var visOps = vis && (!ops || lgv.retOps);
+    $('lgp-opsaet').hidden = !visOps; $('lgp-vaelg').hidden = !vis || visOps;
+    $('lgp-annuller').hidden = !ops;
+    $('lgp-start').textContent = ops ? 'Gem antal poser' : 'Start pakning';
+    if (!vis || visOps || !ops) return;
+    var navne = []; for (var i = ops.antal; i >= 1; i--) navne.push(String(i));
+    if (ops.diverse) navne.push('Diverse');
+    if (navne.indexOf(lgv.pose) < 0) lgv.pose = navne[0];
+    var stk = {}; lgPoserAlle().forEach(function (x) { stk[x.pose] = (stk[x.pose] || 0) + x.antal; });
+    var c = $('lgp-bar'); c.innerHTML = '';
+    navne.forEach(function (n) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = esc(n === 'Diverse' ? 'Div.' : n) + '<small>' + (stk[n] || 0) + ' stk.</small>';
+      b.className = n === lgv.pose ? 'til' : '';
+      b.setAttribute('aria-pressed', n === lgv.pose ? 'true' : 'false');
+      b.setAttribute('aria-label', lgPoseNavn(n) + ', ' + (stk[n] || 0) + ' stk.');
+      b.addEventListener('click', function () { lgv.pose = n; lgTegn(); });
+      c.appendChild(b);
+    });
+    if (!ops.diverse) {
+      var d = document.createElement('button'); d.type = 'button'; d.className = 'ny'; d.textContent = '+ Diverse-pose';
+      d.addEventListener('click', async function () {
+        if (!confirm('Tilføj en Diverse-pose til ' + lgv.sku + '?')) return;
+        await Data.tilfoej('lgPoseOpsaet', { dato: lgv.dato, sku: lgv.sku, antal: ops.antal, diverse: true }, { sku: lgv.sku });
+        lgv.pose = 'Diverse'; lgTegn();
+      });
+      c.appendChild(d);
+    }
+    $('lgp-vis').textContent = 'Vis indholdet af ' + lgPoseNavn(lgv.pose).toLowerCase();
   }
   function lgTegnSaet() {
     var lk = Data.lgKoeb(lgv.dato), c = $('lg-saet'); c.innerHTML = '';
@@ -1581,7 +1671,7 @@
       b.setAttribute('aria-pressed', x.sku === lgv.sku ? 'true' : 'false');
       b.addEventListener('click', async function () {
         if (x.sku === lgv.sku) return;
-        lgSendAlt(); lgv.sku = x.sku; lgv.farve = ''; $('lg-q').value = ''; lgBesked(''); lgTegn(); window.scrollTo(0, 0);
+        lgSendAlt(); lgv.sku = x.sku; lgv.farve = ''; lgv.vilPoser = false; lgv.pose = ''; lgv.retOps = false; $('lg-q').value = ''; lgBesked(''); lgTegn(); window.scrollTo(0, 0);
         await lgSikrStartet();
       });
       c.appendChild(b);
@@ -1628,13 +1718,18 @@
   }
   function lgTegn() {
     lgTegnSaet();
+    lgTegnPoser(lgDele());
     lgTegnStatus();
     lgTegnFarver(lgDele());
-    var alle = lgDele(), liste = lgFiltrer(alle), q = soegNorm($('lg-q').value), c = $('lg-liste');
+    var alle = lgDele(), liste = lgFiltrer(alle), q = soegNorm($('lg-q').value), c = $('lg-liste'), pm = lgErPoser();
     c.innerHTML = '';
+    if (pm && (!lgOps() || lgv.retOps)) return;
     if (!liste.length) { c.innerHTML = alle.length ? '<p class="hjaelp">Ingen dele passer.</p>' : ''; return; }
     var oenskes = [];
+    // Pak i poser: dele der er helt fordelt flyttes nederst (rækkefølgen ellers som listen)
+    if (pm) liste = liste.filter(function (d) { return !d.ok; }).concat(liste.filter(function (d) { return d.ok; }));
     liste.forEach(function (d) {
+      if (pm) { c.appendChild(lgPoseEl(d, q, oenskes)); return; }
       var el = document.createElement('div'), mangler = d.fundet === null || d.fundet === undefined ? null : d.skal - d.fundet;
       el.className = 'pm-del' + (d.ok ? ' done' : '') + (q ? ' soeg' : '');
       el.innerHTML = '<div class="info lg-info"><button type="button" class="lg-bill" aria-label="Vis stort billede"><img alt="" loading="lazy"></button><div><div class="nr"></div><div class="navn"></div><div class="meta"></div></div></div>' +
@@ -1692,6 +1787,124 @@
     });
     if (oenskes.length) Data.lgHentBilleder(oenskes);
   }
+  // v43: én del i "Pak i poser": antal i den valgte pose (−/+/tal), "Alle" = resten i posen, mærkatark: "Monteret"
+  function lgBillede(el, d, oenskes) {
+    var bn = lgBilledNavn(d), bu = bn ? Data.lgBillede(bn) : '', bk = el.querySelector('.lg-bill'), bi = bk.querySelector('img');
+    if (bn && !bu) oenskes.push(bn);
+    if (bu) { bi.addEventListener('error', function () { bk.classList.add('tom'); }); bi.src = bu; bk.addEventListener('click', function () { if (!bk.classList.contains('tom')) lgVisStort(bu, d.nr + ' · ' + d.del); }); }
+    else bk.classList.add('tom');
+  }
+  function lgPoseEl(d, q, oenskes) {
+    var pose = lgv.pose, mine = d.poser || [], her = 0, sum = d.fundet || 0;
+    mine.forEach(function (x) { if (x.pose === pose) her += x.antal; });
+    var rest = d.skal - sum, maks = her + rest, mont = mine.some(function (x) { return x.pose === 'Monteret'; });
+    var el = document.createElement('div');
+    el.className = 'pm-del' + (d.ok ? ' done' : '') + (q ? ' soeg' : '');
+    el.innerHTML = '<div class="info lg-info"><button type="button" class="lg-bill" aria-label="Vis stort billede"><img alt="" loading="lazy"></button><div><div class="nr"></div><div class="navn"></div><div class="meta"></div><div class="lgp-fordeling"></div></div></div>' +
+      '<div class="pm-taeller"><button type="button" aria-label="En mindre i posen">−</button><input type="number" inputmode="numeric" min="0" aria-label="Antal i posen"><button type="button" aria-label="En mere i posen">+</button><span class="lgp-i"></span><button type="button" class="lg-fuld" aria-label="Læg resten i posen">Alle</button></div>' +
+      '<div class="pm-noterad"><input class="note" type="text" placeholder="Note …" aria-label="Note">' +
+      '<label class="pm-foto" aria-label="Tag foto af delen">' + KAMERA_SVG + '<span class="pm-antal" hidden></span><input type="file" accept="image/*" capture="environment" hidden></label></div>';
+    el.querySelector('.nr').innerHTML = esc(d.nr) + (d.type === 'Minifigur' ? '<span class="type">Minifigur</span>' : '');
+    el.querySelector('.navn').textContent = d.del;
+    lgBillede(el, d, oenskes);
+    el.querySelector('.meta').innerHTML = 'skal være ' + d.skal + ' · lagt i poser ' + sum + (rest > 0 ? ' · <span class="miss">mangler ' + rest + '</span>' : ' ✓') + (d.gemmer || d.ventende ? ' · gemmer …' : '');
+    el.querySelector('.lgp-fordeling').textContent = mine.map(function (x) { return lgPoseNavn(x.pose) + ': ' + x.antal; }).join(' · ');
+    var tal = el.querySelector('.pm-taeller input'), knp = el.querySelectorAll('.pm-taeller button');
+    tal.value = her; tal.max = maks;
+    el.querySelector('.lgp-i').textContent = 'i ' + lgPoseNavn(pose).replace('Pose', 'pose').replace('Diverse-posen', 'diverse');
+    knp[0].disabled = her <= 0; knp[1].disabled = rest <= 0;
+    el.querySelector('.lg-fuld').disabled = rest <= 0;
+    function saet(n, efter) {
+      n = Math.max(0, Math.min(maks, Math.floor(Number(n)) || 0));
+      if (n === her) return;
+      lgPoseAendr(d, pose, n);
+      if (efter && n === maks && rest > 0 && n + (sum - her) === d.skal) { lgv.redigerer = false; lgEfterOk(); return; }
+      var y = window.scrollY; lgTegn(); window.scrollTo(0, y);
+    }
+    knp[0].addEventListener('click', function () { saet(her - 1); });
+    knp[1].addEventListener('click', function () { saet(her + 1, true); });
+    el.querySelector('.lg-fuld').addEventListener('click', function () { saet(maks, true); });
+    tal.addEventListener('focus', function () { lgv.redigerer = true; });
+    tal.addEventListener('change', function () {
+      lgv.redigerer = false;
+      var t = Math.floor(Number(tal.value)) || 0;
+      if (t > maks) toast('Der er kun ' + maks + ' af delen til ' + lgPoseNavn(pose).toLowerCase() + ' (skal være ' + d.skal + ').');
+      saet(t);
+    });
+    tal.addEventListener('blur', function () { lgv.redigerer = false; });
+    // Mærkatark: sidder på klodserne → "Monteret" i stedet for en pose
+    if (lgErMaerkat(d)) {
+      var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'lg-mont'; mb.textContent = 'Monteret';
+      mb.setAttribute('aria-pressed', mont ? 'true' : 'false');
+      mb.addEventListener('click', function () {
+        if (mont) lgPoseAendr(d, 'Monteret', 0);
+        else if (d.skal - sum > 0) lgPoseAendr(d, 'Monteret', d.skal - sum + mine.filter(function (x) { return x.pose === 'Monteret'; }).reduce(function (a, x) { return a + x.antal; }, 0));
+        lgEfterOk();
+      });
+      var tl = el.querySelector('.pm-taeller'); tl.innerHTML = ''; tl.appendChild(mb);
+      var hj = document.createElement('span'); hj.className = 'lgp-i'; hj.textContent = mont ? 'sidder på klodserne' : 'tryk, når mærkaterne sidder på klodserne'; tl.appendChild(hj);
+    }
+    var noteFelt = el.querySelector('.note');
+    noteFelt.value = d.note || '';
+    noteFelt.addEventListener('focus', function () { lgv.redigerer = true; });
+    noteFelt.addEventListener('blur', function () { lgv.redigerer = false; lgSend(d); lgTegn(); });
+    noteFelt.addEventListener('input', function () { lgAendr(d, { note: noteFelt.value }, 900); });
+    var fk = el.querySelector('.pm-foto'), fi = fk.querySelector('input'), fa = fk.querySelector('.pm-antal');
+    var df = Data.lgDelFotos(d), n = df.iDrive + df.venter;
+    if (n) { fa.hidden = false; fa.textContent = n; fk.classList.toggle('venter', df.venter > 0); }
+    fi.addEventListener('change', async function () {
+      var filer = Array.prototype.slice.call(this.files || []); this.value = '';
+      if (beskaerer) return;
+      beskaerer = true;
+      try {
+        for (var i = 0; i < filer.length; i++) {
+          try { await beskaerOgSend(await Foto.filTilRaa(filer[i]), d.sku + '|' + d.nr + '|' + d.del, 'lgUploadFoto', { sku: d.sku, nr: d.nr, del: d.del, dato: lgv.dato }); }
+          catch (e) { toast('Foto: ' + e.message); }
+        }
+      } finally { beskaerer = false; lgTegn(); }
+    });
+    return el;
+  }
+  // Opsætning: antal poser (+ diverse). Første gang nulstilles en tidligere optælling af sættet (noter bevares).
+  $('lgp-start').addEventListener('click', async function () {
+    var antal = Math.floor(Number($('lgp-antal').value)), div = $('lgp-div').checked, ops = lgOps();
+    if (!(antal >= 1 && antal <= 30)) { toast('Skriv et antal poser fra 1 til 30.'); return; }
+    if (ops) {
+      var brugt = lgPoserAlle().filter(function (x) { return x.antal > 0; });
+      var for_ = brugt.find(function (x) { return /^\d+$/.test(x.pose) && Number(x.pose) > antal; });
+      if (for_) { toast('Pose ' + for_.pose + ' har allerede dele – tøm den først.'); return; }
+      if (!div && brugt.some(function (x) { return x.pose === 'Diverse'; })) { toast('Diverse-posen har allerede dele – tøm den først.'); return; }
+    } else {
+      var talt = lgDele().filter(function (d) { return d.fundet !== null && d.fundet !== undefined && d.fundet !== ''; }).length;
+      if (talt && !confirm(lgv.sku + ' er allerede delvist talt i "Sortér dele" (' + talt + ' dele).\n\nNår du starter pakning, nulstilles den optælling. Listen og dine noter bevares.')) return;
+    }
+    lgSendAlt();
+    await Data.tilfoej('lgPoseOpsaet', { dato: lgv.dato, sku: lgv.sku, antal: antal, diverse: div }, { sku: lgv.sku });
+    lgv.retOps = false; lgv.pose = String(antal);
+    lgTegn(); window.scrollTo(0, 0);
+  });
+  $('lgp-ret').addEventListener('click', function () {
+    var ops = lgOps(); if (!ops) return;
+    $('lgp-antal').value = ops.antal; $('lgp-div').checked = !!ops.diverse; lgv.retOps = true; lgTegn();
+  });
+  $('lgp-annuller').addEventListener('click', function () { lgv.retOps = false; lgTegn(); });
+  // Vis indholdet af den valgte pose (fra telefonens kopi – virker uden net)
+  $('lgp-vis').addEventListener('click', function () {
+    var poser = lgPoserAlle().filter(function (x) { return x.pose === lgv.pose && x.antal > 0; }), stk = 0, dele = lgDele();
+    poser.forEach(function (x) { stk += x.antal; });
+    $('lgpv-titel').textContent = lgPoseNavn(lgv.pose) + ' – ' + lgv.sku;
+    $('lgpv-hvad').textContent = poser.length ? poser.length + ' slags dele · ' + stk + ' stk.' : 'Posen er tom.';
+    var ul = $('lgpv-liste'); ul.innerHTML = '';
+    poser.sort(function (a, b) { var da = dele.findIndex(function (d) { return lgSamme(d, a); }), db = dele.findIndex(function (d) { return lgSamme(d, b); }); return da - db; });
+    poser.forEach(function (x) {
+      var li = document.createElement('li');
+      li.innerHTML = '<b></b><span><span class="nr"></span> <span class="t"></span></span>';
+      li.querySelector('b').textContent = x.antal + ' ×'; li.querySelector('.nr').textContent = x.nr; li.querySelector('.t').textContent = x.del;
+      ul.appendChild(li);
+    });
+    $('lgpv').hidden = false;
+  });
+  $('lgpv-luk').addEventListener('click', function () { $('lgpv').hidden = true; });
   $('lg-q').addEventListener('input', function () { lgTegn(); window.scrollTo(0, 0); });
   // v38: efter ✓/Alle – "Hop til toppen" (som før: søgning ryddes, markør i søgefeltet) eller "Bliv her" (søgning og placering bevares)
   function lgHop() { return localStorage.getItem('cts.lgHop') !== '0'; }
@@ -1727,6 +1940,7 @@
   // Færdig → vis hvad der skrives i Indkøb (Sorteret, Komplet, Noter) → Overfør (udbakke)
   $('lg-faerdig').addEventListener('click', async function () {
     lgSendAlt();
+    if (lgErPoser()) return lgPoseFaerdig();
     $('lgf-fejl').hidden = true; $('lgf-tekst').textContent = 'Henter …'; $('lgf-hvad').textContent = ''; $('lgf-ok').disabled = true; $('lgf').hidden = false;
     try {
       var v = await Api.kald('lgFaerdig', { sku: lgv.sku, vis: true }, 2);
@@ -1737,6 +1951,37 @@
     } catch (e) { $('lgf-tekst').textContent = ''; $('lgf-fejl').textContent = e.message + (e.fraServer ? '' : ' (kræver net)'); $('lgf-fejl').hidden = false; }
   });
   $('lgf-annuller').addEventListener('click', function () { $('lgf').hidden = true; });
+  // v43: Pak i poser – Færdig: hvad er ikke lagt i nogen pose + indhold pr. pose → Overfør (Sorteret/Komplet/Noter som ved sortering)
+  async function lgPoseFaerdig() {
+    $('lgpf-fejl').hidden = true; $('lgpf-hvad').textContent = 'Henter …'; $('lgpf-ikke').innerHTML = ''; $('lgpf-poser').innerHTML = '';
+    $('lgpf-tekst').hidden = true; $('lgpf-noter-titel').hidden = true; $('lgpf-ok').disabled = true; $('lgpf').hidden = false;
+    try {
+      var v = await Api.kald('lgPoseFaerdig', { sku: lgv.sku, vis: true }, 2);
+      $('lgpf-hvad').textContent = lgv.sku + ': ' + (v.komplet ? 'alle dele er lagt i poser ✓ → Sorteret ✓ · Komplet ✓' : v.mangler + ' slags dele er ikke lagt i nogen pose → Sorteret ✓ · ikke komplet');
+      var ik = $('lgpf-ikke');
+      if (v.ikkeLagt.length) {
+        ik.innerHTML = '<h3 class="miss">Ikke lagt i nogen pose (' + v.ikkeLagt.length + ')</h3><ul class="lgp-indhold"></ul>';
+        v.ikkeLagt.forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<b></b><span><span class="nr"></span> <span class="t"></span></span>'; li.querySelector('b').textContent = x.mangler + ' ×'; li.querySelector('.nr').textContent = x.nr; li.querySelector('.t').textContent = x.del; ik.querySelector('ul').appendChild(li); });
+      }
+      var pc = $('lgpf-poser');
+      pc.innerHTML = '<h3>Indhold pr. pose</h3>';
+      v.poser.forEach(function (p) {
+        var det = document.createElement('details'), sm = document.createElement('summary'), ul = document.createElement('ul');
+        sm.textContent = lgPoseNavn(p.pose) + ' – ' + p.dele.length + ' slags · ' + p.stk + ' stk.'; ul.className = 'lgp-indhold';
+        p.dele.forEach(function (x) { var li = document.createElement('li'); li.innerHTML = '<b></b><span><span class="nr"></span> <span class="t"></span></span>'; li.querySelector('b').textContent = x.antal + ' ×'; li.querySelector('.nr').textContent = x.nr; li.querySelector('.t').textContent = x.del; ul.appendChild(li); });
+        det.appendChild(sm); det.appendChild(ul); pc.appendChild(det);
+      });
+      if (!v.poser.length) pc.innerHTML += '<p class="hjaelp">Ingen poser har dele endnu.</p>';
+      $('lgpf-tekst').textContent = v.tekst; $('lgpf-tekst').hidden = false; $('lgpf-noter-titel').hidden = false;
+      $('lgpf-ok').disabled = false;
+    } catch (e) { $('lgpf-hvad').textContent = ''; $('lgpf-fejl').textContent = e.message + (e.fraServer ? '' : ' (kræver net)'); $('lgpf-fejl').hidden = false; }
+  }
+  $('lgpf-annuller').addEventListener('click', function () { $('lgpf').hidden = true; });
+  $('lgpf-ok').addEventListener('click', async function () {
+    $('lgpf').hidden = true;
+    await Data.tilfoej('lgPoseFaerdig', { sku: lgv.sku, dato: lgv.dato }, { sku: lgv.sku });
+    toast('Overfører til klargøring …');
+  });
   $('lgf-ok').addEventListener('click', async function () {
     $('lgf').hidden = true;
     await Data.tilfoej('lgFaerdig', { sku: lgv.sku }, { sku: lgv.sku });
@@ -1747,7 +1992,8 @@
   var TYPENAVN = { tilfoejDb: 'Nyt sæt i DB', opretBatch: 'Nyt køb', nytKoeb: 'Nyt LEGO – køb', nytFoto: 'Nyt LEGO – foto', gemKlargoering: 'Klargøring', uploadFoto: 'Foto', registrerSalg: 'Salg', saetListet: 'Listet',
     retroOpretKoeb: 'Retro: nyt køb', retroGemTing: 'Retro: klargøring', retroUploadFoto: 'Retro: foto',
     pmGem: 'Playmobil', pmNytSaet: 'Playmobil: nyt sæt', pmUploadFoto: 'Playmobil: foto',
-    lgGem: 'Lego-sortering', lgGemAlle: 'Lego: alt i orden', lgFaerdig: 'Lego: sorteret', lgUploadFoto: 'Lego: foto af del' };
+    lgGem: 'Lego-sortering', lgGemAlle: 'Lego: alt i orden', lgFaerdig: 'Lego: sorteret', lgUploadFoto: 'Lego: foto af del',
+    lgPose: 'Lego: pose', lgPoseOpsaet: 'Lego: antal poser', lgPoseFaerdig: 'Lego: pakket i poser' };
   function tegnUdbakke() {
     var c = $('u-liste'); c.innerHTML = '';
     var p = Data.poster();
@@ -1762,6 +2008,9 @@
         : x.type === 'pmGem' ? x.data.saet + ' · ' + (x.data.nr || 'note')
         : x.type === 'lgGem' || x.type === 'lgUploadFoto' ? x.data.sku + ' · ' + x.data.nr
         : x.type === 'lgGemAlle' ? x.data.sku + ' · resten krydset af'
+        : x.type === 'lgPose' ? x.data.sku + ' · ' + x.data.nr + ' · ' + lgPoseNavn(x.data.pose).toLowerCase() + ': ' + x.data.antal
+        : x.type === 'lgPoseOpsaet' ? x.data.sku + ' · ' + x.data.antal + ' poser' + (x.data.diverse ? ' + diverse' : '')
+        : x.type === 'lgPoseFaerdig' ? x.data.sku
         : x.type === 'pmNytSaet' ? x.data.navn
         : x.type === 'pmUploadFoto' ? 'Sæt ' + x.data.saet
         : x.type === 'retroOpretKoeb' ? 'Køb ' + x.meta.dato + ' · ' + R.udvid(x.data.ting).length + ' ting · ' + B.kr(x.data.pris) + ' kr' + (x.data.tilfoej ? ' (tilføjet)' : '')
@@ -1798,7 +2047,7 @@
   Data.paaHaendelse(function (type, info) {
     if (type === 'nytGemt') toast('Nyt LEGO gemt i Sheets ✓');
     if (type === 'batchGemt') toast(info.afvig ? 'Batch ' + info.dato + ' gemt – men Sheets regnede anderledes for ' + info.afvig + ' sæt. Tjek arket.' : 'Batch ' + info.dato + ' gemt i Sheets ✓');
-    if (type === 'lgFaerdig') { toast('Overført ✓ ' + info.sku + ' er sorteret' + (info.komplet ? ' og komplet' : ' (ikke komplet – se Noter)')); if (aktiv === 'koeb3') vaelgSaet(k3.sku); }
+    if (type === 'lgFaerdig') { toast('Overført ✓ ' + info.sku + ' er sorteret' + (info.komplet ? ' og komplet' : ' (ikke komplet – se Noter)')); if (aktiv === 'koeb3') vaelgSaet(k3.sku); if (lgv.dato) Data.lgHent(lgv.dato); }
     if (type === 'retroKoebGemt') toast('Retro-køb ' + info.dato + ' gemt i Sheets ✓');
     if (type === 'altSendt') toast('Alt er sendt til Sheets ✓');
     if (type === 'salgGemt') toast('Salg gemt i Sheets ✓ ' + info.antal + ' vare(r)' + (info.fortjeneste !== null && info.fortjeneste !== undefined ? ' · fortjeneste ' + B.kr(info.fortjeneste) + ' kr' : ''));

@@ -355,3 +355,27 @@ body.laast { overflow: hidden; }
 .beskaer-serie[hidden] { display: none; }
 .beskaer-serie .knap { color: var(--tekst); font-size: 15px; padding: 0 8px; }
 .beskaer-serie .knap:disabled { opacity: .4; }
+
+/* v43: Pak i poser */
+.lg-start.knap-sekundaer { border-style: solid; min-height: 56px; font-size: 16px; }
+.lgp { display: grid; gap: 8px; }
+.lgp-raekke { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.lgp-raekke input[type="number"] { width: 90px; min-height: 44px; font-size: 18px; text-align: center; }
+.lgp-bar { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 4px 0; }
+.lgp-bar button { min-height: 52px; border-radius: 12px; border: 2px solid var(--kant); background: var(--kort); font: 700 20px var(--mono); cursor: pointer; padding: 2px 4px; }
+.lgp-bar button small { display: block; font-size: 11px; font-weight: 500; font-family: system-ui, sans-serif; color: var(--daempet); }
+.lgp-bar button.til { background: var(--navy); color: #fff; border-color: var(--navy); }
+.lgp-bar button.til small { color: rgba(255,255,255,.85); }
+.lgp-bar button.ny { font: 600 13px system-ui, sans-serif; border-style: dashed; color: var(--navy); }
+.pm-del .lgp-fordeling { font-size: 12px; color: var(--navy); font-weight: 600; }
+.pm-taeller .lg-mont, .pm-del .lg-mont { width: auto; height: 44px; font-size: 15px; padding: 0 14px; flex: none; border-radius: 10px; border: 1.5px solid var(--kant); background: var(--kort); font-weight: 600; cursor: pointer; }
+.pm-del .lg-mont[aria-pressed="true"] { background: var(--groen); border-color: var(--groen); color: #fff; }
+.pm-taeller .lgp-i { font-size: 12px; color: var(--daempet); }
+.lgp-indhold { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.lgp-indhold li { background: var(--kort); border-radius: 10px; padding: 6px 10px; font-size: 14px; display: flex; gap: 8px; }
+.lgp-indhold li b { font-family: var(--mono); min-width: 2.5em; text-align: right; }
+.lgp-indhold li .nr { font-family: var(--mono); color: var(--daempet); }
+#lgpf details { background: var(--kort); border-radius: 12px; padding: 8px 10px; margin-top: 6px; }
+#lgpf summary { font-weight: 600; cursor: pointer; min-height: 32px; }
+#lgpf h3 { font-size: 16px; margin: 10px 0 4px; }
+#lgpf .miss { color: var(--roed); }

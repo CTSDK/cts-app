@@ -56,7 +56,8 @@
       '10295': ['Porsche 911', 'Creator', 'Creator Expert', '2021'],
       '41711': ["Emma's Art School", 'Friends', '', '2022'],
       '41714': ['Andrea’s Theater School', 'Friends', '', '2022'],
-      '6086': ["Black Knight's Castle", 'Castle', 'Black Knights', '1992']
+      '6086': ["Black Knight's Castle", 'Castle', 'Black Knights', '1992'],
+      '7965': ['Millennium Falcon', 'Star Wars', '', '2011']
     };
     var SALG = { '6086': { gns: 275, antal: 2, hoejeste: 300, laveste: 250 } }; // som testsalgene i testarket
     var NOEGLE = 'cts.mock';
@@ -365,7 +366,70 @@
           return { sku: r.sku, setnr: r.setnr, navn: r.navn, sorteret: !!r.sorteret, komplet: !!r.komplet, harListe: !!LISTER[nr],
             startet: dele.some(function (x) { return x.sku === r.sku; }) };
         });
-        return { dato: dato, saet: saet, dele: dele };
+        var ops = g.ops || {};
+        saet.forEach(function (x) { x.poser = !!ops[x.sku]; });
+        return { dato: dato, saet: saet, dele: dele, poser: (g.poser || []).filter(function (p) { return p.dato === dato; }).map(function (p) { var c = Object.assign({}, p); delete c.dato; return c; }),
+          opsaet: JSON.parse(JSON.stringify(ops)) };
+      },
+      // ----- Pak i poser (samme regler som maskinrummet 2.9.0: lgPoseOpsaet_, lgPose_, lgPoseFaerdig_) -----
+      lgPoseOpsaet: function (d) {
+        var s = laes(), g = lgL(s), sku = String(d.sku || ''), antal = Number(d.antal), diverse = d.diverse === true;
+        if (!(antal >= 1 && antal <= 30 && Math.floor(antal) === antal)) throw srv('Antal poser skal være et helt tal fra 1 til 30.');
+        if (!g.dele.some(function (x) { return x.sku === sku; })) throw srv('Sættet ' + sku + ' er ikke startet i sorteringen.');
+        g.ops = g.ops || {}; g.poser = g.poser || [];
+        g.poser.filter(function (p) { return p.sku === sku && p.antal > 0; }).forEach(function (p) {
+          if (/^\d+$/.test(p.pose) && Number(p.pose) > antal) throw srv('Pose ' + p.pose + ' har allerede dele – tøm den først.');
+          if (p.pose === 'Diverse' && !diverse) throw srv('Diverse-posen har allerede dele – tøm den først.');
+        });
+        if (!g.ops[sku]) g.dele.forEach(function (x) { if (x.sku === sku) { var y = lgpSum(g, x); x.fundet = y.fundet; x.ok = y.ok; } });
+        g.ops[sku] = { antal: antal, diverse: diverse };
+        skriv(s); return H.lgHent({ dato: d.dato });
+      },
+      lgPose: function (d) {
+        var s = laes(), g = lgL(s); g.ops = g.ops || {}; g.poser = g.poser || [];
+        var x = g.dele.find(function (y) { return y.sku === d.sku && y.nr === String(d.nr || '').trim() && y.del === String(d.del || ''); });
+        if (!x) throw srv('Delen ' + d.nr + ' (' + d.del + ') i ' + d.sku + ' findes ikke i sorteringsarket.');
+        var ops = g.ops[x.sku], pose = String(d.pose || ''), antal = Number(d.antal);
+        if (!ops) throw srv('Vælg først antal poser for ' + x.sku + '.');
+        var gyldig = pose === 'Monteret' ? lgpMaerkat(x) : pose === 'Diverse' ? ops.diverse : /^\d+$/.test(pose) && Number(pose) >= 1 && Number(pose) <= ops.antal;
+        if (!gyldig) throw srv(pose === 'Monteret' ? 'Kun mærkatark kan markeres som monteret.' : 'Posen "' + pose + '" findes ikke for ' + x.sku + '.');
+        if (!(antal >= 0 && Math.floor(antal) === antal)) throw srv('Antal skal være et helt tal (0 eller mere).');
+        var andre = 0; g.poser.forEach(function (p) { if (lgpSamme(p, x) && p.pose !== pose) andre += p.antal; });
+        if (andre + antal > x.skal) throw srv(x.del + ' (' + x.nr + '): kun ' + Math.max(0, x.skal - andre) + ' tilbage at lægge i pose ' + pose + ' (skal være ' + x.skal + ').');
+        g.poser = g.poser.filter(function (p) { return !(lgpSamme(p, x) && p.pose === pose); });
+        if (antal > 0) g.poser.push({ dato: x.dato, sku: x.sku, nr: x.nr, del: x.del, pose: pose, antal: antal });
+        var y = lgpSum(g, x); x.fundet = y.fundet; x.ok = y.ok;
+        skriv(s);
+        var c = Object.assign({}, x); delete c.dato;
+        return { del: c, poser: g.poser.filter(function (p) { return lgpSamme(p, x); }).map(function (p) { var q = Object.assign({}, p); delete q.dato; return q; }) };
+      },
+      lgPoseFaerdig: function (d) {
+        var s = laes(); genberegn(s); var g = lgL(s), r = s.ind.find(function (x) { return x.sku === d.sku; });
+        if (!r) throw srv('SKU ' + d.sku + ' findes ikke i Indkøb.');
+        var ops = (g.ops || {})[r.sku]; if (!ops) throw srv('Sættet pakkes ikke i poser.');
+        var dele = g.dele.filter(function (x) { return x.sku === r.sku; }), poser = (g.poser || []).filter(function (p) { return p.sku === r.sku && p.antal > 0; });
+        var mangler = [], noter = [], ikke = [];
+        dele.forEach(function (x) {
+          var m = x.skal - (lgpSum(g, x).fundet || 0);
+          if (m > 0) { mangler.push(m + ' x ' + x.del + ' (' + x.nr + ')'); ikke.push({ nr: x.nr, del: x.del, mangler: m, type: x.type }); }
+          if (String(x.note).trim()) noter.push(x.del + ' (' + x.nr + '): ' + String(x.note).trim());
+        });
+        var t = []; if (mangler.length) t.push('Missing: ' + mangler.join(', ')); if (noter.length) t.push(noter.join('; '));
+        t.push('Packed in numbered bags 1–' + ops.antal + ' matching the instructions' + (ops.diverse ? ' (+ misc bag)' : ''));
+        var tekst = t.join('\n'), komplet = !mangler.length;
+        if (d.vis === true) {
+          var orden = function (p) { return p === 'Diverse' ? 1000 : p === 'Monteret' ? 1001 : Number(p); }, ind = {};
+          poser.forEach(function (p) {
+            var b = ind[p.pose] = ind[p.pose] || { pose: p.pose, stk: 0, dele: [] }, x = dele.find(function (y) { return lgpSamme(y, p); });
+            b.stk += p.antal; b.dele.push({ nr: p.nr, del: p.del, antal: p.antal, type: x ? x.type : 'Del' });
+          });
+          return { sku: r.sku, tekst: tekst, komplet: komplet, mangler: mangler.length, ikkeLagt: ikke, antal: ops.antal, diverse: ops.diverse,
+            poser: Object.keys(ind).map(function (k) { return ind[k]; }).sort(function (a, b) { return orden(a.pose) - orden(b.pose); }) };
+        }
+        dele.forEach(function (x) { x.fundet = lgpSum(g, x).fundet || 0; x.ok = true; });
+        if (String(r.noter || '').indexOf(tekst) < 0) r.noter = r.noter ? r.noter + '\n' + tekst : tekst;
+        r.sorteret = true; r.komplet = komplet;
+        genberegn(s); skriv(s); return r;
       },
       lgStart: function (d) {
         var s = laes(); genberegn(s); var g = lgL(s), r = s.ind.find(function (x) { return x.sku === d.sku; });
@@ -381,6 +445,7 @@
         var s = laes(), g = lgL(s);
         var x = g.dele.find(function (y) { return y.sku === d.sku && y.nr === String(d.nr || '').trim() && y.del === String(d.del || ''); });
         if (!x) throw srv('Delen ' + d.nr + ' (' + d.del + ') i ' + d.sku + ' findes ikke i sorteringsarket.');
+        if ((d.fundet !== undefined || d.ok !== undefined) && (g.ops || {})[x.sku]) throw srv(PAKKES);
         if (d.fundet !== undefined) {
           var f = d.fundet === null || d.fundet === '' ? null : Number(d.fundet);
           if (f !== null && !(f >= 0 && Math.floor(f) === f)) throw srv('Fundet skal være et helt tal (0 eller mere).');
@@ -393,6 +458,7 @@
       lgGemAlle: function (d) {
         var s = laes(), g = lgL(s), dele = g.dele.filter(function (y) { return y.sku === String(d.sku || '') && y.dato === String(d.dato || ''); });
         if (!dele.length) throw srv('Sættet ' + d.sku + ' er ikke startet i sorteringen.');
+        if ((g.ops || {})[String(d.sku)]) throw srv(PAKKES);
         dele.forEach(function (x) { if (!x.ok) { x.fundet = x.skal; x.ok = true; } });
         skriv(s); return H.lgHent({ dato: d.dato });
       },
@@ -401,6 +467,7 @@
         if (!r) throw srv('SKU ' + d.sku + ' findes ikke i Indkøb.');
         var dele = g.dele.filter(function (x) { return x.sku === r.sku; });
         if (!dele.length) throw srv('Sættet er ikke startet i sorteringen.');
+        if ((g.ops || {})[r.sku]) throw srv(PAKKES);
         var tilbage = dele.filter(function (x) { return !x.ok; }).length;
         if (tilbage) throw srv('Ikke alle dele er krydset af (' + tilbage + ' tilbage).');
         var mangler = [], noter = [];
@@ -462,8 +529,18 @@
     }
     // Test-data: rene sorteringslister (udsnit) – [Item No, Beskrivelse, Antal, Type]
     var LISTER = { '6086': [['3004', 'Black Brick 1 x 2', 10, 'Del'], ['3004', 'Light Gray Brick 1 x 2', 89, 'Del'], ['3005', 'Light Gray Brick 1 x 1', 4, 'Del'],
-      ['4491a', 'Black Horse Saddle with Clip', 1, 'Del'], ['cas108', 'Crusader Axe - Blue Legs with Black Hips', 2, 'Minifigur']] };
+      ['4491a', 'Black Horse Saddle with Clip', 1, 'Del'], ['cas108', 'Crusader Axe - Blue Legs with Black Hips', 2, 'Minifigur']],
+      // Udsnit af 7965 (Pak i poser – med mærkatark)
+      '7965': [['7965stk01', 'Sticker Sheet for Set 7965 - (95690/4622110)', 1, 'Del'], ['3023', 'Black Plate 1 x 2', 60, 'Del'], ['2723', 'Black Technic, Disk 3 x 3', 6, 'Del'],
+        ['sw0011a', 'Chewbacca - Reddish Brown', 1, 'Minifigur']] };
     function lgL(s) { s.lg = s.lg || { raekke: 1, dele: [], fotos: {} }; return s.lg; }
+    var PAKKES = 'Sættet pakkes i poser – brug "Pak i poser".';
+    function lgpSamme(a, b) { return a.sku === b.sku && a.nr === b.nr && a.del === b.del; }
+    function lgpMaerkat(x) { return /sticker sheet/i.test(String(x.del)) || /stk\d*$/i.test(String(x.nr)); }
+    function lgpSum(g, x) {
+      var sum = 0, har = false; (g.poser || []).forEach(function (p) { if (lgpSamme(p, x)) { sum += p.antal; har = true; } });
+      return { fundet: har ? sum : null, ok: sum === x.skal };
+    }
     // Test-data: et lille udsnit af "Playmobil alle sæt"
     function pmL(s) {
       if (!s.pm) {

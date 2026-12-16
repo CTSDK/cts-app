@@ -5,6 +5,7 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
 
 ## Status og næste
 - **"Færdig – overfør til klargøring" er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
+- **Pak i poser (16-12):** bygget på arbejdsgrenen, venter på "læg det ud" (app v43 + maskinrum 2.9.0). Første rigtige brug: 250000-7965 (6 poser).
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
 - **7965 Millennium Falcon:** 250000-7965 oprettes af Thomas i appen (DB række 2534).
@@ -63,6 +64,20 @@ Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterp
 - Appen: "Sortér dele" viser billedet fra mappen (navn = item no + farve-id via `BL_FARVER`), gemmer det på enheden (virker uden net).
 - **Farvenumre (BrickLink):** kilde = BrickLinks Color Guide, kopieret af Thomas 18-11 (176 farver, Modulex udeladt). Tabellen ligger i appen
   (`BL_FARVER` i js/app.js). Nye sæt kræver kun BrickLink-listen.
+
+## "Pak i poser" (v43 + maskinrum 2.9.0, bygget og testet med testdata 16-12 – ikke lagt ud / ikke prøvet af Thomas endnu)
+- Til byggede sæt, der skilles ad baglæns og pakkes i nummererede poser som vejledningen. Klargør → **"Pak i poser →"** (under "Sortér dele").
+- Første gang: "Hvor mange poser?" (+ evt. Diverse-pose) → **Start pakning**. Det nulstiller en tidligere optælling af sættet (listen og noter bevares).
+  "Ret antal poser" og "+ Diverse-pose" kan bruges senere (færre poser/ingen Diverse kun hvis de er tomme).
+- Poseknapper øverst (sidste pose først, fast ved rulning). Ved hver del: antal i den valgte pose (−/+/tal), **Alle** = resten i posen;
+  "lagt i poser x · mangler y" + fordeling ("Pose 6: 20 · Pose 5: 30"). Højst Skal være i alt. Helt fordelte dele flytter nederst.
+  Figurer krydses af under den nummererede pose (Thomas lægger dem i en pose for sig). Mærkatark: kun knappen **Monteret** (ingen pose).
+- "Vis indholdet af pose N" (virker uden net). **"Færdig – tjek mod listen"**: ikke lagt i nogen pose + indhold pr. pose + tekst til Noter →
+  **Overfør**: alle dele ✓, Fundet = summen, Indkøb Sorteret ✓, Komplet ✓ hvis intet mangler, Noter + `Packed in numbered bags 1–N matching the instructions` (+ " (+ misc bag)").
+- Ark: købets sorteringsark får fanerne **Poser** (A SKU · B Item No · C Del · D Pose · E Antal; Pose = 1..N / Diverse / Monteret) og
+  **Poser opsætning** (A SKU · B Antal poser · C Diverse-pose). Fundet/✓ i "Dele" skrives af maskinrummet ud fra poserne; et sæt i poser kan ikke tælles i "Sortér dele"
+  (knappen skjules på klargøringen). API: `lgPoseOpsaet`, `lgPose` (absolut antal pr. del+pose), `lgPoseFaerdig`; `lgHent` giver `poser` + `opsaet`.
+- Tests: `tests/poser-gs.test.js` (maskinrummets kode mod opdigtet ark), `tests/poser-e2e.js <url> <mappe> iphone|ipad|pc`.
 
 ## "Sortér dele" i appen
 - Nyt køb / Lager → **Klargør** → blå knap **"Sortér dele i sættet →"** (status: ikke startet / x af y / sorteret ✓ / ingen liste).

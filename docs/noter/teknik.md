@@ -16,7 +16,7 @@
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
   (5) evt. test. Menuændringer kræver kun gem. Send ikke filer i stedet.
 - Kald (udvalg): Nyt LEGO `nytKoeb`, `nytFoto`, `nytLager` (hentAlt giver `nyt`); fotos `fotoListe`, `fotoHent`, `fotoSlet`, `fotoErstat`, `fotoRaekkefoelge`
-  (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
+  (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; poser `lgPoseOpsaet`, `lgPose`, `lgPoseFaerdig` (2.9.0); retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
 - `synkNoter` kopierer noterne fra GitHub til Drive `CTS/Noter` (fast liste `NOTER` øverst i Code.gs; fra 2.8.1 også undernoterne og web-noten fra cts-web – fuld adresse).
   Ny note? Tilføj den til `NOTER` (kræver kodeindkopiering).
 - Gammel Playmobil-kode (pmHent/pmGem/pmNytSaet/pmUploadFoto, PM_STANDARD_ID) fjernes ved næste kodeindkopiering (aftalt).
@@ -31,7 +31,8 @@
   `tests/retro.test.js`.
 - Playwright (server: `python3 -m http.server 8765`): `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`,
   `tests/beskaer-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js`, `tests/nyt-e2e.js` (Nyt LEGO, mock), `tests/fotos-e2e.js` (mock).
-- **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js`.
+- **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js`, `node tests/poser-gs.test.js`.
+- Pak i poser i browseren: `tests/poser-e2e.js <url> <mappe> iphone|ipad|pc`.
   Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
 
 ## Netværk og opslag udefra
