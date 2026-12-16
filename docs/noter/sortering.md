@@ -5,7 +5,7 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
 
 ## Status og næste
 - **"Færdig – overfør til klargøring" er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
-- **Pak i poser (16-12):** bygget på arbejdsgrenen, venter på "læg det ud" (app v43 + maskinrum 2.9.0). Første rigtige brug: 250000-7965 (6 poser).
+- **Pak i poser (16-12):** lagt ud (app v43). Maskinrum 2.9.0 skal kopieres ind af Thomas – derefter første rigtige brug: 250000-7965 (6 poser; Fundet/✓ nulstillet 16-12, listen urørt).
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
 - **7965 Millennium Falcon:** 250000-7965 oprettes af Thomas i appen (DB række 2534).
@@ -65,7 +65,7 @@ Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterp
 - **Farvenumre (BrickLink):** kilde = BrickLinks Color Guide, kopieret af Thomas 18-11 (176 farver, Modulex udeladt). Tabellen ligger i appen
   (`BL_FARVER` i js/app.js). Nye sæt kræver kun BrickLink-listen.
 
-## "Pak i poser" (v43 + maskinrum 2.9.0, bygget og testet med testdata 16-12 – ikke lagt ud / ikke prøvet af Thomas endnu)
+## "Pak i poser" (v43 + maskinrum 2.9.0, testet med testdata og lagt ud 16-12 – ikke prøvet af Thomas endnu)
 - Til byggede sæt, der skilles ad baglæns og pakkes i nummererede poser som vejledningen. Klargør → **"Pak i poser →"** (under "Sortér dele").
 - Første gang: "Hvor mange poser?" (+ evt. Diverse-pose) → **Start pakning**. Det nulstiller en tidligere optælling af sættet (listen og noter bevares).
   "Ret antal poser" og "+ Diverse-pose" kan bruges senere (færre poser/ingen Diverse kun hvis de er tomme).

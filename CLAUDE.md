@@ -65,13 +65,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 3. **Salg:** Claude registrerer eBay-salg selv (vis først, vent på ja) – se okonomi.md → "Salg registreres af Claude".
 4. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
 5. **CTS Web:** fotos af de sidste 15 nye sæt (Thomas tager dem i appen). Start-rutinen tjek-nyt hver gang.
-6. **App:** v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. Lego-sortering: første rigtige "Færdig – overfør" mangler (`sortering.md`).
+6. **App:** v43 "Pak i poser" lagt ud 16-12 – maskinrum 2.9.0 skal kopieres ind, så pakkes 250000-7965 (`sortering.md`). v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. Lego-sortering: første rigtige "Færdig – overfør" mangler (`sortering.md`).
 7. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen; Playmobil-koden fjernes ved næste kodeindkopiering.
 8. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 9. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
 ## Status pr. 15-12-2026
-- ✅ **App v42** (https://ctsdk.github.io/cts-app/, iPhone/iPad/computer) + **maskinrum 2.8.1** – se lego.md / teknik.md.
+- ✅ **App v43** (https://ctsdk.github.io/cts-app/, iPhone/iPad/computer) + **maskinrum 2.8.1** (2.9.0 klar til indkopiering) – se lego.md / teknik.md.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B197, næste **B198**; 2025 næste B029. Se okonomi.md.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 79 nye sæt, 64 med fotos.
