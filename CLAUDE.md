@@ -58,7 +58,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 16-12-2026) – detaljer står i områdets note
-1. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag (næste **B198**).
+1. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag (næste **B199**).
    Åbne spørgsmål til Thomas (BR-mærker/30724), cashback, point → `nyt-lego-koeb.md`.
 2. **Bilag løbende:** Thomas videresender til CTS-Gmail (eller Drive `CTS/Indbakke til Claude`) → Claude laver Bilagsplan → Thomas kører Udfør bilagsplan og trykker OK
    → først derefter tjekker Claude. Alle 2026-bilag i `2026/Bilag 2026`. Gmail-etiketter: se okonomi.md.
@@ -72,7 +72,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 
 ## Status pr. 16-12-2026
 - ✅ **App v43** (https://ctsdk.github.io/cts-app/, iPhone/iPad/computer) + **maskinrum 2.9.0** – se lego.md / teknik.md.
-- ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B197, næste **B198**; 2025 næste B029. Se okonomi.md.
+- ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B198, næste **B199**; 2025 næste B029. Se okonomi.md.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 79 nye sæt, 64 med fotos.
 - ✅ Netværk: Rebrickable, Brickset (sider + API-nøgle i `BRICKSET_API_KEY`), Toyspace, Legekæden. Blokeret: se teknik.md.
