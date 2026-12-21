@@ -45,6 +45,9 @@ Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterp
   8083 Rebel Trooper Battle Pack `1l3Ax_u-7zKInmzRMo0rMzNrqayLEoOzUoP3PAyCTTuQ` (57+4) · 8084 Snowtrooper Battle Pack `1etE5D6qNNRunbHl5JI4HLoll9vEpEOqULn1ZcOJG1kY` (58+4) ·
   9489 Endor Rebel Trooper & Imperial Trooper Battle Pack `1HomOqmD8PALqWiiqCHg2nMk5uYfqW97ZconOaaK1FwY` (61+4).
   Billeder: 502 af 505 dele (også mærkatark) + alle 29 figurer. Uden billede: 4623u, 44301u, 48729u ("Undetermined Type").
+- **10262 James Bond Aston Martin DB5 (køb 261221, 21-12):** `1e5Ni2aM6-0aTNnPvx4tI9AMDlmDTuEYIk4RXFHGfOJU` (312 dele/1.295 stk., ingen minifigurer;
+  tjekket mod BrickLink). Billeder: alle 312 i kolonne F (177 fundet af Claude 21-12, alle i rigtig farve; mærkatarket = Rebrickables foto af 38827;
+  92280 sort/hvid = ldraw-tegning). Bemærk: lysegrå 4623b (række 170, sat før 21-12) peger på et foto af 4623a.
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
   + testside https://claude.ai/artifact/2fqHt1ppFSatTcd8XpMwKy (rød). Ikke testet mod arket af Thomas. Når testen er færdig, slettes testarket og testsiden.
 
