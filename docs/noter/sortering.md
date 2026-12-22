@@ -10,6 +10,7 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
   Lære: en figur, der mangler dele, lægges i en pose (fx Diverse) med note om hvad der mangler – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
 - **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
+- Køb **261221** (10262 James Bond Aston Martin DB5): ren liste klar 21-12 med billeder til alle 312 dele (se "Lister der findes"). Ikke startet i appen endnu.
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
 - Idé (05-12, ikke aftalt – spørg Thomas): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked.

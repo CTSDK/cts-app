@@ -57,7 +57,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 16-12-2026) – detaljer står i områdets note
+## Næste (pr. 22-12-2026) – detaljer står i områdets note
 1. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag (næste **B199**).
    Åbne spørgsmål til Thomas (BR-mærker/30724), cashback, point → `nyt-lego-koeb.md`.
 2. **Bilag løbende:** Thomas videresender til CTS-Gmail (eller Drive `CTS/Indbakke til Claude`) → Claude laver Bilagsplan → Thomas kører Udfør bilagsplan og trykker OK
@@ -65,12 +65,12 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 3. **Salg:** Claude registrerer eBay-salg selv (vis først, vent på ja) – se okonomi.md → "Salg registreres af Claude".
 4. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
 5. **CTS Web:** fotos af de sidste 15 nye sæt (Thomas tager dem i appen). Start-rutinen tjek-nyt hver gang.
-6. **App:** v43 "Pak i poser" ✅ testet hele vejen hos Thomas (7965 overført 16-12; næste skridt for 7965: Thomas vælger – `sortering.md`). v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. "Sortér dele": første rigtige "Færdig – overfør" mangler (`sortering.md`).
+6. **App:** v43 "Pak i poser" ✅ testet hele vejen hos Thomas (7965 overført 16-12; næste skridt for 7965: Thomas vælger – `sortering.md`). v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. "Sortér dele": første rigtige "Færdig – overfør" mangler; 10262 (køb 261221) har ren liste med alle billeder (`sortering.md`).
 7. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen; Playmobil-koden fjernes ved næste kodeindkopiering.
 8. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 9. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
-## Status pr. 16-12-2026
+## Status pr. 22-12-2026
 - ✅ **App v43** (https://ctsdk.github.io/cts-app/, iPhone/iPad/computer) + **maskinrum 2.9.0** – se lego.md / teknik.md.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B198, næste **B199**; 2025 næste B029. Se okonomi.md.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
