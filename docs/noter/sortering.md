@@ -9,8 +9,8 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
   Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
   Lære: en figur, der mangler dele, lægges i en pose (fx Diverse) med note om hvad der mangler – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
-- **Posetal fra manualen (v44 + maskinrum 2.10.0) – bygget og testet i testtilstand 23-12, IKKE lagt ud og ikke prøvet hos Thomas.** Ligger på grenen
-  `claude/cool-curie-vv1p30`. Næste: Thomas siger "læg det ud" → main → kodetrin for maskinrummet → 10262 pakkes som **løse dele** (pose 1 først).
+- **Posetal fra manualen (v44 + maskinrum 2.10.0) – lagt ud 23-12 (Thomas: "læg det ud"), ikke prøvet hos Thomas endnu.**
+  Næste: Thomas kopierer maskinrummet ind (kodetrin i teknik.md) → 10262 pakkes som **løse dele** (pose 1 først).
 - **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
 - Køb **261221** (10262 James Bond Aston Martin DB5): ren liste klar 21-12 med billeder til alle 312 dele (se "Lister der findes"). Ikke startet i appen endnu.
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
