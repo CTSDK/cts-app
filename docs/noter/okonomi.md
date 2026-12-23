@@ -1,6 +1,6 @@
 # Område: Økonomi (overordnet for hele CTS)
 
-Status pr. 21-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.8.0). Bilag til **B198** (næste B199). Varekøb af nye sæt (konto 2020) fra 27-11.
+Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.8.0). Bilag til **B198** (næste B199). Varekøb af nye sæt (konto 2020) fra 27-11.
 
 ## Sådan er det nu
 - **CTS Økonomi** (id `1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`, mappe `CTS/Økonomi`): Overblik, Bilag, Udgifter 2025/2026, Skat 2025/2026,
@@ -66,6 +66,13 @@ Status pr. 21-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.8.0
 - Claude registrerer eBay-salg direkte i Salg 2026 ud fra eBay-ordre + CoolRunner-mail – samme kolonner som appen: A dato, B SKU, C by+land, D eBay,
   F fragt ud kr, G gebyr €, H sæt €, I fragt ind €, O ordrenr.; rækker indsættes øverst fra række 4. **Vis først, vent på ja.** Bilag som sædvanligt.
 - 15-12: 6509 (14-12, Laigueglia) og 6633 (20-11, Karlsruhe) registreret, bilag B192–B195.
+
+## Omsætning og lagerværdi (sådan slås det op – tal skrives ikke her, repoet er offentligt)
+- **Omsætning:** økonomi-arket Overblik / Skat <år> (= Salg <år> kolonne K). Regnet efter 23-12: 2026 passer med salgslinjerne.
+  Thomas bekræftede 23-12, at alle salg er med (seneste: 6633 og 6509). Månedstal findes ikke i arket – regnes ud fra Salg.
+- **Lagerværdi (groft, 23-12):** brugt = Indkøb-rækker, hvor N ikke er "Solgt" (tom = ikke klar endnu): F købspris, E værdi € × 7,46.
+  Nyt = "Nyt LEGO køb" N1 (købspris) og "Nyt LEGO lager" I × L (mangler L: M × 7,46). Vises ikke samlet i arket.
+  Forbehold: 11 usolgte brugte sæt uden værdi, kilden til brugtpriserne mangler på de fleste, egen samling (250000) har købspris 0, 40809 ×3 mangler beløb.
 
 ## Åbne punkter (Thomas tjekker)
 - ✅ Afklaret 08-11: Feucht 6083 = 260217-6083-1 (eneste i Indkøb; "-1" er sætnummerets version, ikke a/b). 6846/6881 = 260906 (solgt før de blev gjort klar –
