@@ -10,7 +10,7 @@
   `Beskaer` valg.ramme / valg.serie. "Ikke sendt" = status `kladde` i udbakken (sendes aldrig af sig selv).
 
 ## Maskinrum (Google Apps Script)
-- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (hos Thomas: **2.10.0** ✅ indkopieret 23-12; 2.11.0 bygget, ikke lagt ud).
+- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (hos Thomas: **2.10.0** ✅ indkopieret 23-12; 2.11.0 lagt ud 23-12, ikke indkopieret endnu).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin for Thomas (altid sådan):** (1) åbn linket fra Claude med det fulde commit-nummer (`raw.githubusercontent.com/CTSDK/cts-app/<commit>/apps-script/Code.gs` – `main`-linket kan vise den gamle version i 5 min; Claude tjekker versionen først og giver først trinene EFTER udlægning), (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,

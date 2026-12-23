@@ -10,7 +10,7 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
   Lære: en figur, der mangler dele, lægges i en pose (fx Diverse) med note om hvad der mangler – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
 - **Posetal fra manualen (v44 + maskinrum 2.10.0) – lagt ud, kopieret ind og prøvet af Thomas 23-12 ("det virker"; testdelene taget ud igen).** Næste: 10262 pakkes som **løse dele** (pose 1 først).
-- **Mange poser / poser der åbnes sammen (v45 + 2.11.0): bygget og testet i test-tilstand 23-12, IKKE lagt ud.** Venter på Thomas' "læg det ud" → derefter kodeindkopiering.
+- **Mange poser / poser der åbnes sammen (v45 + 2.11.0): testet i test-tilstand og lagt ud 23-12, ikke prøvet hos Thomas endnu.** Næste: Thomas kopierer maskinrum 2.11.0 ind.
   **10316 må ikke startes i appen før det** (2.10.0 læser kun kolonner med ét posenummer og kopierer planen kun én gang).
 - **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
 - Køb **261221** (to sæt: 10262 og 10316; 10316 skrevet ind 23-12 med fast købspris, mangler bilag, værdi €, æske og vejledning): 10262's rene liste klar 21-12 med billeder til alle 312 dele (se "Lister der findes"). Ikke startet i appen endnu.
