@@ -66,10 +66,6 @@ for (const [ind, ud] of [['2026-11-08', '261108'], ['261108', '261108'], ['8-11-
   assert.strictEqual(R.retroDato(ind), ud); assert.strictEqual(ctx.retroDato_(ind), ud);
 }
 assert.ok(/^\d+\.\d+\.\d+$/.test(ctx.VERSION), 'VERSION x.y.z');
-// --- Playmobil: "sæt · side" og fotonavn (Code.gs) – fotonavn skal være det samme som appen bruger (PM- + Retro.rens) ---
-assert.deepStrictEqual(Object.assign({}, ctx.pmSaetNavn_('5142 · s.22')), { saet: '5142', side: 's.22' });
-assert.deepStrictEqual(Object.assign({}, ctx.pmSaetNavn_('Div')), { saet: 'Div', side: '' });
-for (const n of ['Div', '5142', 'Løsdele æøå']) assert.strictEqual(ctx.pmFotoNavn_(n), 'PM-' + R.rens(n));
 // --- Lego-sortering: noter-tekst og fotonavn (Code.gs) ---
 const nt = ctx.lgNoteTekst_([
   { nr: '3004', del: 'Black Brick 1 x 2', skal: 10, fundet: 9, note: '' },

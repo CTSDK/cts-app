@@ -49,6 +49,7 @@ const PROFIL = { iphone: { ...devices['iPhone 13'] }, ipad: { ...devices['iPad (
   assert.strictEqual(await pose('6').getAttribute('aria-pressed'), 'true', 'starter i sidste pose');
   assert.strictEqual(await page.locator('#lg-liste .pm-del').count(), 4);
   assert.ok(await page.isHidden('#lg-alle'));
+  assert.ok(await page.isHidden('#lgp-faner'), 'sæt uden posetal: ingen Hovedliste-fane (som v43)');
   assert.strictEqual(await page.locator('#lg-liste .pm-chk').count(), 0, 'ingen ✓-knapper i pose-tilstand');
 
   // Pose 6: 3 plader med +
@@ -86,7 +87,7 @@ const PROFIL = { iphone: { ...devices['iPhone 13'] }, ipad: { ...devices['iPad (
   await raekke(DISK).locator('button[aria-label="En mere i posen"]').click();
   await tomUdbakke();
   m = await mock();
-  assert.deepStrictEqual(m.lg.ops['261216-7965'], { antal: 6, diverse: true });
+  assert.deepStrictEqual(m.lg.ops['261216-7965'], { antal: 6, diverse: true, loes: false });
   assert.strictEqual(m.lg.dele.find(d => d.nr === '2723').fundet, 4);
   // Vis pose 5
   await pose('5').click();

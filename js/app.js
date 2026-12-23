@@ -500,7 +500,7 @@
       : ls && !ls.harListe ? 'Ingen sorteringsliste for ' + s.setnr + ' endnu' : ls ? 'Ikke startet' : '';
     $('k3-sorter').hidden = !!ops && !s.sorteret;
     $('k3-poser-info').textContent = ops ? ops.antal + ' poser' + (ops.diverse ? ' + diverse' : '') + ' · ' + fordelt + ' af ' + dele.length + ' dele lagt i poser' + (s.sorteret ? ' · overført ✓' : '')
-      : 'Skil sættet ad baglæns i nummererede poser';
+      : lk.plan.some(function (x) { return x.sku === s.sku; }) ? 'Læg delene i nummererede poser efter manualen' : 'Skil sættet ad baglæns i nummererede poser';
   }
   $('k3-sorter').addEventListener('click', async function () {
     if (!findSaet(k3.sku)) return;
@@ -1514,12 +1514,16 @@
   var KAMERA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
   // Regler (+ sætter ikke ✓, grøn kant ved fuldt antal, ✓ = færdig, markør tilbage i søgefeltet).
   // Første gang et sæt åbnes, kopierer maskinrummet sættets rene liste ind i købets sorteringsark (kræver net).
-  var lgv = { dato: null, sku: null, filter: 'alle', pend: {}, timere: {}, redigerer: false, starter: false, vilPoser: false, pose: '', ppend: {}, ptimere: {}, retOps: false };
+  var lgv = { dato: null, sku: null, filter: 'alle', pend: {}, timere: {}, redigerer: false, starter: false, vilPoser: false, pose: '', ppend: {}, ptimere: {}, retOps: false, hoved: false, maade: '' };
   function lgNoegle(d) { return d.sku + '|' + d.nr + '|' + d.del; }
   function lgSamme(a, b) { return a.sku === b.sku && a.nr === b.nr && a.del === b.del; }
   // v43: Pak i poser – opsætning (antal poser, diverse) for det valgte sæt, og om skærmen er i pose-tilstand
   function lgOps() { return lgv.dato ? Data.lgKoeb(lgv.dato).opsaet[lgv.sku] || null : null; }
   function lgErPoser() { return !!(lgv.vilPoser || lgOps()); }
+  // v44: plan = antal pr. pose efter manualen (kun sæt, hvis rene liste har fanen "Poser"). Uden plan virker alt som i v43.
+  function lgPlan() { return lgv.dato ? Data.lgKoeb(lgv.dato).plan.filter(function (x) { return x.sku === lgv.sku; }) : []; }
+  function lgPlanTal(plan, d, pose) { var n = 0; plan.forEach(function (x) { if (x.pose === pose && lgSamme(x, d)) n += x.antal; }); return n; }
+  function lgHer(d, pose) { var n = 0; (d.poser || []).forEach(function (x) { if (x.pose === pose) n += x.antal; }); return n; }
   function lgPoserAlle() {
     var p = Data.lgKoeb(lgv.dato).poser.slice();
     Object.keys(lgv.ppend).forEach(function (k) {
@@ -1578,7 +1582,7 @@
 
   async function aabnLg(dato, sku, poser) {
     lgv.dato = String(dato); lgv.sku = sku; lgv.redigerer = false; lgv.farve = ''; $('lg-q').value = '';
-    lgv.vilPoser = !!poser; lgv.pose = ''; lgv.retOps = false;
+    lgv.vilPoser = !!poser; lgv.pose = ''; lgv.retOps = false; lgv.hoved = false; lgv.maade = '';
     gaa('lgs');
     lgBesked('');
     lgTegn();
@@ -1598,11 +1602,22 @@
   // v29: tydelig tilbage-knap over søgefeltet og nederst under listen
   document.querySelectorAll('[data-lgtilbage]').forEach(function (b) { b.addEventListener('click', lgTilbage); });
   function lgOpdater() { if (!lgv.redigerer) lgTegn(); else lgTegnStatus(); }
+  // Vises delen under den valgte pose? (mærkatarket vises under Diverse – eller under alle poser, hvis der ingen Diverse er)
+  function lgIPose(d, plan) {
+    if (lgPlanTal(plan, d, lgv.pose) || lgHer(d, lgv.pose)) return true;
+    return lgErMaerkat(d) && (lgv.pose === 'Diverse' || !plan.some(function (x) { return x.pose === 'Diverse'; }));
+  }
   function lgFiltrer(dele) {
-    var q = soegNorm($('lg-q').value);
+    var q = soegNorm($('lg-q').value), plan = lgOps() ? lgPlan() : [], iPose = plan.length && !lgv.hoved;
     return dele.filter(function (d) {
-      if (lgv.filter === 'mangler' && d.ok) return false;
-      if (lgv.filter === 'afkrydset' && !d.ok) return false;
+      var ok = d.ok;
+      if (iPose) {
+        // Kun delene til den valgte pose (+ det, der allerede ligger i den). Søgning finder også dele til andre poser.
+        if (!q && !lgIPose(d, plan)) return false;
+        ok = lgErMaerkat(d) ? d.ok : lgHer(d, lgv.pose) >= lgPlanTal(plan, d, lgv.pose);
+      }
+      if (lgv.filter === 'mangler' && ok) return false;
+      if (lgv.filter === 'afkrydset' && !ok) return false;
       if (lgv.farve && lgFarve(d) !== lgv.farve) return false;
       return !q || soegNorm(d.nr + d.del + d.note).indexOf(q) >= 0;
     });
@@ -1612,13 +1627,17 @@
     $('lg-info').textContent = 'Køb ' + lgv.dato + ' · ' + lgv.sku + (saet.navn ? ' ' + saet.navn : '') + (saet.sorteret ? ' · sorteret ✓' : '') + (Data.status().lgFejl ? ' · ' + Data.status().lgFejl : '');
     var ok = dele.filter(function (d) { return d.ok; }).length, q = soegNorm($('lg-q').value), ops = lgOps(), pm = lgErPoser();
     var iPose = 0; if (ops && lgv.pose) lgPoserAlle().forEach(function (x) { if (x.pose === lgv.pose) iPose += x.antal; });
-    $('lg-status').textContent = !dele.length || (pm && !ops) ? '' : pm
+    var plan = ops ? lgPlan() : [], slags = 0;
+    if (plan.length && !lgv.hoved) dele.forEach(function (d) { if (lgPlanTal(plan, d, lgv.pose)) slags++; });
+    $('lg-status').textContent = !dele.length || (pm && !ops) ? '' : plan.length
+      ? (lgv.hoved ? ok + ' af ' + dele.length + ' slags dele talt færdig' : lgPoseNavn(lgv.pose) + ': ' + slags + ' slags dele' + (q ? '' : ' · kun delene til denne pose vises')) + (q ? ' · ' + lgFiltrer(dele).length + ' træf i hele sættet' : '')
+      : pm
       ? ok + ' af ' + dele.length + ' dele lagt i poser · ' + lgPoseNavn(lgv.pose) + ': ' + iPose + ' stk.' + (q ? ' · ' + lgFiltrer(dele).length + ' træf' : '')
       : ok + ' af ' + dele.length + ' afkrydset' + (q ? ' · ' + lgFiltrer(dele).length + ' træf' : '');
     var venter = Object.keys(lgv.pend).length || Object.keys(lgv.ppend).length || Data.poster().some(function (p) { return /^lg(Gem|GemAlle|Pose|PoseOpsaet)$/.test(p.type) && p.data.sku === lgv.sku && p.status !== 'fejl'; });
     document.querySelectorAll('[data-lgtilbage]').forEach(function (b) { b.textContent = '← Tilbage til klargøring – ' + lgv.sku; });
     $('lg-titel').textContent = pm ? 'Pak i poser' : 'Sortér dele';
-    $('lg-filter-ok').textContent = pm ? 'Lagt i poser' : 'Afkrydset';
+    $('lg-filter-ok').textContent = plan.length && lgv.hoved ? 'Talt færdig' : pm ? (plan.length ? 'Lagt i posen' : 'Lagt i poser') : 'Afkrydset';
     var rest = dele.length - ok;
     $('lg-alle').hidden = pm || !(dele.length && rest > 0);
     $('lg-alle').textContent = 'Alt i orden – kryds resten af (' + rest + ')';
@@ -1633,19 +1652,37 @@
     var visOps = vis && (!ops || lgv.retOps);
     $('lgp-opsaet').hidden = !visOps; $('lgp-vaelg').hidden = !vis || visOps;
     $('lgp-annuller').hidden = !ops;
-    $('lgp-start').textContent = ops ? 'Gem antal poser' : 'Start pakning';
+    var plan = vis ? lgPlan() : [], mp = plan.length > 0, pAntal = 0;
+    plan.forEach(function (x) { if (x.pose !== 'Diverse') pAntal = Math.max(pAntal, Number(x.pose) || 0); });
+    $('lgp-start').textContent = !ops ? 'Start pakning' : mp ? 'Gem' : 'Gem antal poser';
+    $('lgp-spm').textContent = mp ? 'Sættet har ' + pAntal + ' poser (talt op efter manualen). Er det løse dele eller bygget?' : 'Hvor mange poser har sættet?';
+    $('lgp-maade').hidden = !mp; $('lgp-antalrk').hidden = mp; $('lgp-opsaet-hjaelp').hidden = mp;
+    document.querySelectorAll('[data-lgpmaade]').forEach(function (b) { var til = b.getAttribute('data-lgpmaade') === lgv.maade; b.classList.toggle('til', til); b.setAttribute('aria-pressed', til ? 'true' : 'false'); });
+    $('lgp-ret').textContent = mp ? 'Løse dele / bygget' : 'Ret antal poser';
+    $('lgp-faner').hidden = !mp || visOps; $('lgp-hoved').hidden = !mp || visOps || !lgv.hoved;
+    document.querySelectorAll('[data-lgpvis]').forEach(function (b) { var til = (b.getAttribute('data-lgpvis') === 'hoved') === lgv.hoved; b.classList.toggle('til', til); b.setAttribute('aria-pressed', til ? 'true' : 'false'); });
     if (!vis || visOps || !ops) return;
     var navne = []; for (var i = ops.antal; i >= 1; i--) navne.push(String(i));
+    if (mp && ops.loes) navne.reverse();
     if (ops.diverse) navne.push('Diverse');
     if (navne.indexOf(lgv.pose) < 0) lgv.pose = navne[0];
     var stk = {}; lgPoserAlle().forEach(function (x) { stk[x.pose] = (stk[x.pose] || 0) + x.antal; });
+    // v44: "8 af 296" pr. pose, og ✓ når posen passer præcist med manualen
+    var skal = {}, passer = {};
+    if (mp) navne.forEach(function (n) {
+      skal[n] = 0; passer[n] = true;
+      dele.forEach(function (d) { var s = lgPlanTal(plan, d, n); skal[n] += s; if (lgHer(d, n) !== s) passer[n] = false; });
+      if (!skal[n]) passer[n] = false;
+    });
+    if (mp && lgv.hoved) lgTegnHoved(dele, navne, stk, skal, passer);
+    $('lgp-vaelg').hidden = mp && lgv.hoved;
     var c = $('lgp-bar'); c.innerHTML = '';
     navne.forEach(function (n) {
       var b = document.createElement('button'); b.type = 'button';
-      b.innerHTML = esc(n === 'Diverse' ? 'Div.' : n) + '<small>' + (stk[n] || 0) + ' stk.</small>';
-      b.className = n === lgv.pose ? 'til' : '';
+      b.innerHTML = esc(n === 'Diverse' ? 'Div.' : n) + '<small>' + (stk[n] || 0) + (mp ? ' af ' + skal[n] + (passer[n] ? ' ✓' : '') : ' stk.') + '</small>';
+      b.className = (n === lgv.pose ? 'til' : '') + (mp && passer[n] ? ' faerdig' : '');
       b.setAttribute('aria-pressed', n === lgv.pose ? 'true' : 'false');
-      b.setAttribute('aria-label', lgPoseNavn(n) + ', ' + (stk[n] || 0) + ' stk.');
+      b.setAttribute('aria-label', lgPoseNavn(n) + ', ' + (stk[n] || 0) + (mp ? ' af ' + skal[n] : '') + ' stk.');
       b.addEventListener('click', function () { lgv.pose = n; lgTegn(); });
       c.appendChild(b);
     });
@@ -1660,6 +1697,39 @@
     }
     $('lgp-vis').textContent = 'Vis indholdet af ' + lgPoseNavn(lgv.pose).toLowerCase();
   }
+  // v44: Hovedlisten – hele sættet, tæller af sig selv med (summen af poserne)
+  function lgTegnHoved(dele, navne, stk, skal, passer) {
+    var ialt = 0, talt = 0, udenTal = 0, udenSkal = 0;
+    dele.forEach(function (d) {
+      ialt += d.skal; talt += d.fundet || 0;
+      if (lgErMaerkat(d)) { udenSkal += d.skal; udenTal += lgHer(d, 'Monteret'); }
+    });
+    var el = $('lgp-hoved');
+    el.innerHTML = '<b></b><div class="lgp-streg"><i></i></div><div class="lille"></div>';
+    el.querySelector('b').textContent = 'Hele sættet: ' + talt.toLocaleString('da-DK') + ' af ' + ialt.toLocaleString('da-DK') + ' dele talt';
+    el.querySelector('i').style.width = (ialt ? Math.min(100, talt / ialt * 100) : 0) + '%';
+    var t = navne.map(function (n) { return lgPoseNavn(n) + ': ' + (stk[n] || 0) + ' af ' + skal[n] + (passer[n] ? ' ✓' : ''); });
+    if (udenSkal) t.push('Mærkater: ' + udenTal + ' af ' + udenSkal + (udenTal === udenSkal ? ' ✓' : ''));
+    el.querySelector('.lille').innerHTML = t.map(function (x) { return '<div>' + esc(x) + '</div>'; }).join('');
+  }
+  function lgHovedEl(d, q, oenskes, plan, ops) {
+    var el = document.createElement('div'), t = [], navne = [];
+    el.className = 'pm-del' + (d.ok ? ' done' : '') + (q ? ' soeg' : '');
+    el.innerHTML = '<div class="info lg-info"><button type="button" class="lg-bill" aria-label="Vis stort billede"><img alt="" loading="lazy"></button><div><div class="nr"></div><div class="navn"></div><div class="lgp-fordeling"></div><div class="meta"></div></div></div><div class="lgp-maal"></div>';
+    el.querySelector('.nr').innerHTML = esc(d.nr) + (d.type === 'Minifigur' ? '<span class="type">Minifigur</span>' : '');
+    el.querySelector('.navn').textContent = d.del;
+    lgBillede(el, d, oenskes);
+    for (var i = 1; i <= ops.antal; i++) navne.push(String(i));
+    navne.push('Diverse');
+    navne.forEach(function (n) { var s = lgPlanTal(plan, d, n), h = lgHer(d, n); if (s || h) t.push(lgPoseNavn(n) + ': ' + h + ' af ' + s); });
+    if (lgErMaerkat(d)) t.push(lgHer(d, 'Monteret') ? 'Monteret – sidder på klodserne' : 'Trykkes "Monteret" under ' + (ops.diverse ? 'Diverse-posen' : 'poserne'));
+    el.querySelector('.lgp-fordeling').textContent = t.join(' · ');
+    el.querySelector('.meta').textContent = d.note ? 'Note: ' + d.note : '';
+    var m = el.querySelector('.lgp-maal');
+    m.innerHTML = (d.fundet || 0) + ' af ' + d.skal + (d.ok ? ' ✓' : '') + '<small>i alt</small>';
+    m.classList.toggle('ok', !!d.ok);
+    return el;
+  }
   function lgTegnSaet() {
     var lk = Data.lgKoeb(lgv.dato), c = $('lg-saet'); c.innerHTML = '';
     var vis = lk.saet.filter(function (x) { return x.startet || x.sku === lgv.sku; });
@@ -1671,7 +1741,7 @@
       b.setAttribute('aria-pressed', x.sku === lgv.sku ? 'true' : 'false');
       b.addEventListener('click', async function () {
         if (x.sku === lgv.sku) return;
-        lgSendAlt(); lgv.sku = x.sku; lgv.farve = ''; lgv.vilPoser = false; lgv.pose = ''; lgv.retOps = false; $('lg-q').value = ''; lgBesked(''); lgTegn(); window.scrollTo(0, 0);
+        lgSendAlt(); lgv.sku = x.sku; lgv.farve = ''; lgv.vilPoser = false; lgv.pose = ''; lgv.retOps = false; lgv.hoved = false; lgv.maade = ''; $('lg-q').value = ''; lgBesked(''); lgTegn(); window.scrollTo(0, 0);
         await lgSikrStartet();
       });
       c.appendChild(b);
@@ -1720,16 +1790,22 @@
     lgTegnSaet();
     lgTegnPoser(lgDele());
     lgTegnStatus();
-    lgTegnFarver(lgDele());
-    var alle = lgDele(), liste = lgFiltrer(alle), q = soegNorm($('lg-q').value), c = $('lg-liste'), pm = lgErPoser();
+    var alle = lgDele(), fp = lgOps() && !lgv.hoved ? lgPlan() : [];
+    lgTegnFarver(fp.length && !soegNorm($('lg-q').value) ? alle.filter(function (d) { return lgIPose(d, fp); }) : alle);
+    var liste = lgFiltrer(alle), q = soegNorm($('lg-q').value), c = $('lg-liste'), pm = lgErPoser();
     c.innerHTML = '';
     if (pm && (!lgOps() || lgv.retOps)) return;
     if (!liste.length) { c.innerHTML = alle.length ? '<p class="hjaelp">Ingen dele passer.</p>' : ''; return; }
     var oenskes = [];
     // Pak i poser: dele der er helt fordelt flyttes nederst (rækkefølgen ellers som listen)
-    if (pm) liste = liste.filter(function (d) { return !d.ok; }).concat(liste.filter(function (d) { return d.ok; }));
+    var plan = pm ? lgPlan() : [], mp = plan.length > 0, ops = lgOps();
+    function faerdig(d) { return mp && !lgv.hoved && !lgErMaerkat(d) ? lgHer(d, lgv.pose) >= lgPlanTal(plan, d, lgv.pose) : d.ok; }
+    if (pm) liste = liste.filter(function (d) { return !faerdig(d); }).concat(liste.filter(faerdig));
+    // Søgning: dele til den valgte pose først
+    if (mp && !lgv.hoved && q) liste = liste.filter(function (d) { return lgPlanTal(plan, d, lgv.pose); }).concat(liste.filter(function (d) { return !lgPlanTal(plan, d, lgv.pose); }));
     liste.forEach(function (d) {
-      if (pm) { c.appendChild(lgPoseEl(d, q, oenskes)); return; }
+      if (mp && lgv.hoved) { c.appendChild(lgHovedEl(d, q, oenskes, plan, ops)); return; }
+      if (pm) { c.appendChild(lgPoseEl(d, q, oenskes, plan, ops)); return; }
       var el = document.createElement('div'), mangler = d.fundet === null || d.fundet === undefined ? null : d.skal - d.fundet;
       el.className = 'pm-del' + (d.ok ? ' done' : '') + (q ? ' soeg' : '');
       el.innerHTML = '<div class="info lg-info"><button type="button" class="lg-bill" aria-label="Vis stort billede"><img alt="" loading="lazy"></button><div><div class="nr"></div><div class="navn"></div><div class="meta"></div></div></div>' +
@@ -1794,7 +1870,7 @@
     if (bu) { bi.addEventListener('error', function () { bk.classList.add('tom'); }); bi.src = bu; bk.addEventListener('click', function () { if (!bk.classList.contains('tom')) lgVisStort(bu, d.nr + ' · ' + d.del); }); }
     else bk.classList.add('tom');
   }
-  function lgPoseEl(d, q, oenskes) {
+  function lgPoseEl(d, q, oenskes, plan, ops) {
     var pose = lgv.pose, mine = d.poser || [], her = 0, sum = d.fundet || 0;
     mine.forEach(function (x) { if (x.pose === pose) her += x.antal; });
     var rest = d.skal - sum, maks = her + rest, mont = mine.some(function (x) { return x.pose === 'Monteret'; });
@@ -1809,21 +1885,40 @@
     lgBillede(el, d, oenskes);
     el.querySelector('.meta').innerHTML = 'skal være ' + d.skal + ' · lagt i poser ' + sum + (rest > 0 ? ' · <span class="miss">mangler ' + rest + '</span>' : ' ✓') + (d.gemmer || d.ventende ? ' · gemmer …' : '');
     el.querySelector('.lgp-fordeling').textContent = mine.map(function (x) { return lgPoseNavn(x.pose) + ': ' + x.antal; }).join(' · ');
+    // v44: med posetal fra manualen vises "3 af 5 i pose 4", og "Alle 5" lægger netop det antal i posen
+    var mp = plan.length > 0 && !lgErMaerkat(d), skalHer = mp ? lgPlanTal(plan, d, pose) : 0, fyld = mp ? Math.min(skalHer, maks) : maks;
+    if (mp) {
+      var over = her - skalHer, hvor = lgPoseNavn(pose).replace('Pose', 'pose').replace('Diverse-posen', 'Diverse');
+      el.className = 'pm-del' + (skalHer && her === skalHer ? ' done' : '') + (q ? ' soeg' : '');
+      el.querySelector('.meta').innerHTML = 'hele sættet: ' + sum + ' af ' + d.skal + (over > 0 ? ' · <span class="miss">' + over + ' for mange efter manualen</span>' : '') +
+        (over < 0 && !rest ? ' · <span class="miss">resten ligger i andre poser</span>' : '') + (d.gemmer || d.ventende ? ' · gemmer …' : '');
+      var navneP = []; for (var pi = 1; pi <= ops.antal; pi++) navneP.push(String(pi)); navneP.push('Diverse');
+      el.querySelector('.lgp-fordeling').textContent = 'Manualen: ' + navneP.filter(function (n) { return lgPlanTal(plan, d, n); }).map(function (n) { return lgPoseNavn(n).toLowerCase() + ': ' + lgPlanTal(plan, d, n); }).join(' · ');
+      var maal = document.createElement('div');
+      maal.className = 'lgp-maal' + (over > 0 ? ' over' : skalHer && her === skalHer ? ' ok' : '');
+      maal.innerHTML = her + ' af ' + skalHer + (skalHer && her === skalHer ? ' ✓' : '') + '<small>i ' + esc(hvor) + '</small>';
+      el.insertBefore(maal, el.children[1]);
+      el.querySelector('.lg-fuld').textContent = 'Alle ' + skalHer;
+    }
     var tal = el.querySelector('.pm-taeller input'), knp = el.querySelectorAll('.pm-taeller button');
     tal.value = her; tal.max = maks;
     el.querySelector('.lgp-i').textContent = 'i ' + lgPoseNavn(pose).replace('Pose', 'pose').replace('Diverse-posen', 'diverse');
     knp[0].disabled = her <= 0; knp[1].disabled = rest <= 0;
-    el.querySelector('.lg-fuld').disabled = rest <= 0;
+    el.querySelector('.lg-fuld').disabled = mp ? her >= fyld : rest <= 0;
+    if (mp) el.querySelector('.lgp-i').textContent = '';
     function saet(n, efter) {
       n = Math.max(0, Math.min(maks, Math.floor(Number(n)) || 0));
       if (n === her) return;
       lgPoseAendr(d, pose, n);
-      if (efter && n === maks && rest > 0 && n + (sum - her) === d.skal) { lgv.redigerer = false; lgEfterOk(); return; }
+      if (mp) {
+        if (n > skalHer && n > her) toast('Manualen siger ' + skalHer + ' i ' + lgPoseNavn(pose).toLowerCase() + ' – du har lagt ' + n + ' i.');
+        if (efter && n === skalHer && n > her) { lgv.redigerer = false; lgEfterOk(); return; }
+      } else if (efter && n === maks && rest > 0 && n + (sum - her) === d.skal) { lgv.redigerer = false; lgEfterOk(); return; }
       var y = window.scrollY; lgTegn(); window.scrollTo(0, y);
     }
     knp[0].addEventListener('click', function () { saet(her - 1); });
     knp[1].addEventListener('click', function () { saet(her + 1, true); });
-    el.querySelector('.lg-fuld').addEventListener('click', function () { saet(maks, true); });
+    el.querySelector('.lg-fuld').addEventListener('click', function () { saet(fyld, true); });
     tal.addEventListener('focus', function () { lgv.redigerer = true; });
     tal.addEventListener('change', function () {
       lgv.redigerer = false;
@@ -1867,7 +1962,12 @@
   }
   // Opsætning: antal poser (+ diverse). Første gang nulstilles en tidligere optælling af sættet (noter bevares).
   $('lgp-start').addEventListener('click', async function () {
-    var antal = Math.floor(Number($('lgp-antal').value)), div = $('lgp-div').checked, ops = lgOps();
+    var antal = Math.floor(Number($('lgp-antal').value)), div = $('lgp-div').checked, ops = lgOps(), plan = lgPlan(), loes = lgv.maade === 'loes';
+    if (plan.length) {
+      if (!lgv.maade) { toast('Vælg først: løse dele eller bygget.'); return; }
+      antal = ops ? ops.antal : 1; div = ops ? !!ops.diverse : false;
+      plan.forEach(function (x) { if (x.pose === 'Diverse') div = true; else antal = Math.max(antal, Number(x.pose) || 0); });
+    }
     if (!(antal >= 1 && antal <= 30)) { toast('Skriv et antal poser fra 1 til 30.'); return; }
     if (ops) {
       var brugt = lgPoserAlle().filter(function (x) { return x.antal > 0; });
@@ -1879,14 +1979,16 @@
       if (talt && !confirm(lgv.sku + ' er allerede delvist talt i "Sortér dele" (' + talt + ' dele).\n\nNår du starter pakning, nulstilles den optælling. Listen og dine noter bevares.')) return;
     }
     lgSendAlt();
-    await Data.tilfoej('lgPoseOpsaet', { dato: lgv.dato, sku: lgv.sku, antal: antal, diverse: div }, { sku: lgv.sku });
-    lgv.retOps = false; lgv.pose = String(antal);
+    await Data.tilfoej('lgPoseOpsaet', Object.assign({ dato: lgv.dato, sku: lgv.sku, antal: antal, diverse: div }, plan.length ? { loes: loes } : {}), { sku: lgv.sku });
+    lgv.retOps = false; lgv.pose = plan.length && loes ? '1' : String(antal);
     lgTegn(); window.scrollTo(0, 0);
   });
   $('lgp-ret').addEventListener('click', function () {
     var ops = lgOps(); if (!ops) return;
-    $('lgp-antal').value = ops.antal; $('lgp-div').checked = !!ops.diverse; lgv.retOps = true; lgTegn();
+    $('lgp-antal').value = ops.antal; $('lgp-div').checked = !!ops.diverse; lgv.maade = ops.loes ? 'loes' : 'bygget'; lgv.retOps = true; lgTegn();
   });
+  document.querySelectorAll('[data-lgpmaade]').forEach(function (b) { b.addEventListener('click', function () { lgv.maade = b.getAttribute('data-lgpmaade'); lgTegn(); }); });
+  document.querySelectorAll('[data-lgpvis]').forEach(function (b) { b.addEventListener('click', function () { lgv.hoved = b.getAttribute('data-lgpvis') === 'hoved'; lgTegn(); window.scrollTo(0, 0); }); });
   $('lgp-annuller').addEventListener('click', function () { lgv.retOps = false; lgTegn(); });
   // Vis indholdet af den valgte pose (fra telefonens kopi – virker uden net)
   $('lgp-vis').addEventListener('click', function () {

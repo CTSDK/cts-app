@@ -57,7 +57,8 @@
       '41711': ["Emma's Art School", 'Friends', '', '2022'],
       '41714': ['Andrea’s Theater School', 'Friends', '', '2022'],
       '6086': ["Black Knight's Castle", 'Castle', 'Black Knights', '1992'],
-      '7965': ['Millennium Falcon', 'Star Wars', '', '2011']
+      '7965': ['Millennium Falcon', 'Star Wars', '', '2011'],
+      '10262': ['James Bond Aston Martin DB5', 'Creator', 'Creator Expert', '2018']
     };
     var SALG = { '6086': { gns: 275, antal: 2, hoejeste: 300, laveste: 250 } }; // som testsalgene i testarket
     var NOEGLE = 'cts.mock';
@@ -369,7 +370,7 @@
         var ops = g.ops || {};
         saet.forEach(function (x) { x.poser = !!ops[x.sku]; });
         return { dato: dato, saet: saet, dele: dele, poser: (g.poser || []).filter(function (p) { return p.dato === dato; }).map(function (p) { var c = Object.assign({}, p); delete c.dato; return c; }),
-          opsaet: JSON.parse(JSON.stringify(ops)) };
+          opsaet: JSON.parse(JSON.stringify(ops)), plan: (g.plan || []).filter(function (p) { return dele.some(function (x) { return x.sku === p.sku; }); }) };
       },
       // ----- Pak i poser (samme regler som maskinrummet 2.9.0: lgPoseOpsaet_, lgPose_, lgPoseFaerdig_) -----
       lgPoseOpsaet: function (d) {
@@ -382,7 +383,8 @@
           if (p.pose === 'Diverse' && !diverse) throw srv('Diverse-posen har allerede dele – tøm den først.');
         });
         if (!g.ops[sku]) g.dele.forEach(function (x) { if (x.sku === sku) { var y = lgpSum(g, x); x.fundet = y.fundet; x.ok = y.ok; } });
-        g.ops[sku] = { antal: antal, diverse: diverse };
+        (g.plan || []).forEach(function (x) { if (x.sku !== sku) return; if (x.pose === 'Diverse') diverse = true; else antal = Math.max(antal, Number(x.pose) || 0); });
+        g.ops[sku] = { antal: antal, diverse: diverse, loes: typeof d.loes === 'boolean' ? d.loes : !!(g.ops[sku] || {}).loes };
         skriv(s); return H.lgHent({ dato: d.dato });
       },
       lgPose: function (d) {
@@ -438,6 +440,7 @@
         if (!liste) throw srv('Ingen sorteringsliste for ' + r.setnr + ' ' + r.navn + '. Kopiér listen fra BrickLink (List) og sæt den ind i samtalen med Claude.');
         if (!g.dele.some(function (x) { return x.sku === r.sku; })) {
           liste.forEach(function (l) { g.raekke++; g.dele.push({ r: g.raekke, dato: r.dato, sku: r.sku, nr: l[0], del: l[1], skal: l[2], fundet: null, ok: false, type: l[3], note: '' }); });
+          g.plan = (g.plan || []).concat((PLANER[String(r.setnr).replace(/-1$/, '')] || []).map(function (p) { return { sku: r.sku, nr: p[0], del: p[1], pose: p[2], antal: p[3] }; }));
         }
         skriv(s); return H.lgHent({ dato: r.dato });
       },
@@ -532,7 +535,14 @@
       ['4491a', 'Black Horse Saddle with Clip', 1, 'Del'], ['cas108', 'Crusader Axe - Blue Legs with Black Hips', 2, 'Minifigur']],
       // Udsnit af 7965 (Pak i poser – med mærkatark)
       '7965': [['7965stk01', 'Sticker Sheet for Set 7965 - (95690/4622110)', 1, 'Del'], ['3023', 'Black Plate 1 x 2', 60, 'Del'], ['2723', 'Black Technic, Disk 3 x 3', 6, 'Del'],
-        ['sw0011a', 'Chewbacca - Reddish Brown', 1, 'Minifigur']] };
+        ['sw0011a', 'Chewbacca - Reddish Brown', 1, 'Minifigur']],
+      // Udsnit af 10262 (Pak i poser med posetal fra manualen)
+      '10262': [['10262stk01', 'Sticker Sheet for Set 10262 - (38827/6227644)', 1, 'Del'], ['3023', 'Black Plate 1 x 2', 26, 'Del'], ['2780', 'Black Technic, Pin with Short Friction Ridges', 31, 'Del'],
+        ['15413', 'Black Tire 49.5 x 20', 4, 'Del'], ['2637', 'Red Technic, Link 1 x 16', 1, 'Del'], ['96874', 'Orange Brick and Axle Separator', 1, 'Del']] };
+    // Test-data: fanen "Poser" i den rene liste – [Item No, Beskrivelse, Pose, Antal]
+    var PLANER = { '10262': [['3023', 'Black Plate 1 x 2', '1', 6], ['3023', 'Black Plate 1 x 2', '2', 13], ['3023', 'Black Plate 1 x 2', '3', 2], ['3023', 'Black Plate 1 x 2', '4', 5],
+      ['2780', 'Black Technic, Pin with Short Friction Ridges', '1', 27], ['2780', 'Black Technic, Pin with Short Friction Ridges', '2', 3], ['2780', 'Black Technic, Pin with Short Friction Ridges', '4', 1],
+      ['15413', 'Black Tire 49.5 x 20', '4', 4], ['2637', 'Red Technic, Link 1 x 16', '1', 1], ['96874', 'Orange Brick and Axle Separator', 'Diverse', 1]] };
     function lgL(s) { s.lg = s.lg || { raekke: 1, dele: [], fotos: {} }; return s.lg; }
     var PAKKES = 'Sættet pakkes i poser – brug "Pak i poser".';
     function lgpSamme(a, b) { return a.sku === b.sku && a.nr === b.nr && a.del === b.del; }

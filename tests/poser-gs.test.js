@@ -1,4 +1,4 @@
-// Maskinrum 2.9.0 "Pak i poser": kører lgPoseOpsaet_, lgPose_, lgPoseFaerdig_ m.fl. fra Code.gs mod et opdigtet sorteringsark.
+// Maskinrum 2.10.0 "Pak i poser": kører lgPoseOpsaet_, lgPose_, lgPoseFaerdig_ m.fl. fra Code.gs mod et opdigtet sorteringsark.
 // Kør: node tests/poser-gs.test.js
 const assert = require('assert');
 const src = require('fs').readFileSync(require('path').join(__dirname, '../apps-script/Code.gs'), 'utf8');
@@ -20,6 +20,7 @@ function lavFane(navn, rows) {
     };
     return rg;
   };
+  sh.getLastColumn = () => Math.max(0, ...sh.rows.map(r => r.length));
   sh.deleteRow = r => { sh.rows.splice(r - 1, 1); };
   sh.setFrozenRows = n => { sh.frys = n; };
   return sh;
@@ -32,16 +33,18 @@ function lavSs(faner) {
   };
 }
 
-const stub = `var SpreadsheetApp = { flush: function () {} };
+const stub = `var console = { warn: function (t) { T.advarsel = t; } };
+var SpreadsheetApp = { flush: function () {}, openById: function () { return T.kilde; } };
+function lgHentBilleder_() {}
 function lgArk_(dato) { return dato === '250000' ? T.a : null; }
 function hentBatch_() { return { saet: T.saet }; }
-function lgListeOversigt_() { return {}; }
+function lgListeOversigt_() { return T.kilde ? { '7965': { id: 'x', navn: '7965 Millennium Falcon' } } : {}; }
 function fotoTaelling_() { return { antal: {} }; }
 function batchMappe_() { return null; }
 function findRaekke_(sku) { var r = T.indkoeb[sku]; if (!r) throw fejl_('SKU findes ikke'); return { r: { raekke: 5, v: r.v }, ark: { getRange: function (rk, kol) { return { setValue: function (x) { r.skrevet[kol] = x; } }; } } }; }
 function tilSaet_(r) { return { sku: '250000-7965', dato: '250000', setnr: '7965', navn: 'Millennium Falcon' }; }`;
 const T = {};
-const f = new Function('T', src + '\n' + stub + '\nreturn { lgHent_, lgGem_, lgGemAlle_, lgFaerdig_, lgPoseOpsaet_, lgPose_, lgPoseFaerdig_, K };')(T);
+const f = new Function('T', src + '\n' + stub + '\nreturn { lgHent_, lgGem_, lgGemAlle_, lgFaerdig_, lgPoseOpsaet_, lgPose_, lgPoseFaerdig_, lgStart_, lgpPlanLaes_, K };')(T);
 
 function nulstil() {
   const dele = lavFane('Dele', [
@@ -72,7 +75,7 @@ assert.throws(() => f.lgPoseOpsaet_({ dato: '250000', sku: '250000-9999', antal:
 
 // Opsætning: 6 poser → faner oprettes, gammel optælling i Dele nulstilles (kun 7965), noter bevares
 h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 6, diverse: false });
-assert.deepStrictEqual(h.opsaet, { '250000-7965': { antal: 6, diverse: false } });
+assert.deepStrictEqual(h.opsaet, { '250000-7965': { antal: 6, diverse: false, loes: false } });
 assert.ok(ss.getSheetByName('Poser') && ss.getSheetByName('Poser opsætning'));
 assert.deepStrictEqual(dele.rows[2].slice(4, 6), ['', false], '7965 nulstillet');
 assert.strictEqual(dele.rows[2][7], 'gammel note', 'note bevaret');
@@ -127,7 +130,7 @@ assert.strictEqual(ss.getSheetByName('Poser opsætning').getLastRow(), 2, 'én o
 // lgHent giver poser og opsætning til appen
 h = f.lgHent_('250000');
 assert.strictEqual(h.poser.length, 6);
-assert.deepStrictEqual(h.opsaet['250000-7965'], { antal: 6, diverse: true });
+assert.deepStrictEqual(h.opsaet['250000-7965'], { antal: 6, diverse: true, loes: false });
 
 // Almindelig Færdig er spærret; Pose-Færdig viser først
 assert.throws(() => f.lgFaerdig_({ sku: '250000-7965', vis: true }), /pakkes i poser/);
@@ -156,4 +159,45 @@ f.lgPose_(Object.assign(del('sw0011a', CHEW), { pose: '6', antal: 1 }));
 v = f.lgPoseFaerdig_({ sku: '250000-7965', vis: true });
 assert.strictEqual(v.komplet, true); assert.deepStrictEqual(v.ikkeLagt, []);
 assert.strictEqual(v.tekst, PLADE + ' (3023): gammel note\nPacked in numbered bags 1–6 matching the instructions');
-console.log('Pak i poser (maskinrum 2.9.0): OK');
+
+// ---- 2.10.0: posetal fra manualen (den rene listes fane "Poser") ----
+function kilde(poser) {
+  const liste = lavFane('Liste', [['Item No', 'Beskrivelse', 'Antal', 'Type'], ['7965stk01', MAERKAT, 1, 'Del'], ['3023', PLADE, 60, 'Del'], ['2723', DISK, 6, 'Del'], ['sw0011a', CHEW, 1, 'Minifigur']]);
+  const ss = lavSs(poser ? [liste, lavFane('Poser', poser)] : [liste]); ss.getSheets = () => [liste]; return ss;
+}
+const PL = [['Item No', 'Beskrivelse', 'Pose 1', 'Pose 2', 'Pose 3', 'Diverse'], ['3023', PLADE, 20, 40, '', ''], ['2723', DISK, '', 1, 4, 1], ['sw0011a', CHEW, 1, '', '', '']];
+// Sæt startes: listen + planen kopieres ind; andet sæt røres ikke; genstart giver ingen dubletter
+({ dele, ss } = nulstil()); T.kilde = kilde(PL); T.indkoeb['250000-7965'].v[0] = '250000-7965';
+dele.rows = dele.rows.filter(r => r[0] !== '250000-7965');
+h = f.lgStart_({ sku: '250000-7965' });
+assert.strictEqual(h.dele.filter(d => d.sku === '250000-7965').length, 4);
+assert.deepStrictEqual(h.plan.map(p => p.nr + '/' + p.pose + '/' + p.antal), ['3023/1/20', '3023/2/40', '2723/2/1', '2723/3/4', '2723/Diverse/1', 'sw0011a/1/1']);
+assert.ok(h.plan.every(p => p.sku === '250000-7965'));
+f.lgStart_({ sku: '250000-7965' });
+assert.strictEqual(ss.getSheetByName('Poser plan').getLastRow(), 7, 'planen kopieres kun én gang');
+// Opsætning: planens antal poser og Diverse gælder, løse dele gemmes og bevares
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 1, diverse: false, loes: true });
+assert.deepStrictEqual(h.opsaet['250000-7965'], { antal: 3, diverse: true, loes: true });
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 3, diverse: true });
+assert.strictEqual(h.opsaet['250000-7965'].loes, true, 'loes bevares, når den ikke sendes');
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 3, diverse: true, loes: false });
+assert.strictEqual(h.opsaet['250000-7965'].loes, false);
+// Flere end planen i en pose er tilladt – men aldrig mere end Skal være i alt. Hovedlisten (Fundet) = summen
+r = f.lgPose_(Object.assign(del('3023', PLADE), { pose: '1', antal: 25 })); assert.strictEqual(r.del.fundet, 25);
+r = f.lgPose_(Object.assign(del('3023', PLADE), { pose: '2', antal: 35 })); assert.strictEqual(r.del.fundet, 60); assert.strictEqual(r.del.ok, true);
+assert.throws(() => f.lgPose_(Object.assign(del('3023', PLADE), { pose: '3', antal: 1 })), /kun 0 tilbage/);
+// Sæt startet FØR planen fandtes: planen hentes ved opsætning
+({ dele, ss } = nulstil()); T.indkoeb['250000-7965'].v[0] = '250000-7965';
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 6 });
+assert.strictEqual(h.plan.length, 6); assert.strictEqual(h.opsaet['250000-7965'].antal, 6);
+// Forkert plan stopper intet: sættet pakkes uden plan
+({ dele, ss } = nulstil()); T.kilde = kilde([PL[0], ['3023', PLADE, 61, '', '', '']]); T.advarsel = '';
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 6 });
+assert.deepStrictEqual(h.plan, []); assert.ok(/flere end listen/.test(T.advarsel));
+assert.throws(() => f.lgpPlanLaes_([PL[0], ['9999', 'X', 1]], [{ nr: '3023', del: PLADE, skal: 60 }]), /står ikke i listen/);
+assert.throws(() => f.lgpPlanLaes_([PL[0], ['3023', PLADE, 'to']], [{ nr: '3023', del: PLADE, skal: 60 }]), /ugyldigt antal/);
+// Liste uden fanen "Poser": som 2.9.0
+({ dele, ss } = nulstil()); T.kilde = kilde(null);
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 6 });
+assert.deepStrictEqual(h.plan, []); assert.strictEqual(ss.getSheetByName('Poser plan'), null);
+console.log('Pak i poser (maskinrum 2.10.0): OK');

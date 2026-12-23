@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.9.0';
+var VERSION = '2.10.0';
 
 // ---------- Faner ----------
 var FANE = {
@@ -1950,11 +1950,6 @@ var HANDLINGER = {
   retroHentKoeb: function (d) { return retroHentKoeb_(d.dato); },
   retroGemTing: function (d) { return medLaas_(function () { return retroGemTing_(d); }); },
   retroUploadFoto: function (d) { return medLaas_(function () { return retroUploadFoto_(d); }); },
-  // Playmobil (under Retro) – regnearket "Playmobil alle sæt" (2.3.0)
-  pmHent: function () { return pmHent_(); },
-  pmGem: function (d) { return medLaas_(function () { return pmGem_(d); }); },
-  pmNytSaet: function (d) { return medLaas_(function () { return pmNytSaet_(d); }); },
-  pmUploadFoto: function (d) { return medLaas_(function () { return pmUploadFoto_(d); }); },
   // Lego-sortering (2.4.0): sorteringsark pr. køb ud fra de rene lister i CTS/Lego/Sorteringslister
   lgHent: function (d) { return lgHent_(String(d.dato || '')); },
   lgStart: function (d) { return medLaas_(function () { return lgStart_(d); }); },
@@ -3248,111 +3243,6 @@ function retroUploadFoto_(d) {
 }
 
 // ======================================================================
-//  PLAYMOBIL (under Retro) – regnearket "Playmobil alle sæt" (2.3.0)
-//  Fane "Dele": række 1–12 søgefelt, 13 overskrift, data fra række 14.
-//  A varenr · B del · C skal være · D fundet · E mangler (formel) · F ✓ · G "sæt · side" · H tom · I note.
-//  Fotos: mappen "Fotos" ved siden af regnearket (CTS/Retro/Playmobil/Fotos): sæt PM-<SÆT>.NN.jpg, del PM-<SÆT>-<VARENR>.NN.jpg (2.3.2)
-// ======================================================================
-
-var PM_STANDARD_ID = '1pEB0STX0_rDlWOzGswuZyo2ot3zCztb99Ezueoi1NEc', PM_FANE = 'Dele', PM_START = 14, PM_KOL = 9;
-
-function pmArk_() {
-  var id = PropertiesService.getScriptProperties().getProperty('PLAYMOBIL_ID') || PM_STANDARD_ID, ss;
-  try { ss = SpreadsheetApp.openById(id); } catch (e) { throw fejl_('Regnearket "Playmobil alle sæt" kan ikke åbnes.'); }
-  var sh = ss.getSheetByName(PM_FANE);
-  if (!sh) throw fejl_('Fanen "' + PM_FANE + '" findes ikke i Playmobil-arket.');
-  return { ss: ss, sh: sh };
-}
-// Fanen "Sæt" (2.3.1): A sætnummer, B navn – vises under nummeret i appen. Mangler fanen, er der bare ingen navne.
-function pmNavne_(ss) {
-  var sh = ss.getSheetByName('Sæt'), res = {};
-  if (!sh || sh.getLastRow() < 2) return res;
-  sh.getRange(2, 1, sh.getLastRow() - 1, 2).getDisplayValues().forEach(function (r) { var k = String(r[0]).trim(); if (k && r[1]) res[k] = String(r[1]).trim(); });
-  return res;
-}
-function pmSaetNavn_(g) { g = String(g || ''); var k = g.indexOf('·'); return { saet: (k >= 0 ? g.slice(0, k) : g).trim(), side: k >= 0 ? g.slice(k + 1).trim() : '' }; }
-function pmFotoNavn_(saet, nr) { return 'PM-' + (retroRens_(saet) || 'SAET') + (nr && retroRens_(nr) ? '-' + retroRens_(nr) : ''); }
-function pmFotoMappe_(ss, opret) {
-  var it = DriveApp.getFileById(ss.getId()).getParents();
-  if (!it.hasNext()) throw fejl_('Playmobil-arket ligger ikke i en mappe.');
-  var p = it.next(), f = p.getFoldersByName('Fotos');
-  if (f.hasNext()) return f.next();
-  return opret ? p.createFolder('Fotos') : null;
-}
-function pmRaekke_(r, vis, val) {
-  var g = pmSaetNavn_(vis[6]);
-  return { r: r, nr: String(vis[0]).trim(), del: String(vis[1]), skal: val[2] === '' ? null : Number(val[2]),
-    fundet: val[3] === '' ? null : Number(val[3]), ok: val[5] === true, saet: g.saet, side: g.side, note: String(vis[8]) };
-}
-function pmLaes_(sh) {
-  var n = sh.getLastRow() - PM_START + 1;
-  if (n < 1) return [];
-  var rg = sh.getRange(PM_START, 1, n, PM_KOL), vis = rg.getDisplayValues(), val = rg.getValues(), res = [];
-  for (var i = 0; i < n; i++) { var x = pmRaekke_(PM_START + i, vis[i], val[i]); if (x.saet) res.push(x); }
-  return res;
-}
-function pmHent_() {
-  var a = pmArk_(), dele = pmLaes_(a.sh), m = pmFotoMappe_(a.ss, false), t = m ? fotoTaelling_(m) : { antal: {} }, fotos = {};
-  dele.forEach(function (d) { fotos[d.saet] = t.antal[pmFotoNavn_(d.saet)] || 0; d.antalFotos = d.nr ? t.antal[pmFotoNavn_(d.saet, d.nr)] || 0 : 0; });
-  return { dele: dele, fotos: fotos, navne: pmNavne_(a.ss) };
-}
-// Find rækken: først det rækkenummer appen kender, ellers søg på varenr. + sæt (rækker kan flytte sig, når et sæt tilføjes)
-function pmFind_(sh, d) {
-  var nr = String(d.nr || '').trim(), saet = String(d.saet || '').trim(), r = Number(d.r);
-  function passer(x) { return x.nr === nr && x.saet === saet; }
-  if (r >= PM_START && r <= sh.getLastRow()) {
-    var rg = sh.getRange(r, 1, 1, PM_KOL), x = pmRaekke_(r, rg.getDisplayValues()[0], rg.getValues()[0]);
-    if (passer(x)) return x;
-  }
-  var fund = pmLaes_(sh).filter(passer);
-  if (fund.length !== 1) throw fejl_('Delen ' + (nr || '(uden nr.)') + ' i sæt ' + saet + ' findes ikke' + (fund.length ? ' entydigt' : '') + ' i Playmobil-arket.');
-  return fund[0];
-}
-// d: {r, nr, saet, fundet?, ok?, note?} – kun felter der er med, skrives
-function pmGem_(d) {
-  var a = pmArk_(), x = pmFind_(a.sh, d);
-  if (d.fundet !== undefined) {
-    var f = d.fundet === null || d.fundet === '' ? '' : Number(d.fundet);
-    if (f !== '' && !(f >= 0 && Math.floor(f) === f)) throw fejl_('Fundet skal være et helt tal (0 eller mere).');
-    a.sh.getRange(x.r, 4).setValue(f);
-  }
-  if (d.ok !== undefined) a.sh.getRange(x.r, 6).setValue(d.ok === true);
-  if (d.note !== undefined) a.sh.getRange(x.r, 9).setNumberFormat('@').setValue(retroTekst_(d.note));
-  SpreadsheetApp.flush();
-  var rg = a.sh.getRange(x.r, 1, 1, PM_KOL);
-  return pmRaekke_(x.r, rg.getDisplayValues()[0], rg.getValues()[0]);
-}
-// Nyt sæt (fx "Div" = løsdele): én linje med kun note (+ fotos). Indsættes før sidste række, så formler og farver følger med.
-function pmNytSaet_(d) {
-  var navn = String(d.navn || '').trim();
-  if (!navn) throw fejl_('Skriv et navn på sættet.');
-  if (navn.indexOf('·') >= 0 || /^[=+\-@]/.test(navn)) throw fejl_('Navnet må ikke indeholde "·" eller starte med = + - @.');
-  var a = pmArk_(), sh = a.sh;
-  if (pmLaes_(sh).some(function (x) { return x.saet.toLowerCase() === navn.toLowerCase(); })) throw fejl_('Sættet "' + navn + '" findes allerede.');
-  var L = sh.getLastRow();
-  if (L < PM_START) throw fejl_('Playmobil-arket har ingen rækker.');
-  sh.insertRowsBefore(L, 1);
-  sh.getRange(L + 1, 1, 1, PM_KOL).copyTo(sh.getRange(L, 1, 1, PM_KOL));   // den gamle sidste række rykker én op
-  sh.getRange(L + 1, 1, 1, 4).setNumberFormat('@').setValues([['', 'Note og fotos', '', '']]);
-  sh.getRange(L + 1, 6).setValue(false);
-  sh.getRange(L + 1, 7).setNumberFormat('@').setValue(navn);
-  sh.getRange(L + 1, 9).setValue('');
-  SpreadsheetApp.flush();
-  return pmHent_();
-}
-// d: {saet, nr?, billede (base64), uploadId} – med nr hører fotoet til delen, ellers til hele sættet
-function pmUploadFoto_(d) {
-  var saet = String(d.saet || '').trim(), nr = String(d.nr || '').trim();
-  if (!saet) throw fejl_('Sæt mangler.');
-  if (!d.billede) throw fejl_('Intet billede.');
-  var a = pmArk_(), dele = pmLaes_(a.sh);
-  if (!dele.some(function (x) { return x.saet === saet && (!nr || x.nr === nr); })) throw fejl_((nr ? 'Delen ' + nr + ' i sæt ' : 'Sættet ') + saet + ' findes ikke i Playmobil-arket.');
-  var r = gemFoto_(pmFotoMappe_(a.ss, true), pmFotoNavn_(saet, nr), d.billede, d.uploadId);
-  r.saet = saet; r.nr = nr;
-  return r;
-}
-
-// ======================================================================
 //  LEGO-SORTERING (2.4.0)
 //  Rene lister (aldrig udfyldt): ét regneark pr. sæt i CTS/Lego/Sorteringslister, navn "<setnr> <navn>",
 //  fane "Liste": A Item No · B Beskrivelse (BrickLink) · C Antal · D Type (Del/Minifigur).
@@ -3382,9 +3272,9 @@ function lgRenListe_(setnr, oversigt) {
   var nr = String(setnr).replace(/-1$/, ''), info = oversigt[nr] || oversigt[nr + '-1'];
   if (!info) return null;
   var ss = SpreadsheetApp.openById(info.id), sh = ss.getSheetByName('Liste') || ss.getSheets()[0];
-  if (sh.getLastRow() < 2) return { navn: info.navn, raekker: [] };
+  if (sh.getLastRow() < 2) return { id: info.id, navn: info.navn, raekker: [] };
   var v = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getDisplayValues();
-  return { navn: info.navn, raekker: v.filter(function (r) { return String(r[0]).trim(); }).map(function (r) {
+  return { id: info.id, navn: info.navn, raekker: v.filter(function (r) { return String(r[0]).trim(); }).map(function (r) {
     return { nr: String(r[0]).trim(), del: String(r[1]).trim(), skal: Number(r[2]) || 0, type: String(r[3]).trim() || 'Del' };
   }) };
 }
@@ -3436,7 +3326,7 @@ function lgHent_(dato) {
     return { sku: s.sku, setnr: s.setnr, navn: s.navn, sorteret: s.sorteret, komplet: s.komplet,
       harListe: !!(oversigt[nr] || oversigt[nr + '-1']), startet: dele.some(function (d) { return d.sku === s.sku; }), poser: !!p.ops[s.sku] };
   });
-  return { dato: dato, saet: saet, dele: dele, poser: lgpUd_(p.poser), opsaet: lgpOpsUd_(p.ops) };
+  return { dato: dato, saet: saet, dele: dele, poser: lgpUd_(p.poser), opsaet: lgpOpsUd_(p.ops), plan: a ? lgpPlan_(a.ss) : [] };
 }
 // d: {sku} – kopierer sættets rene liste ind i købets sorteringsark (kun første gang)
 function lgStart_(d) {
@@ -3453,6 +3343,7 @@ function lgStart_(d) {
     a.sh.getRange(start, 6, rk.length, 1).insertCheckboxes();
     SpreadsheetApp.flush();
   }
+  lgpPlanSikr_(a.ss, s.sku, liste);   // 2.10.0: antal pr. pose fra manualen, hvis listen har fanen "Poser"
   try { lgHentBilleder_(s.setnr, 40 * 1000); } catch (e) { /* billeder er ikke kritiske – tages i nat */ }
   return lgHent_(s.dato);
 }
@@ -3549,11 +3440,14 @@ function lgOverfoer_(f, s, tekst, komplet) {
 // Et bygget sæt skilles ad baglæns og pakkes i nummererede poser, der passer til vejledningen.
 // Købets sorteringsark får to faner:
 //  "Poser": A SKU · B Item No · C Del (BrickLink) · D Pose · E Antal – én række pr. del pr. pose.
-//  "Poser opsætning": A SKU · B Antal poser · C Diverse-pose (✓).
+//  "Poser opsætning": A SKU · B Antal poser · C Diverse-pose (✓) · D Løse dele (✓ = start med pose 1; ellers bygget = start med sidste pose).
+//  "Poser plan" (2.10.0): A SKU · B Item No · C Del · D Pose · E Skal i posen – kopieret fra den rene listes fane "Poser", når sættet startes.
+// Den rene liste kan have fanen "Poser" (talt op efter manualen): A Item No · B Beskrivelse · derefter kolonnerne "Pose 1".."Pose n" og evt. "Diverse".
+// Planen er vejledende: der må lægges flere i en pose end planen siger (appen advarer), men aldrig mere end Skal være i alt.
 // Pose = "1".."n", "Diverse" (hvis valgt) eller "Monteret" (kun mærkatark – mærkaterne sidder på klodserne).
 // Fundet i "Dele" = summen af delens poser; ✓ = alt fordelt. En del kan ikke fordeles mere end Skal være.
 // Et sæt, der pakkes i poser, kan ikke samtidig tælles i den almindelige sortering (Fundet/✓ skrives kun herfra).
-var LGP_FANE = 'Poser', LGP_OPS_FANE = 'Poser opsætning', LGP_MAKS = 30;
+var LGP_FANE = 'Poser', LGP_OPS_FANE = 'Poser opsætning', LGP_PLAN_FANE = 'Poser plan', LGP_MAKS = 30;
 var LGP_PAKKES = 'Sættet pakkes i poser – brug "Pak i poser".';
 function lgpFaner_(ss, opret) {
   var p = ss.getSheetByName(LGP_FANE), o = ss.getSheetByName(LGP_OPS_FANE);
@@ -3564,7 +3458,7 @@ function lgpFaner_(ss, opret) {
   }
   if (opret && !o) {
     o = ss.insertSheet(LGP_OPS_FANE);
-    o.getRange(1, 1, 1, 3).setValues([['SKU', 'Antal poser', 'Diverse-pose']]).setFontWeight('bold');
+    o.getRange(1, 1, 1, 4).setValues([['SKU', 'Antal poser', 'Diverse-pose', 'Løse dele']]).setFontWeight('bold');
     o.setFrozenRows(1); o.getRange('A:A').setNumberFormat('@');
   }
   return { p: p, o: o };
@@ -3574,14 +3468,64 @@ function lgpLaes_(ss) {
   if (f.p && f.p.getLastRow() >= 2) f.p.getRange(2, 1, f.p.getLastRow() - 1, 5).getDisplayValues().forEach(function (v, i) {
     if (String(v[0]).trim()) poser.push({ r: i + 2, sku: String(v[0]).trim(), nr: String(v[1]).trim(), del: String(v[2]), pose: String(v[3]).trim(), antal: Number(v[4]) || 0 });
   });
-  if (f.o && f.o.getLastRow() >= 2) f.o.getRange(2, 1, f.o.getLastRow() - 1, 3).getValues().forEach(function (v, i) {
+  if (f.o && f.o.getLastRow() >= 2) f.o.getRange(2, 1, f.o.getLastRow() - 1, 4).getValues().forEach(function (v, i) {
     var sku = String(v[0]).trim();
-    if (sku) ops[sku] = { r: i + 2, antal: Number(v[1]) || 0, diverse: v[2] === true };
+    if (sku) ops[sku] = { r: i + 2, antal: Number(v[1]) || 0, diverse: v[2] === true, loes: v[3] === true };
   });
   return { faner: f, poser: poser, ops: ops };
 }
+// ---- Plan: antal pr. pose efter manualen (2.10.0) ----
+function lgpPlan_(ss) {
+  var sh = ss.getSheetByName(LGP_PLAN_FANE);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 5).getDisplayValues().filter(function (v) { return String(v[0]).trim(); }).map(function (v) {
+    return { sku: String(v[0]).trim(), nr: String(v[1]).trim(), del: String(v[2]), pose: String(v[3]).trim(), antal: Number(v[4]) || 0 };
+  });
+}
+// Fanen "Poser" i den rene liste → [{nr, del, pose, antal}]. Findes den ikke: []. Passer den ikke med listen: fejl (så bruges den ikke).
+function lgpPlanLaes_(vaerdier, raekker) {
+  if (!vaerdier.length) return [];
+  var kol = [], ud = [], sum = {};
+  vaerdier[0].forEach(function (h, i) { var m = /^Pose (\d+)$/.exec(String(h).trim()); if (m) kol.push({ i: i, pose: String(Number(m[1])) }); else if (String(h).trim() === 'Diverse') kol.push({ i: i, pose: 'Diverse' }); });
+  vaerdier.slice(1).forEach(function (v) {
+    var nr = String(v[0]).trim(), del = String(v[1]).trim();
+    if (!nr) return;
+    var i = raekker.findIndex(function (x) { return x.nr === nr && x.del === del; });
+    if (i < 0) throw fejl_('Fanen Poser: ' + nr + ' (' + del + ') står ikke i listen.');
+    kol.forEach(function (k) {
+      var t = String(v[k.i] === undefined ? '' : v[k.i]).trim(); if (!t) return;
+      var n = Number(t);
+      if (!(n >= 0 && Math.floor(n) === n)) throw fejl_('Fanen Poser: ' + nr + ' har et ugyldigt antal.');
+      if (!n) return;
+      sum[i] = (sum[i] || 0) + n;
+      if (sum[i] > raekker[i].skal) throw fejl_('Fanen Poser: ' + nr + ' (' + del + ') har flere end listen.');
+      ud.push({ nr: nr, del: raekker[i].del, pose: k.pose, antal: n });
+    });
+  });
+  return ud;
+}
+// Kopiér planen ind i købets sorteringsark (kun én gang pr. sæt). En plan må aldrig stoppe sorteringen: fejl → sættet pakkes uden plan.
+function lgpPlanSikr_(ss, sku, liste) {
+  try {
+    if (!liste || !liste.id || lgpPlan_(ss).some(function (x) { return x.sku === sku; })) return;
+    var kilde = SpreadsheetApp.openById(liste.id).getSheetByName(LGP_FANE);
+    if (!kilde || kilde.getLastRow() < 2) return;
+    var plan = lgpPlanLaes_(kilde.getRange(1, 1, kilde.getLastRow(), kilde.getLastColumn()).getDisplayValues(), liste.raekker);
+    if (!plan.length) return;
+    var sh = ss.getSheetByName(LGP_PLAN_FANE);
+    if (!sh) {
+      sh = ss.insertSheet(LGP_PLAN_FANE);
+      sh.getRange(1, 1, 1, 5).setValues([['SKU', 'Item No', 'Del (BrickLink)', 'Pose', 'Skal i posen']]).setFontWeight('bold');
+      sh.setFrozenRows(1);
+    }
+    var start = Math.max(sh.getLastRow() + 1, 2);
+    sh.getRange(start, 1, plan.length, 4).setNumberFormat('@');
+    sh.getRange(start, 1, plan.length, 5).setValues(plan.map(function (x) { return [sku, x.nr, x.del, x.pose, x.antal]; }));
+    SpreadsheetApp.flush();
+  } catch (e) { console.warn('Poser plan ' + sku + ': ' + (e && e.message)); }
+}
 function lgpUd_(poser) { return poser.map(function (x) { return { sku: x.sku, nr: x.nr, del: x.del, pose: x.pose, antal: x.antal }; }); }
-function lgpOpsUd_(ops) { var u = {}; Object.keys(ops).forEach(function (k) { u[k] = { antal: ops[k].antal, diverse: ops[k].diverse }; }); return u; }
+function lgpOpsUd_(ops) { var u = {}; Object.keys(ops).forEach(function (k) { u[k] = { antal: ops[k].antal, diverse: ops[k].diverse, loes: ops[k].loes }; }); return u; }
 function lgpPakkes_(ss, sku) { var o = ss.getSheetByName(LGP_OPS_FANE); return !!o && !!lgpLaes_(ss).ops[sku]; }
 function lgpErMaerkat_(d) { return /sticker sheet/i.test(String(d.del)) || /stk\d*$/i.test(String(d.nr)); }
 function lgpSamme_(x, d) { return x.sku === d.sku && x.nr === d.nr && x.del === d.del; }
@@ -3618,25 +3562,33 @@ function lgpTekst_(dele, ops) {
   return { tekst: t.join('\n'), mangler: n.mangler };
 }
 
-// d: {dato, sku, antal, diverse} – vælg/ret antal poser. Sættet skal være startet i sorteringen.
+// d: {dato, sku, antal, diverse, loes?} – vælg/ret antal poser. Sættet skal være startet i sorteringen.
+// Har sættet en plan, bruges mindst planens antal poser (og Diverse, hvis planen har den).
 function lgPoseOpsaet_(d) {
   var dato = String(d.dato || ''), sku = String(d.sku || ''), antal = Number(d.antal), diverse = d.diverse === true;
   if (!(antal >= 1 && antal <= LGP_MAKS && Math.floor(antal) === antal)) throw fejl_('Antal poser skal være et helt tal fra 1 til ' + LGP_MAKS + '.');
   var a = lgArk_(dato, false);
   if (!a || !lgLaes_(a.sh).some(function (x) { return x.sku === sku; })) throw fejl_('Sættet ' + sku + ' er ikke startet i sorteringen.');
   var L = lgpLaes_(a.ss), gl = L.ops[sku];
+  if (!gl) { try { lgpPlanSikr_(a.ss, sku, lgRenListe_(tilSaet_(findRaekke_(sku).r).setnr)); } catch (e) { /* uden plan */ } }   // sæt startet før planen fandtes
+  lgpPlan_(a.ss).forEach(function (x) {
+    if (x.sku !== sku) return;
+    if (x.pose === 'Diverse') diverse = true; else antal = Math.max(antal, Number(x.pose) || 0);
+  });
+  var loes = typeof d.loes === 'boolean' ? d.loes : !!(gl && gl.loes);
   var brugt = L.poser.filter(function (p) { return p.sku === sku && p.antal > 0; });
   brugt.forEach(function (p) {
     if (/^\d+$/.test(p.pose) && Number(p.pose) > antal) throw fejl_('Pose ' + p.pose + ' har allerede dele – tøm den først.');
     if (p.pose === 'Diverse' && !diverse) throw fejl_('Diverse-posen har allerede dele – tøm den først.');
   });
   var f = lgpFaner_(a.ss, true);
-  if (gl) f.o.getRange(gl.r, 2, 1, 2).setValues([[antal, diverse]]);
+  if (d.loes !== undefined) f.o.getRange(1, 4).setValue('Løse dele').setFontWeight('bold');   // ark fra 2.9.0 har kun tre kolonner
+  if (gl) f.o.getRange(gl.r, 2, 1, 3).setValues([[antal, diverse, loes]]);
   else {
     var r = Math.max(f.o.getLastRow() + 1, 2);
     f.o.getRange(r, 1).setNumberFormat('@').setValue(sku);
-    f.o.getRange(r, 2, 1, 2).setValues([[antal, diverse]]);
-    f.o.getRange(r, 3).insertCheckboxes();
+    f.o.getRange(r, 2, 1, 3).setValues([[antal, diverse, loes]]);
+    f.o.getRange(r, 3, 1, 2).insertCheckboxes();
     lgpSkrivDele_(a, sku, L.poser);   // Fundet/✓ følger poserne fra start (nulstiller en tidligere optælling)
   }
   SpreadsheetApp.flush();

@@ -356,6 +356,18 @@ body.laast { overflow: hidden; }
 .beskaer-serie .knap { color: var(--tekst); font-size: 15px; padding: 0 8px; }
 .beskaer-serie .knap:disabled { opacity: .4; }
 
+/* v44: Pak i poser efter manualen – Poser | Hovedliste */
+.lgp-faner { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lgp-faner button { min-height: 48px; border: 0; border-radius: 12px; background: var(--chip); font-weight: 600; cursor: pointer; }
+.lgp-faner button.til { background: var(--navy); color: #fff; }
+.lgp-bar button.faerdig:not(.til) { background: var(--groen-bg); border-color: var(--groen); color: var(--groen); }
+.lgp-bar button.faerdig small { font-weight: 700; }
+.lgp-streg { height: 10px; border-radius: 5px; background: var(--chip); overflow: hidden; margin: 8px 0; }
+.lgp-streg i { display: block; height: 100%; background: var(--groen); }
+.pm-del .lgp-maal { grid-column: 2; grid-row: 1; text-align: right; font: 700 17px var(--mono); white-space: nowrap; }
+.pm-del .lgp-maal small { display: block; font: 500 11px system-ui, sans-serif; color: var(--daempet); }
+.pm-del .lgp-maal.ok { color: var(--groen); }
+.pm-del .lgp-maal.over { color: var(--roed); }
 /* v43: Pak i poser */
 .lg-start.knap-sekundaer { border-style: solid; min-height: 56px; font-size: 16px; }
 .lgp { display: grid; gap: 8px; }

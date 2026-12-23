@@ -583,7 +583,7 @@
 
   // ---------------- Lego-sortering ----------------
   function lgNoegle(d) { return d.sku + '|' + d.nr + '|' + d.del; }
-  function lgGemKopi(d) { lg[String(d.dato)] = { saet: d.saet || [], dele: d.dele || [], poser: d.poser || [], opsaet: d.opsaet || {}, hentet: Date.now() }; status.lgFejl = ''; return Lokal.saet('lg', lg); }
+  function lgGemKopi(d) { lg[String(d.dato)] = { saet: d.saet || [], dele: d.dele || [], poser: d.poser || [], opsaet: d.opsaet || {}, plan: d.plan || [], hentet: Date.now() }; status.lgFejl = ''; return Lokal.saet('lg', lg); }
   function lgSamme(a, b) { return a.sku === b.sku && a.nr === b.nr && a.del === b.del; }
   // Ny kopi af købets sorteringsark (kun med net)
   async function lgHent(dato) {
@@ -603,7 +603,7 @@
     var poser = (k.poser || []).map(function (x) { return Object.assign({}, x); }), opsaet = Object.assign({}, k.opsaet || {});
     udbakke.forEach(function (p) {
       if (p.status === 'fejl' || String(p.data.dato) !== String(dato)) return;
-      if (p.type === 'lgPoseOpsaet') opsaet[p.data.sku] = { antal: p.data.antal, diverse: p.data.diverse === true, ventende: true };
+      if (p.type === 'lgPoseOpsaet') opsaet[p.data.sku] = { antal: p.data.antal, diverse: p.data.diverse === true, loes: typeof p.data.loes === 'boolean' ? p.data.loes : !!(opsaet[p.data.sku] || {}).loes, ventende: true };
       if (p.type !== 'lgPose') return;
       poser = poser.filter(function (x) { return !(lgSamme(x, p.data) && x.pose === p.data.pose); });
       if (p.data.antal > 0) poser.push({ sku: p.data.sku, nr: p.data.nr, del: p.data.del, pose: p.data.pose, antal: p.data.antal, ventende: true });
@@ -625,7 +625,7 @@
       ['fundet', 'ok', 'note'].forEach(function (x) { if (p.data[x] !== undefined) d[x] = p.data[x]; });
       d.ventende = true;
     });
-    return { saet: k.saet, dele: dele, poser: poser, opsaet: opsaet, hentet: k.hentet };
+    return { saet: k.saet, dele: dele, poser: poser, opsaet: opsaet, plan: k.plan || [], hentet: k.hentet };
   }
   // Hent manglende billeder fra maskinrummet (højst 40 pr. kald); hvert navn prøves én gang pr. app-start
   async function lgHentBilleder(navne) {

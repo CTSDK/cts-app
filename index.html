@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/app.css?v=43">
+<link rel="stylesheet" href="css/app.css?v=44">
 </head>
 <body>
 <div id="testbanner" class="banner" hidden></div>
@@ -103,14 +103,19 @@
     <!-- v43: Pak i poser – vælg antal poser, og hvilken pose delene lægges i -->
     <div id="lgp" class="lgp" hidden>
       <div id="lgp-opsaet" class="post" hidden>
-        <b>Hvor mange poser har sættet?</b>
-        <div class="lgp-raekke">
+        <b id="lgp-spm">Hvor mange poser har sættet?</b>
+        <div class="filtre" id="lgp-maade" role="group" aria-label="Løse dele eller bygget" hidden>
+          <button type="button" data-lgpmaade="loes">Løse dele – start med pose 1</button><button type="button" data-lgpmaade="bygget">Bygget – start med sidste pose</button>
+        </div>
+        <div class="lgp-raekke" id="lgp-antalrk">
           <input id="lgp-antal" type="number" inputmode="numeric" min="1" max="30" value="6" aria-label="Antal poser">
           <label class="chip"><input type="checkbox" id="lgp-div"><span>Diverse-pose</span></label>
         </div>
         <p class="hjaelp" id="lgp-opsaet-hjaelp">Du starter med den sidste pose og arbejder baglæns. Antallet kan rettes senere, og en Diverse-pose kan tilføjes.</p>
         <div class="knapper"><button id="lgp-annuller" class="knap" type="button" hidden>Annullér</button><button id="lgp-start" class="knap knap-primaer" type="button">Start pakning</button></div>
       </div>
+      <div id="lgp-faner" class="lgp-faner" role="group" aria-label="Vælg visning" hidden><button type="button" data-lgpvis="poser">Poser</button><button type="button" data-lgpvis="hoved">Hovedliste</button></div>
+      <div id="lgp-hoved" class="post" hidden></div>
       <div id="lgp-vaelg" hidden>
         <div class="lille">Læg dele i pose:</div>
         <div id="lgp-bar" class="lgp-bar" role="group" aria-label="Vælg pose"></div>
@@ -509,7 +514,7 @@
       <span class="kort-tekst"><b>Indstillinger</b><small>Adresse og API-nøgle</small></span>
     </button>
   </nav>
-  <p class="hjaelp app-version">App-version 43</p>
+  <p class="hjaelp app-version">App-version 44</p>
 </section>
 
 <!-- ============ MENUBJÆLKE ============ -->
@@ -620,13 +625,13 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="js/beregn.js?v=43"></script>
-<script src="js/retro.js?v=43"></script>
-<script src="js/api.js?v=43"></script>
-<script src="js/lokal.js?v=43"></script>
-<script src="js/data.js?v=43"></script>
-<script src="js/foto.js?v=43"></script>
-<script src="js/beskaer.js?v=43"></script>
-<script src="js/app.js?v=43"></script>
+<script src="js/beregn.js?v=44"></script>
+<script src="js/retro.js?v=44"></script>
+<script src="js/api.js?v=44"></script>
+<script src="js/lokal.js?v=44"></script>
+<script src="js/data.js?v=44"></script>
+<script src="js/foto.js?v=44"></script>
+<script src="js/beskaer.js?v=44"></script>
+<script src="js/app.js?v=44"></script>
 </body>
 </html>

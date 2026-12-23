@@ -19,7 +19,7 @@
   (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; poser `lgPoseOpsaet`, `lgPose`, `lgPoseFaerdig` (2.9.0); retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
 - `synkNoter` kopierer noterne fra GitHub til Drive `CTS/Noter` (fast liste `NOTER` øverst i Code.gs; fra 2.8.1 også undernoterne og web-noten fra cts-web – fuld adresse).
   Ny note? Tilføj den til `NOTER` (kræver kodeindkopiering).
-- Gammel Playmobil-kode (pmHent/pmGem/pmNytSaet/pmUploadFoto, PM_STANDARD_ID) fjernes ved næste kodeindkopiering (aftalt).
+- Playmobil-koden er fjernet i maskinrum 2.10.0 (på grenen 23-12, ikke indkopieret endnu). Ubrugte rester i appen (js/api.js, js/data.js) er ikke fjernet.
 
 ## Formler i Sheets
 - Ligger i overskriftsrækken som `LET(... INDIRECT("'Fane'!X3:X") ...)` (tåler rækkeindsættelse).

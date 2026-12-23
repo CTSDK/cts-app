@@ -9,6 +9,8 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
   Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
   Lære: en figur, der mangler dele, lægges i en pose (fx Diverse) med note om hvad der mangler – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
+- **Posetal fra manualen (v44 + maskinrum 2.10.0) – bygget og testet i testtilstand 23-12, IKKE lagt ud og ikke prøvet hos Thomas.** Ligger på grenen
+  `claude/cool-curie-vv1p30`. Næste: Thomas siger "læg det ud" → main → kodetrin for maskinrummet → 10262 pakkes som **løse dele** (pose 1 først).
 - **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
 - Køb **261221** (10262 James Bond Aston Martin DB5): ren liste klar 21-12 med billeder til alle 312 dele (se "Lister der findes"). Ikke startet i appen endnu.
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
@@ -84,7 +86,18 @@ Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterp
 - Ark: købets sorteringsark får fanerne **Poser** (A SKU · B Item No · C Del · D Pose · E Antal; Pose = 1..N / Diverse / Monteret) og
   **Poser opsætning** (A SKU · B Antal poser · C Diverse-pose). Fundet/✓ i "Dele" skrives af maskinrummet ud fra poserne; et sæt i poser kan ikke tælles i "Sortér dele"
   (knappen skjules på klargøringen). API: `lgPoseOpsaet`, `lgPose` (absolut antal pr. del+pose), `lgPoseFaerdig`; `lgHent` giver `poser` + `opsaet`.
-- Tests: `tests/poser-gs.test.js` (maskinrummets kode mod opdigtet ark), `tests/poser-e2e.js <url> <mappe> iphone|ipad|pc`.
+- Tests: `tests/poser-plan-e2e.js` (posetal), `tests/poser-gs.test.js` (maskinrummets kode mod opdigtet ark), `tests/poser-e2e.js <url> <mappe> iphone|ipad|pc`.
+
+### Posetal fra manualen (v44 + 2.10.0, aftalt med Thomas 23-12)
+- Den rene liste kan have fanen **Poser**: A Item No · B Beskrivelse · kolonner "Pose 1".."Pose n" og "Diverse" (antal). Mærkatark står uden tal (knappen Monteret).
+  Kopieres til købets ark (fane **Poser plan**), når sættet startes. Sæt uden fanen virker som v43.
+- Appen: vælg **Løse dele** (pose 1 først) eller **Bygget** (sidste pose først). Fanen **Poser** viser kun den valgte poses dele ("3 af 5", "Alle 5");
+  søgning finder alle dele og viser, hvilken pose de hører til. Flere end manualen: advarsel, men tilladt (aldrig over Skal være i alt).
+  Fanen **Hovedliste** = hele sættet, tæller selv med (summen af poserne = Fundet i arket).
+- **10262:** fanen Poser skrevet og læst tilbage 23-12: pose 1 = 329 (s. 12–50), 2 = 339 (s. 51–89), 3 = 329 (s. 90–125), 4 = 296 (s. 126–162), Diverse 1 (klodsadskiller). I alt 1.293 + mærkatark + klodsadskiller = 1.295.
+- **Sådan tælles en manual op** (kun prøvet på 10262; PDF fra `assets.prod.dbix.i.lego.com`, tilladt 23-12): pymupdf. Tæl kun de blå kasser (fyld 0.72/0.84/0.95), ikke blå kasser inde i gule
+  (fyld 1/.94/.79) og ikke 1:1-kasser. Par hvert "Nx" med billedet lige over; samme del = samme billed-xref gennem hele manualen. Match mod delelisten bagest (element-nr → Rebrickable `elements.csv` → BrickLink-nr/farve).
+  Faldgruber: dobbelte usynlige "Nx"-tekster; dele tegnet i flere billedstumper (ret med øjnene); løse dele vist ved posen (rød stang s. 12, dæk s. 126) står igen i et trin – tæl kun trinet. Slut: hver række skal passe med sorteringslisten.
 
 ## "Sortér dele" i appen
 - Nyt køb / Lager → **Klargør** → blå knap **"Sortér dele i sættet →"** (status: ikke startet / x af y / sorteret ✓ / ingen liste).
