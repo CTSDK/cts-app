@@ -65,13 +65,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 3. **Salg:** Claude registrerer eBay-salg selv (vis først, vent på ja) – se okonomi.md → "Salg registreres af Claude". Alle salg til 23-12 er med. Omsætning/lagerværdi: metode i okonomi.md.
 4. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
 5. **CTS Web:** fotos af de sidste 15 nye sæt (Thomas tager dem i appen). Start-rutinen tjek-nyt hver gang.
-6. **App:** v43 "Pak i poser" ✅ testet hele vejen hos Thomas (7965 overført 16-12; næste skridt: `sortering.md`). v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. "Sortér dele": første rigtige "Færdig – overfør" mangler; 10262 er klar til det (`sortering.md`).
+6. **App:** v45 + 2.11.0 venter på "læg det ud"; derefter pakkes 10316 (`sortering.md`). Bilag for 10316 mangler (køb 261221). v43 "Pak i poser" ✅ testet hele vejen hos Thomas (7965 overført 16-12; næste skridt: `sortering.md`). v42 (Redigér alle) ikke set hos Thomas; v25 ikke testet. "Sortér dele": første rigtige "Færdig – overfør" mangler; 10262 er klar til det (`sortering.md`).
 7. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen; Playmobil-koden fjernes ved næste kodeindkopiering.
 8. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 9. **Ikke hastende – repoet er offentligt:** noterne (mails, id'er, bilag/skat) kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
 ## Status pr. 23-12-2026
-- ✅ **App v43** (https://ctsdk.github.io/cts-app/, iPhone/iPad/computer) + **maskinrum 2.9.0** – se lego.md / teknik.md.
+- ✅ **App v44** (https://ctsdk.github.io/cts-app/, iPhone/iPad/computer) + **maskinrum 2.10.0** (indkopieret og prøvet 23-12). **v45 + 2.11.0** (over 30 poser, "1+2") bygget, ikke lagt ud – se sortering.md.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B198, næste **B199**; 2025 næste B029. Se okonomi.md.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 79 nye sæt, 64 med fotos.

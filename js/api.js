@@ -375,15 +375,15 @@
       // ----- Pak i poser (samme regler som maskinrummet 2.9.0: lgPoseOpsaet_, lgPose_, lgPoseFaerdig_) -----
       lgPoseOpsaet: function (d) {
         var s = laes(), g = lgL(s), sku = String(d.sku || ''), antal = Number(d.antal), diverse = d.diverse === true;
-        if (!(antal >= 1 && antal <= 30 && Math.floor(antal) === antal)) throw srv('Antal poser skal være et helt tal fra 1 til 30.');
+        if (!(antal >= 1 && antal <= 60 && Math.floor(antal) === antal)) throw srv('Antal poser skal være et helt tal fra 1 til 60.');
         if (!g.dele.some(function (x) { return x.sku === sku; })) throw srv('Sættet ' + sku + ' er ikke startet i sorteringen.');
         g.ops = g.ops || {}; g.poser = g.poser || [];
         g.poser.filter(function (p) { return p.sku === sku && p.antal > 0; }).forEach(function (p) {
-          if (/^\d+$/.test(p.pose) && Number(p.pose) > antal) throw srv('Pose ' + p.pose + ' har allerede dele – tøm den først.');
+          if (lgpHoej(p.pose) > antal) throw srv('Pose ' + p.pose + ' har allerede dele – tøm den først.');
           if (p.pose === 'Diverse' && !diverse) throw srv('Diverse-posen har allerede dele – tøm den først.');
         });
         if (!g.ops[sku]) g.dele.forEach(function (x) { if (x.sku === sku) { var y = lgpSum(g, x); x.fundet = y.fundet; x.ok = y.ok; } });
-        (g.plan || []).forEach(function (x) { if (x.sku !== sku) return; if (x.pose === 'Diverse') diverse = true; else antal = Math.max(antal, Number(x.pose) || 0); });
+        (g.plan || []).forEach(function (x) { if (x.sku !== sku) return; if (x.pose === 'Diverse') diverse = true; else antal = Math.max(antal, lgpHoej(x.pose)); });
         g.ops[sku] = { antal: antal, diverse: diverse, loes: typeof d.loes === 'boolean' ? d.loes : !!(g.ops[sku] || {}).loes };
         skriv(s); return H.lgHent({ dato: d.dato });
       },
@@ -393,7 +393,8 @@
         if (!x) throw srv('Delen ' + d.nr + ' (' + d.del + ') i ' + d.sku + ' findes ikke i sorteringsarket.');
         var ops = g.ops[x.sku], pose = String(d.pose || ''), antal = Number(d.antal);
         if (!ops) throw srv('Vælg først antal poser for ' + x.sku + '.');
-        var gyldig = pose === 'Monteret' ? lgpMaerkat(x) : pose === 'Diverse' ? ops.diverse : /^\d+$/.test(pose) && Number(pose) >= 1 && Number(pose) <= ops.antal;
+        var gyldig = pose === 'Monteret' ? lgpMaerkat(x) : pose === 'Diverse' ? ops.diverse : pose.indexOf('+') > 0 ? (g.plan || []).some(function (p) { return p.sku === x.sku && p.pose === pose; })
+          : /^\d+$/.test(pose) && Number(pose) >= 1 && Number(pose) <= ops.antal && !lgpGrupper(g, x.sku)[pose];
         if (!gyldig) throw srv(pose === 'Monteret' ? 'Kun mærkatark kan markeres som monteret.' : 'Posen "' + pose + '" findes ikke for ' + x.sku + '.');
         if (!(antal >= 0 && Math.floor(antal) === antal)) throw srv('Antal skal være et helt tal (0 eller mere).');
         var andre = 0; g.poser.forEach(function (p) { if (lgpSamme(p, x) && p.pose !== pose) andre += p.antal; });
@@ -417,10 +418,11 @@
           if (String(x.note).trim()) noter.push(x.del + ' (' + x.nr + '): ' + String(x.note).trim());
         });
         var t = []; if (mangler.length) t.push('Missing: ' + mangler.join(', ')); if (noter.length) t.push(noter.join('; '));
-        t.push('Packed in numbered bags 1–' + ops.antal + ' matching the instructions' + (ops.diverse ? ' (+ misc bag)' : ''));
+        var gr = lgpGrupper(g, r.sku), sm = Object.keys(gr), fys = ops.antal - sm.length + sm.filter(function (n) { return gr[n].split('+')[0] === n; }).length;
+        t.push((sm.length ? 'Packed in ' + fys + ' bags, numbered 1–' : 'Packed in numbered bags 1–') + ops.antal + ' matching the instructions' + (sm.length ? ' (bags opened together share one bag)' : '') + (ops.diverse ? ' (+ misc bag)' : ''));
         var tekst = t.join('\n'), komplet = !mangler.length;
         if (d.vis === true) {
-          var orden = function (p) { return p === 'Diverse' ? 1000 : p === 'Monteret' ? 1001 : Number(p); }, ind = {};
+          var orden = function (p) { return p === 'Diverse' ? 1000 : p === 'Monteret' ? 1001 : parseInt(p, 10); }, ind = {};
           poser.forEach(function (p) {
             var b = ind[p.pose] = ind[p.pose] || { pose: p.pose, stk: 0, dele: [] }, x = dele.find(function (y) { return lgpSamme(y, p); });
             b.stk += p.antal; b.dele.push({ nr: p.nr, del: p.del, antal: p.antal, type: x ? x.type : 'Del' });
@@ -540,7 +542,13 @@
       '10262': [['10262stk01', 'Sticker Sheet for Set 10262 - (38827/6227644)', 1, 'Del'], ['3023', 'Black Plate 1 x 2', 26, 'Del'], ['2780', 'Black Technic, Pin with Short Friction Ridges', 31, 'Del'],
         ['15413', 'Black Tire 49.5 x 20', 4, 'Del'], ['2637', 'Red Technic, Link 1 x 16', 1, 'Del'], ['96874', 'Orange Brick and Axle Separator', 1, 'Del']] };
     // Test-data: fanen "Poser" i den rene liste – [Item No, Beskrivelse, Pose, Antal]
-    var PLANER = { '10262': [['3023', 'Black Plate 1 x 2', '1', 6], ['3023', 'Black Plate 1 x 2', '2', 13], ['3023', 'Black Plate 1 x 2', '3', 2], ['3023', 'Black Plate 1 x 2', '4', 5],
+    // v45: poser, der åbnes sammen ("1+2")
+    function lgpHoej(p) { return /^\d+(\+\d+)*$/.test(p) ? Math.max.apply(null, p.split('+').map(Number)) : 0; }
+    function lgpGrupper(g, sku) { var u = {}; (g.plan || []).forEach(function (x) { if (x.sku === sku && x.pose.indexOf('+') > 0) x.pose.split('+').forEach(function (n) { u[n] = x.pose; }); }); return u; }
+    // Opdigtet plan til 9999: 49 poser, hvor 1+2 og 47+48+49 åbnes sammen
+    LISTER['9999'] = [['3023', 'Black Plate 1 x 2', 50, 'Del'], ['3004', 'Black Brick 1 x 2', 5, 'Del'], ['tst001', 'Testfigur', 1, 'Minifigur']];
+    var PLANER = { '9999': [['3004', 'Black Brick 1 x 2', '1+2', 3], ['tst001', 'Testfigur', '1+2', 1], ['3023', 'Black Plate 1 x 2', '1+2', 4],
+      ['3023', 'Black Plate 1 x 2', '47+48+49', 2], ['3004', 'Black Brick 1 x 2', '47+48+49', 2]].concat(Array.apply(null, Array(44)).map(function (_, i) { return ['3023', 'Black Plate 1 x 2', String(i + 3), 1]; })), '10262': [['3023', 'Black Plate 1 x 2', '1', 6], ['3023', 'Black Plate 1 x 2', '2', 13], ['3023', 'Black Plate 1 x 2', '3', 2], ['3023', 'Black Plate 1 x 2', '4', 5],
       ['2780', 'Black Technic, Pin with Short Friction Ridges', '1', 27], ['2780', 'Black Technic, Pin with Short Friction Ridges', '2', 3], ['2780', 'Black Technic, Pin with Short Friction Ridges', '4', 1],
       ['15413', 'Black Tire 49.5 x 20', '4', 4], ['2637', 'Red Technic, Link 1 x 16', '1', 1], ['96874', 'Orange Brick and Axle Separator', 'Diverse', 1]] };
     function lgL(s) { s.lg = s.lg || { raekke: 1, dele: [], fotos: {} }; return s.lg; }

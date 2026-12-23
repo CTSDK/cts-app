@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.10.0';
+var VERSION = '2.11.0';
 
 // ---------- Faner ----------
 var FANE = {
@@ -3443,11 +3443,12 @@ function lgOverfoer_(f, s, tekst, komplet) {
 //  "Poser opsætning": A SKU · B Antal poser · C Diverse-pose (✓) · D Løse dele (✓ = start med pose 1; ellers bygget = start med sidste pose).
 //  "Poser plan" (2.10.0): A SKU · B Item No · C Del · D Pose · E Skal i posen – kopieret fra den rene listes fane "Poser", når sættet startes.
 // Den rene liste kan have fanen "Poser" (talt op efter manualen): A Item No · B Beskrivelse · derefter kolonnerne "Pose 1".."Pose n" og evt. "Diverse".
+// 2.11.0: poser, der åbnes sammen i manualen, er én pose med navn som i manualen: kolonnen "Pose 1+2" → pose "1+2".
 // Planen er vejledende: der må lægges flere i en pose end planen siger (appen advarer), men aldrig mere end Skal være i alt.
-// Pose = "1".."n", "Diverse" (hvis valgt) eller "Monteret" (kun mærkatark – mærkaterne sidder på klodserne).
+// Pose = "1".."n" (eller "1+2"), "Diverse" (hvis valgt) eller "Monteret" (kun mærkatark – mærkaterne sidder på klodserne).
 // Fundet i "Dele" = summen af delens poser; ✓ = alt fordelt. En del kan ikke fordeles mere end Skal være.
 // Et sæt, der pakkes i poser, kan ikke samtidig tælles i den almindelige sortering (Fundet/✓ skrives kun herfra).
-var LGP_FANE = 'Poser', LGP_OPS_FANE = 'Poser opsætning', LGP_PLAN_FANE = 'Poser plan', LGP_MAKS = 30;
+var LGP_FANE = 'Poser', LGP_OPS_FANE = 'Poser opsætning', LGP_PLAN_FANE = 'Poser plan', LGP_MAKS = 60;
 var LGP_PAKKES = 'Sættet pakkes i poser – brug "Pak i poser".';
 function lgpFaner_(ss, opret) {
   var p = ss.getSheetByName(LGP_FANE), o = ss.getSheetByName(LGP_OPS_FANE);
@@ -3486,7 +3487,7 @@ function lgpPlan_(ss) {
 function lgpPlanLaes_(vaerdier, raekker) {
   if (!vaerdier.length) return [];
   var kol = [], ud = [], sum = {};
-  vaerdier[0].forEach(function (h, i) { var m = /^Pose (\d+)$/.exec(String(h).trim()); if (m) kol.push({ i: i, pose: String(Number(m[1])) }); else if (String(h).trim() === 'Diverse') kol.push({ i: i, pose: 'Diverse' }); });
+  vaerdier[0].forEach(function (h, i) { var m = /^Pose (\d+(?:\+\d+)*)$/.exec(String(h).trim()); if (m) kol.push({ i: i, pose: m[1].split('+').map(Number).join('+') }); else if (String(h).trim() === 'Diverse') kol.push({ i: i, pose: 'Diverse' }); });
   vaerdier.slice(1).forEach(function (v) {
     var nr = String(v[0]).trim(), del = String(v[1]).trim();
     if (!nr) return;
@@ -3530,12 +3531,21 @@ function lgpPakkes_(ss, sku) { var o = ss.getSheetByName(LGP_OPS_FANE); return !
 function lgpErMaerkat_(d) { return /sticker sheet/i.test(String(d.del)) || /stk\d*$/i.test(String(d.nr)); }
 function lgpSamme_(x, d) { return x.sku === d.sku && x.nr === d.nr && x.del === d.del; }
 // Poserne i fast orden: 1..n, Diverse, Monteret
-function lgpOrden_(pose) { return pose === 'Diverse' ? 1000 : pose === 'Monteret' ? 1001 : Number(pose) || 999; }
-function lgpGyldig_(pose, ops, del) {
+function lgpOrden_(pose) { return pose === 'Diverse' ? 1000 : pose === 'Monteret' ? 1001 : parseInt(pose, 10) || 999; }
+// Højeste nummer i en pose ("37+38+39" → 39; Diverse/Monteret → 0)
+function lgpHoej_(pose) { return /^\d+(\+\d+)*$/.test(pose) ? Math.max.apply(null, String(pose).split('+').map(Number)) : 0; }
+// Poser, der åbnes sammen efter planen: { "1": "1+2", "2": "1+2" }
+function lgpGrupper_(plan, sku) {
+  var g = {};
+  plan.forEach(function (x) { if (x.sku === sku && x.pose.indexOf('+') > 0) x.pose.split('+').forEach(function (n) { g[n] = x.pose; }); });
+  return g;
+}
+function lgpGyldig_(pose, ops, del, grupper) {
   if (pose === 'Monteret') return lgpErMaerkat_(del);
   if (pose === 'Diverse') return ops.diverse;
+  if (pose.indexOf('+') > 0) return Object.keys(grupper).some(function (n) { return grupper[n] === pose; });
   var n = Number(pose);
-  return /^\d+$/.test(pose) && n >= 1 && n <= ops.antal;
+  return /^\d+$/.test(pose) && n >= 1 && n <= ops.antal && !grupper[pose];
 }
 // Dele (kopier) med Fundet = summen af poserne (null = intet lagt i poser endnu) og ✓ = alt fordelt
 function lgpSummer_(dele, poser) {
@@ -3556,9 +3566,10 @@ function lgpIndhold_(dele, poser, sku) {
   return Object.keys(res).map(function (k) { return res[k]; }).sort(function (a, b) { return lgpOrden_(a.pose) - lgpOrden_(b.pose); });
 }
 // Tekst til Noter: Missing + del-noter (som sorteringen) + linjen om poserne
-function lgpTekst_(dele, ops) {
+function lgpTekst_(dele, ops, grupper) {
   var n = lgNoteTekst_(dele), t = n.tekst ? [n.tekst] : [];
-  t.push('Packed in numbered bags 1–' + ops.antal + ' matching the instructions' + (ops.diverse ? ' (+ misc bag)' : ''));
+  var sammen = Object.keys(grupper).length, fysiske = ops.antal - sammen + Object.keys(grupper).filter(function (n) { return grupper[n].split('+')[0] === n; }).length;
+  t.push((sammen ? 'Packed in ' + fysiske + ' bags, numbered 1–' : 'Packed in numbered bags 1–') + ops.antal + ' matching the instructions' + (sammen ? ' (bags opened together share one bag)' : '') + (ops.diverse ? ' (+ misc bag)' : ''));
   return { tekst: t.join('\n'), mangler: n.mangler };
 }
 
@@ -3573,12 +3584,12 @@ function lgPoseOpsaet_(d) {
   if (!gl) { try { lgpPlanSikr_(a.ss, sku, lgRenListe_(tilSaet_(findRaekke_(sku).r).setnr)); } catch (e) { /* uden plan */ } }   // sæt startet før planen fandtes
   lgpPlan_(a.ss).forEach(function (x) {
     if (x.sku !== sku) return;
-    if (x.pose === 'Diverse') diverse = true; else antal = Math.max(antal, Number(x.pose) || 0);
+    if (x.pose === 'Diverse') diverse = true; else antal = Math.max(antal, lgpHoej_(x.pose));
   });
   var loes = typeof d.loes === 'boolean' ? d.loes : !!(gl && gl.loes);
   var brugt = L.poser.filter(function (p) { return p.sku === sku && p.antal > 0; });
   brugt.forEach(function (p) {
-    if (/^\d+$/.test(p.pose) && Number(p.pose) > antal) throw fejl_('Pose ' + p.pose + ' har allerede dele – tøm den først.');
+    if (lgpHoej_(p.pose) > antal) throw fejl_('Pose ' + p.pose + ' har allerede dele – tøm den først.');
     if (p.pose === 'Diverse' && !diverse) throw fejl_('Diverse-posen har allerede dele – tøm den først.');
   });
   var f = lgpFaner_(a.ss, true);
@@ -3614,7 +3625,7 @@ function lgPose_(d) {
   if (!a) throw fejl_('Sorteringsarket for køb ' + d.dato + ' findes ikke.');
   var x = lgFind_(a.sh, d), L = lgpLaes_(a.ss), ops = L.ops[x.sku], pose = String(d.pose || '').trim(), antal = Number(d.antal);
   if (!ops) throw fejl_('Vælg først antal poser for ' + x.sku + '.');
-  if (!lgpGyldig_(pose, ops, x)) throw fejl_(pose === 'Monteret' ? 'Kun mærkatark kan markeres som monteret.' : 'Posen "' + pose + '" findes ikke for ' + x.sku + '.');
+  if (!lgpGyldig_(pose, ops, x, lgpGrupper_(lgpPlan_(a.ss), x.sku))) throw fejl_(pose === 'Monteret' ? 'Kun mærkatark kan markeres som monteret.' : 'Posen "' + pose + '" findes ikke for ' + x.sku + '.');
   if (!(antal >= 0 && Math.floor(antal) === antal)) throw fejl_('Antal skal være et helt tal (0 eller mere).');
   var mine = L.poser.filter(function (p) { return lgpSamme_(p, x); }), her = mine.filter(function (p) { return p.pose === pose; });
   var andre = mine.reduce(function (s, p) { return s + (p.pose === pose ? 0 : p.antal); }, 0);
@@ -3647,7 +3658,7 @@ function lgPoseFaerdig_(d) {
   if (!raa.length) throw fejl_('Sættet er ikke startet i sorteringen.');
   var poser = L.poser.filter(function (p) { return p.sku === s.sku; });
   var dele = lgpSummer_(raa, poser).map(function (x) { if (x.fundet === null) x.fundet = 0; return x; });
-  var t = lgpTekst_(dele, ops), komplet = t.mangler === 0;
+  var t = lgpTekst_(dele, ops, lgpGrupper_(lgpPlan_(a.ss), s.sku)), komplet = t.mangler === 0;
   if (d.vis === true) {
     var ikke = dele.filter(function (x) { return x.skal - x.fundet > 0; }).map(function (x) { return { nr: x.nr, del: x.del, mangler: x.skal - x.fundet, type: x.type }; });
     return { sku: s.sku, tekst: t.tekst, komplet: komplet, mangler: t.mangler, ikkeLagt: ikke, poser: lgpIndhold_(raa, poser, s.sku), antal: ops.antal, diverse: ops.diverse };

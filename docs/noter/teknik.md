@@ -10,16 +10,16 @@
   `Beskaer` valg.ramme / valg.serie. "Ikke sendt" = status `kladde` i udbakken (sendes aldrig af sig selv).
 
 ## Maskinrum (Google Apps Script)
-- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (nu **2.8.1** ✅ indkopieret og kørt 15-12).
+- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (hos Thomas: **2.10.0** ✅ indkopieret 23-12; 2.11.0 bygget, ikke lagt ud).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
-- **Faste kodetrin for Thomas (altid sådan):** (1) åbn https://raw.githubusercontent.com/CTSDK/cts-app/main/apps-script/Code.gs, (2) Ctrl+Shift+R og tjek versionen,
+- **Faste kodetrin for Thomas (altid sådan):** (1) åbn linket fra Claude med det fulde commit-nummer (`raw.githubusercontent.com/CTSDK/cts-app/<commit>/apps-script/Code.gs` – `main`-linket kan vise den gamle version i 5 min; Claude tjekker versionen først og giver først trinene EFTER udlægning), (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
   (5) evt. test. Menuændringer kræver kun gem. Send ikke filer i stedet.
 - Kald (udvalg): Nyt LEGO `nytKoeb`, `nytFoto`, `nytLager` (hentAlt giver `nyt`); fotos `fotoListe`, `fotoHent`, `fotoSlet`, `fotoErstat`, `fotoRaekkefoelge`
   (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; poser `lgPoseOpsaet`, `lgPose`, `lgPoseFaerdig` (2.9.0); retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
 - `synkNoter` kopierer noterne fra GitHub til Drive `CTS/Noter` (fast liste `NOTER` øverst i Code.gs; fra 2.8.1 også undernoterne og web-noten fra cts-web – fuld adresse).
   Ny note? Tilføj den til `NOTER` (kræver kodeindkopiering).
-- Playmobil-koden er fjernet i maskinrum 2.10.0 (lagt ud 23-12, ikke indkopieret endnu). Ubrugte rester i appen (js/api.js, js/data.js) er ikke fjernet.
+- Playmobil-koden er fjernet i maskinrum 2.10.0 (indkopieret 23-12). Ubrugte rester i appen (js/api.js, js/data.js) er ikke fjernet.
 
 ## Formler i Sheets
 - Ligger i overskriftsrækken som `LET(... INDIRECT("'Fane'!X3:X") ...)` (tåler rækkeindsættelse).

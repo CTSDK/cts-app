@@ -1,4 +1,4 @@
-// Maskinrum 2.10.0 "Pak i poser": kører lgPoseOpsaet_, lgPose_, lgPoseFaerdig_ m.fl. fra Code.gs mod et opdigtet sorteringsark.
+// Maskinrum 2.11.0 "Pak i poser": kører lgPoseOpsaet_, lgPose_, lgPoseFaerdig_ m.fl. fra Code.gs mod et opdigtet sorteringsark.
 // Kør: node tests/poser-gs.test.js
 const assert = require('assert');
 const src = require('fs').readFileSync(require('path').join(__dirname, '../apps-script/Code.gs'), 'utf8');
@@ -70,7 +70,7 @@ let { dele, ss } = nulstil();
 let h = f.lgHent_('250000');
 assert.deepStrictEqual(h.poser, []); assert.deepStrictEqual(h.opsaet, {});
 assert.throws(() => f.lgPose_(Object.assign(del('3023', PLADE), { pose: '6', antal: 1 })), /Vælg først antal poser/);
-assert.throws(() => f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 0 }), /1 til 30/);
+assert.throws(() => f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 0 }), /1 til 60/);
 assert.throws(() => f.lgPoseOpsaet_({ dato: '250000', sku: '250000-9999', antal: 6 }), /ikke startet/);
 
 // Opsætning: 6 poser → faner oprettes, gammel optælling i Dele nulstilles (kun 7965), noter bevares
@@ -200,4 +200,19 @@ assert.throws(() => f.lgpPlanLaes_([PL[0], ['3023', PLADE, 'to']], [{ nr: '3023'
 ({ dele, ss } = nulstil()); T.kilde = kilde(null);
 h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 6 });
 assert.deepStrictEqual(h.plan, []); assert.strictEqual(ss.getSheetByName('Poser plan'), null);
-console.log('Pak i poser (maskinrum 2.10.0): OK');
+
+// ---- 2.11.0: poser, der åbnes sammen ("Pose 1+2"), og op til 60 poser ----
+const PG = [['Item No', 'Beskrivelse', 'Pose 1+2', 'Pose 3', 'Pose 47+48+49', 'Diverse'], ['3023', PLADE, 20, 10, 30, ''], ['2723', DISK, '', 5, '', 1], ['sw0011a', CHEW, 1, '', '', '']];
+({ dele, ss } = nulstil()); T.kilde = kilde(PG); T.indkoeb['250000-7965'].v[0] = '250000-7965';
+h = f.lgPoseOpsaet_({ dato: '250000', sku: '250000-7965', antal: 1, loes: true });
+assert.deepStrictEqual(h.opsaet['250000-7965'], { antal: 49, diverse: true, loes: true });
+assert.deepStrictEqual(h.plan.map(p => p.nr + '/' + p.pose + '/' + p.antal), ['3023/1+2/20', '3023/3/10', '3023/47+48+49/30', '2723/3/5', '2723/Diverse/1', 'sw0011a/1+2/1']);
+r = f.lgPose_(Object.assign(del('3023', PLADE), { pose: '1+2', antal: 20 })); assert.strictEqual(r.del.fundet, 20);
+r = f.lgPose_(Object.assign(del('3023', PLADE), { pose: '47+48+49', antal: 40 })); assert.strictEqual(r.del.ok, true);
+['1', '2', '48', '1+3', '3+4', '50', '+', '1+'].forEach(p => assert.throws(() => f.lgPose_(Object.assign(del('2723', DISK), { pose: p, antal: 1 })), /findes ikke/, p));
+r = f.lgPose_(Object.assign(del('2723', DISK), { pose: '4', antal: 1 })); assert.strictEqual(r.del.fundet, 1);
+v = f.lgPoseFaerdig_({ sku: '250000-7965', vis: true });
+assert.deepStrictEqual(v.poser.map(p => p.pose), ['1+2', '4', '47+48+49'], 'rækkefølge');
+assert.ok(v.tekst.includes('Packed in 46 bags, numbered 1–49 matching the instructions (bags opened together share one bag) (+ misc bag)'), v.tekst);
+assert.throws(() => f.lgPoseOpsaet_({ dato: '250000', sku: '250000-8036', antal: 61 }), /1 til 60/);
+console.log('Pak i poser (maskinrum 2.11.0): OK');

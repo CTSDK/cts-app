@@ -378,6 +378,10 @@ body.laast { overflow: hidden; }
 .lgp-bar button small { display: block; font-size: 11px; font-weight: 500; font-family: system-ui, sans-serif; color: var(--daempet); }
 .lgp-bar button.til { background: var(--navy); color: #fff; border-color: var(--navy); }
 .lgp-bar button.til small { color: rgba(255,255,255,.85); }
+.lgp, .lgp > *, .lgp-bar.mange { min-width: 0; }
+.lgp { grid-template-columns: minmax(0, 1fr); }
+.lgp-bar.mange { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lgp-bar.mange button { flex: 0 0 auto; min-width: 64px; padding: 2px 10px; }
 .lgp-bar button.ny { font: 600 13px system-ui, sans-serif; border-style: dashed; color: var(--navy); }
 .pm-del .lgp-fordeling { font-size: 12px; color: var(--navy); font-weight: 600; }
 .pm-taeller .lg-mont, .pm-del .lg-mont { width: auto; height: 44px; font-size: 15px; padding: 0 14px; flex: none; border-radius: 10px; border: 1.5px solid var(--kant); background: var(--kort); font-weight: 600; cursor: pointer; }
