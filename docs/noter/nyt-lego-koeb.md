@@ -3,7 +3,7 @@
 Læses ved bilag, fakturaer, cashback og opgørelser for Nyt LEGO. Hører under Lego (`lego.md` → "Nyt LEGO": model, kolonner og regler).
 Arket er sandheden – her står kun det, der ikke kan ses i arket (hvad der mangler, hvad der er aftalt, kilder).
 
-## Mangler og åbne spørgsmål (pr. 15-12)
+## Mangler og åbne spørgsmål (pr. 23-12)
 - **Manglende fakturaer** (Thomas videresender → Claude laver bilag, konto 2020, næste bilagsnr i okonomi.md, og fylder Fakturanr./beløb):
   9 LEGO.com-ordrer fra 20.–27.11 + restordrerne 11387 i T525003578 (K105) og T525539507 (K117) – se listerne nedenfor.
   Amazon.de 40809 ×3 (K130): kronebeløbet, når det er trukket (mailen ligger under etiketten Varekøb nye sæt).
@@ -14,10 +14,15 @@ Arket er sandheden – her står kun det, der ikke kan ses i arket (hvad der man
 
 ## Rigtige penge
 - **Pr. 04-12** (arkets række 1): betalt 87.321,12 kr (inkl. fragt) − cashback 2.027,40 − optjente point 58.484 p (2.924,20 kr) = **82.369,52 kr**.
-- 15-12: betalt nu 86.331,12 efter retur 10367 + tulli-rabat – læs række 1 igen ved næste opgørelse.
+- 23-12: række 1 = 90.731,12 kr i linjebeløb, 90.703,72 kr købspris i alt. Læs række 1 igen ved næste opgørelse.
 
 ## Indhold og historik
-- **Indhold pr. 15-12:** 132 linjer (K001–K132), **204 sæt** (række 1: 86.331,12 kr), 77 lagernumre.
+- **Indhold pr. 23-12:** 139 linjer (K001–K139), **209 sæt**, 83 lagernumre.
+- **Private køb af nye, forseglede sæt (fra 23-12):** skrives i Nyt LEGO køb (ikke i Indkøb), butik "Privat"/"Privat (DBA)"/"Privat (Facebook)", ordrenr. = MobilePay-nr.,
+  konto **2010**. Købes flere sæt for ét beløb: spørg Thomas om prisen pr. sæt (eller BrickLinks gennemsnitspris for nye) – fordel ikke selv.
+  K135 11373 + K136 10354 (B199, 1.500 kr delt efter BrickLink-gennemsnit 378/1.576; B199 dækker også brugt 10316, 2.000 kr) ·
+  K137 40693 1.500 kr (B200, **gemmes til senere salg**, ca. 2.000 kr på eBay ifølge Thomas) · K138 40761 650 kr + K139 40893 750 kr (B202, købt 20-12).
+- **Historik:**
   **Rettet 15-12 (Thomas' ja):** K064 ToySpace 10367 = 0 stk (sendt retur, skadet under fragt; kreditnota −692 = B190; O66 `=IF(I66=0;"";N66/I66)` så MIN i lager ignorerer den);
   K001/K002 tulli: 20 % rabat for skadede kasser trukket fra (kreditnota DK26_00448 −248 = B191; K001 887,80, K002 739,20; gamle tal i U);
   K126 76470 ×2: faktura 1247668586 (979,92, B189) – restordren er leveret/faktureret 10-12.

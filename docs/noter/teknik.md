@@ -10,7 +10,7 @@
   `Beskaer` valg.ramme / valg.serie. "Ikke sendt" = status `kladde` i udbakken (sendes aldrig af sig selv).
 
 ## Maskinrum (Google Apps Script)
-- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (hos Thomas: **2.10.0** ✅ indkopieret 23-12; 2.11.0 lagt ud 23-12, ikke indkopieret endnu).
+- Bundet til regnearket **cts-app** (Drive-mappen `CTS`). Kode: `apps-script/Code.gs`, version i `VERSION` (hos Thomas: **2.11.0** ✅ indkopieret 23-12).
   Webapp "Udfør som: Mig", adgang "Alle"; alle kald kræver API-nøgle (Script Properties).
 - **Faste kodetrin for Thomas (altid sådan):** (1) åbn linket fra Claude med det fulde commit-nummer (`raw.githubusercontent.com/CTSDK/cts-app/<commit>/apps-script/Code.gs` – `main`-linket kan vise den gamle version i 5 min; Claude tjekker versionen først og giver først trinene EFTER udlægning), (2) Ctrl+Shift+R og tjek versionen,
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
@@ -38,10 +38,11 @@
 ## Netværk og opslag udefra
 - **Rebrickable:** API-nøgle som netværkshemmelighed (bruges automatisk); rebrickable.com, cdn.rebrickable.com og img.bricklink.com er tilladt.
 - **Brickset-sider** læses direkte med curl (testet 04-12, fx brickset.com/sets/10367-1 → navn, tema, år, klodser, RRP £/$/€, Launch/exit, EAN).
+- **23-12: API'et gav 403 (Cloudflare) herfra; sæt-siderne virkede med `curl -A 'Mozilla/5.0'`** – brug dem, hvis API'et afviser.
 - **Brickset API v3** (https://brickset.com/api/v3.asmx/{metode}, `apiKey`): nøgle i miljøvariabel `BRICKSET_API_KEY` (vis ALDRIG værdien). ✅ Testet og brugt 04-12
   (getSets med flere sæt pr. kald – tæller i daglig grænse; checkKey tæller ikke). Giver rating, stemmer, tema, klodser, RRP € (DE), forventet udgår (skøn).
 - **Brickset /buy med dansk cookie** giver LEGO.com DK-priser og vejl. pris i kr – se `priser.md`.
 - Blokeret/ubrugeligt: lego.com, Proshop, Prisjagt, Saxo (403), PriceRunner (bot-blok), BR/Elgiganten (JS), Coolshop (ikke i netværk), skat.dk.
-  Virker: Toyspace, Legekæden (`Cts-tilbud/hent.py`). ctsdk.github.io kan ikke åbnes herfra (siden kan ikke ses live af Claude).
+  Virker: Toyspace, Legekæden (`Cts-tilbud/hent.py`) og **ctsdk.github.io** (tilladt 23-12 → tjek siden live efter hver udlægning).
 - **Gmail → Drive:** download_gmail_attachment → kopi under /home/user → Drive create_file med `sha256:<hash>:<sti>` (virker ikke fra /root-stier).
   Mails uden PDF → print mailens HTML til PDF med Playwright.

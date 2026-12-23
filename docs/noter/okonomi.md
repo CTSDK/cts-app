@@ -1,6 +1,6 @@
 # Område: Økonomi (overordnet for hele CTS)
 
-Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.8.0). Bilag til **B198** (næste B199). Varekøb af nye sæt (konto 2020) fra 27-11.
+Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.11.0). Bilag til **B202** (næste B203). Varekøb af nye sæt (konto 2020) fra 27-11.
 
 ## Sådan er det nu
 - **CTS Økonomi** (id `1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`, mappe `CTS/Økonomi`): Overblik, Bilag, Udgifter 2025/2026, Skat 2025/2026,
@@ -34,14 +34,14 @@ Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.8.0
 - 2025-bilag har gamle navne (`2026-09-02 - 3030 - CoolRunner Latina IT - 191,53 DKK.pdf`); 2026 er omdøbt 15-12. Nye: **bilagsnr forrest**,
   fx `B159 261012 Fragt CoolRunner 000110673818 01-15293-04134.pdf`, `B155 261009 eBay 01-15293-04134 251001-6695.pdf`.
 - **Dokumentation til et bilag** (fx DBA-/Messenger-samtale om et køb): samme bilagsnr, filnavn `B166 260916 Varekøb DBA-tråd.pdf`, samme mappe (2026: Bilag 2026).
-  Thomas laver hele samtalen som én PDF med Chrome-udvidelsen **GoFullPage** (virker, testet af Thomas 08-11) og lægger den direkte i Drive Indbakke.
+  Sætter Thomas samtalen ind som tekst, laver Claude en afskrift som PDF (mærket "afskrift", brugt 23-12). Ellers: Thomas laver hele samtalen som én PDF med Chrome-udvidelsen **GoFullPage** (virker, testet af Thomas 08-11) og lægger den direkte i Drive Indbakke.
 - **Vi starter på en frisk (Thomas 08-11):** den gamle Claudes regler (Bilagssystem, afregningsbilag osv.) gælder IKKE. Gamle filer bevares kun som arkiv.
 - **Varekøb dokumenteres med:** (1) betalingskvitteringen (fx MobilePay) og (2) samtalen om købet (DBA/Messenger, én PDF via GoFullPage) – samme bilagsnr.
 - **Intet CVR-nummer endnu** → køb og salg er Thomas' private. Når CTS ApS oprettes med CVR, sælger Thomas det resterende lager direkte til CTS ApS.
 
 ## Bilagsnumre
 - **B001, B002 …, én serie pr. år, starter forfra.** Fælles for salg, fragt, udgifter, varekøb. Salg: kolonne P (fx "B155, B159" = eBay + fragt). Udgifter: kolonne A.
-- 2025: B001–B028 brugt → næste **B029**. 2026: B001–B178 brugt (B169–B178 = varekøb af nye sæt 27-11: LEGO 1246808182/1246664993, Proshop, tulli, ToySpace ×4, BR ×2; ✅ Udfør bilagsplan kørt af Thomas 27-11); B179–B183 = LEGO-fakturaer 1246918723/24/25 (27-11), 1242396252 (13-03), 1244279515 (13-07); ✅ kørt 28-11; B184–B188 = LEGO-fakturaer 1246960917/15/16 (01-12) + føtex 0913482765/0913482772 (04-12); ✅ kørt af Thomas 04-12; B189–B191 = LEGO 1247668586 (76470 ×2), kreditnota ToySpace (10367 retur), kreditnota tulli (rabat) – kørt 15-12; B192–B195 = eBay-salg 6633 (20-11, + CoolRunner 67,81) og 6509 (14-12, + CoolRunner 153,71) – kørt 15-12; B196–B197 = LEGO-fakturaer 1247342458/1247342456 (11387 restordrer, 04-12) – kørt 15-12; B198 = varekøb **261221** (10262 James Bond Aston Martin DB5, 600 kr, konto 2010, privat sælger via DBA): MobilePay-kvittering + DBA-tråd (bilag til bilag) – kørt 21-12; købet står i DB, Indkøb og Indkøbslog → næste **B199**. Alle salg 2026 har bilagsnr (pr. 07-11).
+- 2025: B001–B028 brugt → næste **B029**. 2026: B001–B178 brugt (B169–B178 = varekøb af nye sæt 27-11: LEGO 1246808182/1246664993, Proshop, tulli, ToySpace ×4, BR ×2; ✅ Udfør bilagsplan kørt af Thomas 27-11); B179–B183 = LEGO-fakturaer 1246918723/24/25 (27-11), 1242396252 (13-03), 1244279515 (13-07); ✅ kørt 28-11; B184–B188 = LEGO-fakturaer 1246960917/15/16 (01-12) + føtex 0913482765/0913482772 (04-12); ✅ kørt af Thomas 04-12; B189–B191 = LEGO 1247668586 (76470 ×2), kreditnota ToySpace (10367 retur), kreditnota tulli (rabat) – kørt 15-12; B192–B195 = eBay-salg 6633 (20-11, + CoolRunner 67,81) og 6509 (14-12, + CoolRunner 153,71) – kørt 15-12; B196–B197 = LEGO-fakturaer 1247342458/1247342456 (11387 restordrer, 04-12) – kørt 15-12; B198 = varekøb **261221** (10262 James Bond Aston Martin DB5, 600 kr, konto 2010, privat sælger via DBA): MobilePay-kvittering + DBA-tråd (bilag til bilag) – kørt 21-12; købet står i DB, Indkøb og Indkøbslog; B199–B202 = private køb 20.–21-12 (konto 2010; B199 3.500, B200 1.500, B201 200 løse dele, B202 1.400), hver med MobilePay-kvittering + samtale – kørt og tjekket 23-12 → næste **B203**. Alle salg 2026 har bilagsnr (pr. 07-11).
 - Uafklaret: kalenderår eller regnskabsår (spørg revisor).
 
 ## Sådan arbejder vi (testet 07-11)

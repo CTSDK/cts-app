@@ -30,6 +30,8 @@ Status pr. 15-12-2026: app **v42** + maskinrum **2.8.1**. Beskriver hvordan det 
   N Lagerstatus, O Salgsdato, P Salgspris, Q Noter, R Værdikilde, S Vejledning, T Komplet, U Fast købspris, V Foto-SKU, W Listet. Data fra række 3.
   A, D, F, N er formler. SKU = ÅÅMMDD-setnr (+ -a/-b ved ens sæt i samme køb).
 - **Indkøbslog:** A dato, B pris, C skattepligt, D noter, E–L formler, M mappe-id.
+- **Indkøb F (købspris)** = fast pris i U; uden U deles resten af købets pris (Indkøbslog B) efter værdi. Køb **261221** = 2.800 kr: 10262 fast 600, 10316 fast 2.000,
+  200 kr løse dele (ufordelt – kan lægges på sæt, der senere findes i dem). De nye sæt fra samme dag står i Nyt LEGO køb.
 - **Salg 2025/2026:** data fra række 4. **DB:** A Lego number, B navn, C tema, D undertema, E år, F "Tilføjet i appen <dato>". Header række 2.
 - **Nyt LEGO køb** og **Nyt LEGO lager** (fra 27-11) – se afsnittet "Nyt LEGO".
 - Også: Lager, DB Salgspriser, eBay-afstemning, Kontrol, Foto-import, Ikke matchet. (Udgifter, Skat, Kontoplan → CTS Økonomi 08-11.)
@@ -96,8 +98,7 @@ Thomas køber sæt, der er ved at udgå (LEGO.com, BR, Proshop, ToySpace, tulli 
   Skattemæssig behandling af point **ikke tjekket** – venter (Thomas 28-11); spørg revisor ved CVR. Thomas: point har værdi og er en del af økonomien. Mailtider er 1 time bagud → LEGO-ordrer kl. 23:xx hører til næste dag.
 - **Salg (først købt, først solgt):** appen sælger lagernummeret; maskinrummet vælger ældste købslinje med sæt tilbage og skriver SKU `N-21348.K015` i Salg.
   Salg 2026 E (indkøbspris) slår op i "Nyt LEGO køb" via linje-id; N (skattepligtigt) = "Ja" for N-. (Formlerne rettet direkte i arket 27-11 + i Code.gs formlerSalg_.)
-- **Status pr. 15-12:** 132 linjer (K001–K132), **204 sæt**, 77 lagernumre (række 1: betalt 86.331,12 kr). Køb, manglende fakturaer, cashback,
-  point og rigtige penge: **`nyt-lego-koeb.md`**.
+- Status, private køb, manglende fakturaer, cashback, point og rigtige penge: **`nyt-lego-koeb.md`**.
 - **I appen:** Nyt sæt → Nyt ubrugt sæt: dato, butik, ordre-/fakturanr., cashback %, point-faktor; linjer med sæt nr., antal, stykpris (0 tilladt, tomt = fejl),
   Gave-knap og **notefelt pr. sæt** (skrives forrest i U Noter). Knap **"Eget LEGO – ingen købsdato (250000)"** → dato og butik låses, ingen butik.
   Lager → Nyt LEGO: antal pr. lagernummer → tryk → fotos af kassen. Registrér salg: skriv `N-21348` (samme lagernr flere gange, højst antal på lager).

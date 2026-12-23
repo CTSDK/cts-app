@@ -9,11 +9,10 @@ Status: i appen siden v23 ✅ 15-11; billeder af dele v27 ✅ 20-11; hurtig-knap
   Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
   Lære: en figur, der mangler dele, lægges i en pose (fx Diverse) med note om hvad der mangler – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
-- **Posetal fra manualen (v44 + maskinrum 2.10.0) – lagt ud, kopieret ind og prøvet af Thomas 23-12 ("det virker"; testdelene taget ud igen).** Næste: 10262 pakkes som **løse dele** (pose 1 først).
-- **Mange poser / poser der åbnes sammen (v45 + 2.11.0): testet i test-tilstand og lagt ud 23-12, ikke prøvet hos Thomas endnu.** Næste: Thomas kopierer maskinrum 2.11.0 ind.
-  **10316 må ikke startes i appen før det** (2.10.0 læser kun kolonner med ét posenummer og kopierer planen kun én gang).
+- **Posetal fra manualen: v45 + maskinrum 2.11.0 er på plads hos Thomas (23-12).** 10262: prøvet ("det virker"), testdelene taget ud igen. 10316: 49 poser → 37 set i appen.
+  **Næste (Thomas):** 10262 pakkes som **løse dele** (pose 1 først); 10316 må nu startes (alle 19 figurbilleder ligger i billedmappen, tjekket 23-12). Selve pakningen er ikke bekræftet for nogen af dem.
 - **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
-- Køb **261221** (to sæt: 10262 og 10316; 10316 skrevet ind 23-12 med fast købspris, mangler bilag, værdi €, æske og vejledning): 10262's rene liste klar 21-12 med billeder til alle 312 dele (se "Lister der findes"). Ikke startet i appen endnu.
+- Køb **261221**: 10262 og 10316 (begge brugte, i Indkøb, bilag B198/B199). **Mangler for 10316 (spørg Thomas):** følger original æske og vejledning med? Værdi i € (med kilde).
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`). Testkøbet 261110 er slettet helt 20-11.
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
 - Idé (05-12, ikke aftalt – spørg Thomas): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked.
