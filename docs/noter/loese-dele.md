@@ -1,6 +1,6 @@
 # Lego: Løse dele (lager over dele og figurer)
 
-Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** + maskinrum **2.12.0** er lagt ud 25-12 (testet simuleret). Maskinrummet er **ikke indkopieret hos Thomas endnu** – først derefter virker "Løse dele" i appen.
+Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** + maskinrum **2.12.0** er lagt ud 25-12 (testet simuleret). ✅ Maskinrum indkopieret; Thomas lagde de første 5 slags sandfarvede plader ind 25-12, tjekket i arket. "Brug fra lager" er ikke prøvet på et rigtigt sæt.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.
@@ -31,5 +31,5 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas: indkopiering af 2.12.0 (faste kodetrin i teknik.md) → test med én rigtig del.
+1. Første rigtige "Brug fra lager" i Sortér dele → Claude tjekker Løse dele, loggen og sorteringsarket.
 2. Thomas sender dele – helst figurer og dele med tryk først. Claude leder efter sæt.
