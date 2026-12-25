@@ -494,6 +494,39 @@
           if (!/^3005-/.test(n)) res[n] = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
         }); return { billeder: res };
       },
+      // Løse dele (samme regler som maskinrummet 2.12.0: ldHent_, ldGem_, ldBrug_)
+      ldHent: function () { var s = laes(); return { dele: (s.ld || []).map(function (x, i) { return Object.assign({ r: i + 3 }, x); }) }; },
+      ldGem: function (d) {
+        var s = laes(); s.ld = s.ld || [];
+        var type = d.type === 'Minifigur' ? 'Minifigur' : 'Del', stand = Number(d.stand) || 8;
+        if (!String(d.nr || '').trim()) throw srv('Delnummer mangler.');
+        if (!String(d.koeb || '').trim()) throw srv('Vælg hvilket køb delen kommer fra.');
+        if (type === 'Del' && !d.farve) throw srv('Vælg en farve.');
+        if (d.antal !== undefined && !(d.antal >= 0 && Math.floor(d.antal) === d.antal)) throw srv('Antal skal være et helt tal (0 eller mere).');
+        var find = function (st) { return s.ld.find(function (y) { return y.koeb === String(d.koeb) && y.nr === d.nr && y.farve === (d.farve || '') && y.type === type && y.stand === st; }); };
+        var x = find(stand);
+        if (d.nyStand !== undefined) {
+          var maal = find(d.nyStand);
+          if (!x && !maal) throw srv('Delen ' + d.nr + ' findes ikke i Løse dele.');
+          if (x && d.nyStand !== stand) { if (maal) { maal.antal += x.antal; s.ld.splice(s.ld.indexOf(x), 1); } else x.stand = d.nyStand; }
+        } else if (!x) s.ld.push({ koeb: String(d.koeb), nr: d.nr, navn: d.navn || '', farve: d.farve || '', type: type, antal: d.antal || 0, stand: stand, placering: d.placering || '', note: d.note || '', farveId: d.farveId === undefined ? '' : d.farveId, billede: d.billede || '' });
+        else ['antal', 'placering', 'note'].forEach(function (k) { if (d[k] !== undefined) x[k] = d[k]; });
+        skriv(s); return H.ldHent();
+      },
+      ldBrug: function (d) {
+        var s = laes(), g = lgL(s), v = d.vare || {}; s.ld = s.ld || []; s.ldLog = s.ldLog || [];
+        var x = g.dele.find(function (y) { return y.sku === d.sku && y.nr === d.nr && y.del === d.del; });
+        if (!x) throw srv('Delen findes ikke i sorteringsarket.');
+        var ud = function () { var c = Object.assign({}, x); delete c.dato; return { del: c, dele: H.ldHent().dele }; };
+        if (s.ldLog.some(function (l) { return l.id === d.id; })) return ud();
+        if ((g.ops || {})[x.sku]) throw srv(PAKKES);
+        var vare = s.ld.find(function (y) { return y.koeb === v.koeb && y.nr === v.nr && y.farve === v.farve && y.type === v.type && y.stand === v.stand; });
+        if (!vare || vare.antal < d.antal) throw srv('Der er kun ' + (vare ? vare.antal : 0) + ' stk. på lager.');
+        if ((x.fundet || 0) + d.antal > x.skal) throw srv('Der mangler ikke så mange.');
+        vare.antal -= d.antal; x.fundet = (x.fundet || 0) + d.antal;
+        s.ldLog.push({ id: d.id, koeb: vare.koeb, nr: vare.nr, antal: d.antal, sku: x.sku });
+        skriv(s); return ud();
+      },
       lgUploadFoto: function (d) {
         var s = laes(), g = lgL(s);
         if (!d.billede) throw srv('Intet billede.');

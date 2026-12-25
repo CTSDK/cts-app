@@ -16,7 +16,7 @@
   (3) Ctrl+A → Ctrl+C → Apps Script → Ctrl+A → Ctrl+V → Ctrl+S, (4) Implementer → Administrer implementeringer → blyanten → Ny version → Implementer,
   (5) evt. test. Menuændringer kræver kun gem. Send ikke filer i stedet.
 - Kald (udvalg): Nyt LEGO `nytKoeb`, `nytFoto`, `nytLager` (hentAlt giver `nyt`); fotos `fotoListe`, `fotoHent`, `fotoSlet`, `fotoErstat`, `fotoRaekkefoelge`
-  (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; poser `lgPoseOpsaet`, `lgPose`, `lgPoseFaerdig` (2.9.0); retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
+  (type brugt/nyt/retro); sortering `lgStart`, `lgGem`, `lgGemAlle`, `lgBilleder`; poser `lgPoseOpsaet`, `lgPose`, `lgPoseFaerdig` (2.9.0); løse dele `ldHent`, `ldGem`, `ldBrug` (2.12.0, ikke lagt ud); retro `retroMaerker`, `retroOpretKoeb`, `retroHentKoeb`, `retroGemTing`, `retroUploadFoto`.
 - `synkNoter` kopierer noterne fra GitHub til Drive `CTS/Noter` (fast liste `NOTER` øverst i Code.gs; fra 2.8.1 også undernoterne og web-noten fra cts-web – fuld adresse).
   Ny note? Tilføj den til `NOTER` (kræver kodeindkopiering).
 - Playmobil-koden er fjernet i maskinrum 2.10.0 (indkopieret 23-12). Ubrugte rester i appen (js/api.js, js/data.js) er ikke fjernet.

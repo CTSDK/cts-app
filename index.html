@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/app.css?v=45">
+<link rel="stylesheet" href="css/app.css?v=46">
 </head>
 <body>
 <div id="testbanner" class="banner" hidden></div>
@@ -291,12 +291,38 @@
 <section id="v-nytlager" class="visning" hidden>
   <header class="top"><button class="tilbage" data-gaa="forside" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Lager</h2></header>
   <div class="indhold">
-    <div class="filtre lagerfaner" role="tablist" aria-label="Lager"><button type="button" role="tab" data-gaa="lager">Brugt</button><button type="button" role="tab" data-gaa="nytlager" class="til" aria-selected="true">Nyt LEGO</button></div>
+    <div class="filtre lagerfaner" role="tablist" aria-label="Lager"><button type="button" role="tab" data-gaa="lager">Brugt</button><button type="button" role="tab" data-gaa="nytlager" class="til" aria-selected="true">Nyt LEGO</button><button type="button" role="tab" data-gaa="ld">Løse dele</button></div>
     <div class="opsummering" id="nl-sum"></div>
     <button type="button" id="nl-mangler" class="nl-mangler" hidden></button>
     <label for="nl-find" class="skjult">Find sæt</label>
     <input id="nl-find" type="search" placeholder="Find sæt (nr., navn eller tema)" autocomplete="off">
     <div id="nl-liste" class="liste"></div>
+  </div>
+</section>
+
+<!-- ============ LØSE DELE ============ -->
+<section id="v-ld" class="visning" hidden>
+  <header class="top"><button class="tilbage" data-gaa="forside" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Lager</h2></header>
+  <div class="indhold">
+    <div class="filtre lagerfaner" role="tablist" aria-label="Lager"><button type="button" role="tab" data-gaa="lager">Brugt</button><button type="button" role="tab" data-gaa="nytlager">Nyt LEGO</button><button type="button" role="tab" data-gaa="ld" class="til" aria-selected="true">Løse dele</button></div>
+    <div class="opsummering" id="ld-sum"></div>
+    <div class="raekke2">
+      <div><label for="ld-koeb">Køb</label><select id="ld-koeb"></select></div>
+      <div><label for="ld-farve">Farve</label><select id="ld-farve"></select></div>
+    </div>
+    <div class="pm-soeg">
+      <input id="ld-q" type="search" placeholder="Søg del, fx plate 1x6 eller 3666" autocomplete="off" aria-label="Søg del eller figur">
+      <button id="ld-ryd" class="knap" type="button">Ryd</button>
+    </div>
+    <div class="filtre" role="group" aria-label="Filter">
+      <button type="button" data-ldfilter="alle" class="til">Alle</button><button type="button" data-ldfilter="dele">Dele</button><button type="button" data-ldfilter="figurer">Figurer</button>
+    </div>
+    <div id="ld-besked" class="besked fejl" role="alert" hidden></div>
+    <h3 id="ld-titel">På lager</h3>
+    <div id="ld-liste" class="pm-liste"></div>
+    <button id="ld-flere" class="knap" type="button" hidden>Vis flere</button>
+    <h3 id="ld-nye-titel" hidden>Tilføj fra kataloget</h3>
+    <div id="ld-nye" class="pm-liste"></div>
   </div>
 </section>
 
@@ -483,7 +509,7 @@
 <section id="v-lager" class="visning" hidden>
   <header class="top"><button class="tilbage" data-gaa="forside" aria-label="Tilbage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Lager</h2><button class="link" id="l-opdater">Opdater</button></header>
   <div class="indhold">
-    <div class="filtre lagerfaner" role="tablist" aria-label="Lager"><button type="button" role="tab" data-gaa="lager" class="til" aria-selected="true">Brugt</button><button type="button" role="tab" data-gaa="nytlager">Nyt LEGO</button></div>
+    <div class="filtre lagerfaner" role="tablist" aria-label="Lager"><button type="button" role="tab" data-gaa="lager" class="til" aria-selected="true">Brugt</button><button type="button" role="tab" data-gaa="nytlager">Nyt LEGO</button><button type="button" role="tab" data-gaa="ld">Løse dele</button></div>
     <label for="l-soeg" class="skjult">Søg</label>
     <input id="l-soeg" type="search" placeholder="Søg SKU, setnr, navn eller tema" autocomplete="off">
     <label for="l-tema" class="skjult">Tema</label>
@@ -514,7 +540,7 @@
       <span class="kort-tekst"><b>Indstillinger</b><small>Adresse og API-nøgle</small></span>
     </button>
   </nav>
-  <p class="hjaelp app-version">App-version 45</p>
+  <p class="hjaelp app-version">App-version 46</p>
 </section>
 
 <!-- ============ MENUBJÆLKE ============ -->
@@ -625,13 +651,13 @@
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="js/beregn.js?v=45"></script>
-<script src="js/retro.js?v=45"></script>
-<script src="js/api.js?v=45"></script>
-<script src="js/lokal.js?v=45"></script>
-<script src="js/data.js?v=45"></script>
-<script src="js/foto.js?v=45"></script>
-<script src="js/beskaer.js?v=45"></script>
-<script src="js/app.js?v=45"></script>
+<script src="js/beregn.js?v=46"></script>
+<script src="js/retro.js?v=46"></script>
+<script src="js/api.js?v=46"></script>
+<script src="js/lokal.js?v=46"></script>
+<script src="js/data.js?v=46"></script>
+<script src="js/foto.js?v=46"></script>
+<script src="js/beskaer.js?v=46"></script>
+<script src="js/app.js?v=46"></script>
 </body>
 </html>

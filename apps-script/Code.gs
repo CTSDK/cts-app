@@ -12,7 +12,7 @@
  * Formler skrives med engelsk syntaks; arket sættes midlertidigt til en_US imens.
  */
 
-var VERSION = '2.11.0';
+var VERSION = '2.12.0';
 
 // ---------- Faner ----------
 var FANE = {
@@ -87,7 +87,7 @@ var NOTER_KILDE = 'https://raw.githubusercontent.com/CTSDK/cts-app/main/';
 var NOTER = [['CLAUDE.md', 'CTS.md'], ['docs/noter/lego.md', 'lego.md'], ['docs/noter/retro.md', 'retro.md'],
   ['docs/noter/okonomi.md', 'okonomi.md'], ['docs/SAADAN.md', 'Sådan arbejder du med Claude.md'],
   ['docs/noter/sortering.md', 'lego – sortering.md'], ['docs/noter/nyt-lego-koeb.md', 'lego – nyt LEGO køb.md'],
-  ['docs/noter/priser.md', 'lego – priser.md'], ['docs/noter/teknik.md', 'teknik.md'],
+  ['docs/noter/loese-dele.md', 'lego – løse dele.md'], ['docs/noter/priser.md', 'lego – priser.md'], ['docs/noter/teknik.md', 'teknik.md'],
   ['https://raw.githubusercontent.com/CTSDK/cts-web/main/docs/noter/web.md', 'web.md']];
 function synkNoter() {
   var mappe = DriveApp.getFolderById(NOTER_MAPPE), res = [];
@@ -1962,6 +1962,10 @@ var HANDLINGER = {
   lgPoseFaerdig: function (d) { return medLaas_(function () { return lgPoseFaerdig_(d); }); },
   lgUploadFoto: function (d) { return medLaas_(function () { return lgUploadFoto_(d); }); },
   lgBilleder: function (d) { return lgBilleder_(d); },
+  // Løse dele (2.12.0)
+  ldHent: function () { return ldHent_(); },
+  ldGem: function (d) { return medLaas_(function () { return ldGem_(d); }); },
+  ldBrug: function (d) { return medLaas_(function () { return ldBrug_(d); }); },
   // Fotos i appen (2.7.0): vis, slet, rediger, rækkefølge – Nyt LEGO, brugt LEGO, Retro
   fotoListe: function (d) { return fotoListe_(d); },
   fotoHent: function (d) { return fotoHent_(d); },
@@ -3722,6 +3726,15 @@ function lgHentBillederKoer_(setnr, maxMs, fremdrift) {
       set[navn] = true; mangler.push({ navn: navn, url: url });
     });
   });
+  if (!setnr) {   // 2.12.0: også billeder til fanen "Løse dele"
+    var ldSh = SpreadsheetApp.getActive().getSheetByName(LD_FANE);
+    (ldSh ? ldLaes_(ldSh) : []).forEach(function (x) {
+      var url = x.billede, navn = lgBilledNavn_(x.nr, x.type, x.farveId);
+      if (url && !/^https:\/\//.test(url)) url = LG_BILLED_KILDE + url.replace(/^\/+/, '');
+      if (!/^https:\/\//.test(url) || findes[navn] || set[navn]) return;
+      set[navn] = true; mangler.push({ navn: navn, url: url });
+    });
+  }
   var hentet = 0, fejl = [];
   if (!mangler.length) vis('Ingen billeder mangler.');
   for (var i = 0; i < mangler.length; i += 25) {
@@ -3758,6 +3771,99 @@ function lgBilleder_(d) {
     var b = f.getBlob(); res[n] = 'data:' + (b.getContentType() || 'image/jpeg') + ';base64,' + Utilities.base64Encode(b.getBytes());
   });
   return { billeder: res };
+}
+
+// ---------- Løse dele (2.12.0, Thomas 25-12) ----------
+// Fanen "Løse dele" i cts-app: A Køb · B Delnr. (BrickLink) · C Navn · D Farve (BrickLink) · E Type (Del/Minifigur) · F Antal · G Stand (1–10) ·
+// H Placering · I Note · J Farve-id (BrickLink) · K Billede (Rebrickable). Data fra række 3. Én linje pr. køb + del + farve + type + stand.
+// Fanen "Løse dele log": A Dato · B Køb · C Delnr. · D Navn · E Farve · F Antal · G Til sæt (SKU) · H Note · I Id – dele flyttet til et sæt.
+var LD_FANE = 'Løse dele', LD_LOG = 'Løse dele log', LD_START = 3, LD_KOL = 11, LD_STAND = 8;
+
+function ldRaekke_(r, vis, val) {
+  return { r: r, koeb: String(vis[0]).trim(), nr: String(vis[1]).trim(), navn: String(vis[2]).trim(), farve: String(vis[3]).trim(), type: String(vis[4]).trim() || 'Del',
+    antal: Number(val[5]) || 0, stand: Number(val[6]) || LD_STAND, placering: String(vis[7]), note: String(vis[8]), farveId: val[9] === '' ? '' : Number(val[9]), billede: String(vis[10]).trim() };
+}
+function ldLaes_(sh) {
+  var n = sh.getLastRow() - LD_START + 1;
+  if (n < 1) return [];
+  var rg = sh.getRange(LD_START, 1, n, LD_KOL), vis = rg.getDisplayValues(), val = rg.getValues(), res = [];
+  for (var i = 0; i < n; i++) { var x = ldRaekke_(LD_START + i, vis[i], val[i]); if (x.nr) res.push(x); }
+  return res;
+}
+function ldHent_() { return { dele: ldLaes_(ark_(LD_FANE)) }; }
+function ldSamme_(x, d, stand) {
+  return x.koeb === String(d.koeb || '').trim() && x.nr === String(d.nr || '').trim() && x.farve === String(d.farve || '').trim() && x.type === (d.type === 'Minifigur' ? 'Minifigur' : 'Del') && x.stand === stand;
+}
+function ldStand_(v) {
+  var n = v === undefined || v === null || v === '' ? LD_STAND : Number(v);
+  if (!(n >= 1 && n <= 10 && Math.floor(n) === n)) throw fejl_('Stand skal være et helt tal fra 1 til 10.');
+  return n;
+}
+// d: {koeb, nr, navn, farve, type, stand, farveId, billede, antal?, placering?, note?, nyStand?} – antal er det nye antal (ikke en forskel), så et gentaget kald gør ingen skade.
+function ldGem_(d) {
+  var sh = ark_(LD_FANE), nr = String(d.nr || '').trim(), stand = ldStand_(d.stand), type = d.type === 'Minifigur' ? 'Minifigur' : 'Del';
+  if (!nr) throw fejl_('Delnummer mangler.');
+  if (!String(d.koeb || '').trim()) throw fejl_('Vælg hvilket køb delen kommer fra.');
+  if (type === 'Del' && !String(d.farve || '').trim()) throw fejl_('Vælg en farve.');
+  var antal = d.antal === undefined ? undefined : Number(d.antal);
+  if (antal !== undefined && !(antal >= 0 && Math.floor(antal) === antal)) throw fejl_('Antal skal være et helt tal (0 eller mere).');
+  var alle = ldLaes_(sh), x = alle.filter(function (y) { return ldSamme_(y, d, stand); })[0];
+  if (d.nyStand !== undefined) {
+    var ny = ldStand_(d.nyStand), maal = alle.filter(function (y) { return ldSamme_(y, d, ny); })[0];
+    if (!x && maal) return ldHent_();   // allerede flyttet (gentaget kald)
+    if (!x) throw fejl_('Delen ' + nr + ' findes ikke i Løse dele.');
+    if (ny !== stand) {
+      if (maal) {   // samme del findes med den stand: læg sammen
+        sh.getRange(maal.r, 6).setValue(maal.antal + x.antal);
+        sh.deleteRow(x.r);
+      } else sh.getRange(x.r, 7).setValue(ny);
+      SpreadsheetApp.flush();
+    }
+    return ldHent_();
+  }
+  if (!x) {
+    var r = Math.max(sh.getLastRow() + 1, LD_START);
+    if (r > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), 200);
+    sh.getRange(r, 1, 1, 5).setNumberFormat('@'); sh.getRange(r, 8, 1, 2).setNumberFormat('@');
+    sh.getRange(r, 1, 1, LD_KOL).setValues([[String(d.koeb).trim(), nr, retroTekst_(d.navn), retroTekst_(d.farve), type, antal || 0, stand,
+      retroTekst_(d.placering), retroTekst_(d.note), d.farveId === undefined || d.farveId === null ? '' : d.farveId, retroTekst_(d.billede)]]);
+  } else {
+    if (antal !== undefined) sh.getRange(x.r, 6).setValue(antal);
+    if (d.placering !== undefined) sh.getRange(x.r, 8).setNumberFormat('@').setValue(retroTekst_(d.placering));
+    if (d.note !== undefined) sh.getRange(x.r, 9).setNumberFormat('@').setValue(retroTekst_(d.note));
+  }
+  SpreadsheetApp.flush();
+  return ldHent_();
+}
+// Hører den løse del til denne linje i sorteringslisten? Samme nummer og farve (BrickLink-navnet i listen starter med farven). Figurer: samme nummer.
+function ldPasser_(x, del) {
+  if (x.nr.toLowerCase() !== del.nr.toLowerCase() || x.type !== del.type) return false;
+  return x.type === 'Minifigur' || (!!x.farve && del.del.indexOf(x.farve + ' ') === 0);
+}
+// "Brug fra lager": d {id, dato, r, sku, nr, del, antal, vare: {koeb, nr, farve, type, stand}} – lager −antal, Fundet +antal, linje i loggen. Samme id tæller kun én gang.
+function ldBrug_(d) {
+  var sh = ark_(LD_FANE), log = ark_(LD_LOG), id = String(d.id || ''), antal = Number(d.antal), v = d.vare || {};
+  if (!id) throw fejl_('Id mangler.');
+  var a = lgArk_(String(d.dato || ''), false);
+  if (!a) throw fejl_('Sorteringsarket for køb ' + d.dato + ' findes ikke.');
+  var x = lgFind_(a.sh, d), n = log.getLastRow() - LD_START + 1;
+  if (n > 0 && log.getRange(LD_START, 9, n, 1).getDisplayValues().some(function (r) { return r[0] === id; })) return { del: x, dele: ldLaes_(sh), gentaget: true };
+  if (!(antal >= 1 && Math.floor(antal) === antal)) throw fejl_('Antal skal være et helt tal (1 eller mere).');
+  if (lgpPakkes_(a.ss, x.sku)) throw fejl_(LGP_PAKKES);
+  var vare = ldLaes_(sh).filter(function (y) { return ldSamme_(y, v, ldStand_(v.stand)); })[0];
+  if (!vare || vare.antal < antal) throw fejl_('Der er kun ' + (vare ? vare.antal : 0) + ' stk. ' + x.del + ' (' + x.nr + ') på lager.');
+  if (!ldPasser_(vare, x)) throw fejl_('Delen på lager passer ikke til ' + x.del + ' (' + x.nr + ').');
+  var fundet = x.fundet || 0;
+  if (fundet + antal > x.skal) throw fejl_(x.del + ' (' + x.nr + '): der mangler kun ' + Math.max(0, x.skal - fundet) + '.');
+  sh.getRange(vare.r, 6).setValue(vare.antal - antal);
+  a.sh.getRange(x.r, 5).setValue(fundet + antal);
+  var r = Math.max(log.getLastRow() + 1, LD_START);
+  if (r > log.getMaxRows()) log.insertRowsAfter(log.getMaxRows(), 200);
+  log.getRange(r, 1, 1, 5).setNumberFormat('@'); log.getRange(r, 7, 1, 3).setNumberFormat('@');
+  log.getRange(r, 1, 1, 9).setValues([[Utilities.formatDate(new Date(), 'Europe/Copenhagen', 'dd-MM-yyyy'), vare.koeb, vare.nr, vare.navn, vare.farve, antal, x.sku, 'Stand ' + vare.stand, id]]);
+  SpreadsheetApp.flush();
+  x.fundet = fundet + antal;
+  return { del: x, dele: ldLaes_(sh) };
 }
 
 function lgUploadFoto_(d) {

@@ -1,11 +1,11 @@
 // Service worker: gemmer selve appen på telefonen, så den kan starte uden net.
 // Kald til Google (maskinrummet) går aldrig gennem cachen.
-var CACHE = 'cts-app-v45';
+var CACHE = 'cts-app-v46';
 var FILER = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=45',
-  'js/beregn.js?v=45', 'js/retro.js?v=45', 'js/api.js?v=45', 'js/lokal.js?v=45', 'js/data.js?v=45',
-  'js/foto.js?v=45', 'js/beskaer.js?v=45', 'js/app.js?v=45',
+  'css/app.css?v=46',
+  'js/beregn.js?v=46', 'js/retro.js?v=46', 'js/api.js?v=46', 'js/lokal.js?v=46', 'js/data.js?v=46',
+  'js/foto.js?v=46', 'js/beskaer.js?v=46', 'js/app.js?v=46',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/logo-segl.png', 'icons/logo-ikon.png'
 ];
@@ -25,6 +25,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/\/katalog\//.test(url.pathname)) return;   // delkataloget gemmes af appen selv (IndexedDB)
 
   // Selve siden: hent ny version når der er net (højst 4 sek.), ellers brug den gemte
   if (req.mode === 'navigate') {

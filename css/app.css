@@ -395,3 +395,11 @@ body.laast { overflow: hidden; }
 #lgpf summary { font-weight: 600; cursor: pointer; min-height: 32px; }
 #lgpf h3 { font-size: 16px; margin: 10px 0 4px; }
 #lgpf .miss { color: var(--roed); }
+
+/* v46: Løse dele */
+.ld-stand { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; font-size: 13px; color: var(--daempet); }
+.ld-stand select { width: auto; min-height: 40px; padding: 4px 8px; }
+.pm-del .pm-noterad .ld-plads { flex: 0 1 38%; }
+.pm-taeller .ld-laeg { min-height: 44px; background: var(--navy); color: #fff; width: auto; height: 44px; font-size: 15px; padding: 0 14px; margin-left: 4px; }
+.ld-brug { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--groen-bg); color: var(--groen); font-size: 14px; font-weight: 600; border-radius: 10px; padding: 6px 6px 6px 12px; }
+.ld-brug .knap { min-height: 44px; }

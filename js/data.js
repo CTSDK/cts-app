@@ -20,6 +20,8 @@
   var pm = { dele: [], fotos: {}, navne: {}, hentet: 0 };
   // Lego-sortering: købsdato → { saet, dele, hentet } (kopi af købets sorteringsark)
   var lg = {};
+  // Løse dele (v46): kopi af fanen "Løse dele" + delkatalog (Rebrickable) til søgning efter nye dele
+  var ld = { dele: [], hentet: 0 }, katalog = null, katalogIgang = null, KATALOG = 'katalog/dele-v1.json';
   // Billeder af Lego-dele: navn (fx 3004-11) → data-URL, gemt på enheden (v27)
   var lgb = {}, lgbForsoegt = {}, lgbIgang = false, lgbKoe = [];
 
@@ -35,6 +37,7 @@
       pm = (await Lokal.hent('pm')) || pm;
       lg = (await Lokal.hent('lg')) || {};
       lgb = (await Lokal.hent('lgb')) || {};
+      ld = (await Lokal.hent('ld')) || ld;
       udbakke = (await Lokal.udbakke.alle()) || [];
       udbakke.forEach(function (p) { if (p.status === 'sender') p.status = 'venter'; });
     } catch (e) { status.fejl = 'Lokal lagring virker ikke: ' + e.message; }
@@ -279,6 +282,14 @@
       var lk = lg[String(p.data.dato)];
       if (lk) { var li = lk.dele.findIndex(function (x) { return lgNoegle(x) === lgNoegle(svar); }); if (li >= 0) { svar.antalFotos = lk.dele[li].antalFotos; lk.dele[li] = svar; } }
       await Lokal.saet('lg', lg);
+    } else if (p.type === 'ldGem' || p.type === 'ldBrug') {
+      p.sendt = true;
+      if (p.type === 'ldBrug') {
+        var bk = lg[String(p.data.dato)], bi = bk ? bk.dele.findIndex(function (x) { return lgNoegle(x) === lgNoegle(svar.del); }) : -1;
+        if (bi >= 0) { svar.del.antalFotos = bk.dele[bi].antalFotos; bk.dele[bi] = svar.del; }
+        await Lokal.saet('lg', lg);
+      }
+      await ldGemKopi(svar);
     } else if (p.type === 'lgGemAlle') {
       // Hele købet kommer tilbage; antal fotos bevares fra kopien, hvis svaret mangler dem
       var la = lg[String(p.data.dato)], gf = {};
@@ -616,6 +627,10 @@
       if (mine.some(function (x) { return x.ventende; })) d.ventende = true;
     });
     udbakke.forEach(function (p) {
+      if (p.type === 'ldBrug' && p.status !== 'fejl' && !p.sendt && String(p.data.dato) === String(dato)) {
+        var bd = idx[lgNoegle(p.data)]; if (bd) { bd.fundet = (bd.fundet || 0) + p.data.antal; bd.ventende = true; }
+        return;
+      }
       if ((p.type !== 'lgGem' && p.type !== 'lgGemAlle') || p.status === 'fejl' || String(p.data.dato) !== String(dato)) return;
       if (p.type === 'lgGemAlle') {
         dele.forEach(function (x) { if (x.sku === p.data.sku && !x.ok) { x.fundet = x.skal; x.ok = true; x.ventende = true; } });
@@ -626,6 +641,72 @@
       d.ventende = true;
     });
     return { saet: k.saet, dele: dele, poser: poser, opsaet: opsaet, plan: k.plan || [], hentet: k.hentet };
+  }
+  // ---------------- Løse dele (v46) ----------------
+  function ldNoegle(x, stand) { return [x.koeb, x.nr, x.farve || '', x.type === 'Minifigur' ? 'Minifigur' : 'Del', stand === undefined ? x.stand : stand].join('|'); }
+  function ldGemKopi(d) { ld = { dele: d.dele || [], hentet: Date.now() }; status.ldFejl = ''; return Lokal.saet('ld', ld); }
+  async function ldHent() {
+    try { await ldGemKopi(await Api.kald('ldHent', {}, 2)); fyr(); return true; }
+    catch (e) { if (e.fraServer) { status.ldFejl = /Ukendt handling/.test(e.message) ? 'Løse dele kræver maskinrum 2.12.0 (kopiér den nye kode ind).' : e.message; fyr(); } return false; }
+  }
+  // Kopien + det, der venter i udbakken (samme regler som maskinrummet)
+  function ldDele() {
+    var res = ld.dele.map(function (x) { return Object.assign({}, x, { ventende: false }); });
+    function find(k) { return res.find(function (x) { return ldNoegle(x) === k; }); }
+    udbakke.forEach(function (p) {
+      if ((p.type !== 'ldGem' && p.type !== 'ldBrug') || p.status === 'fejl' || p.sendt) return;
+      var d = p.type === 'ldBrug' ? p.data.vare : p.data, x = find(ldNoegle(d));
+      if (p.type === 'ldBrug') { if (x) { x.antal -= p.data.antal; x.ventende = true; } return; }
+      if (d.nyStand !== undefined) {
+        var maal = find(ldNoegle(d, d.nyStand)); if (!x || x === maal) return;
+        if (maal) { maal.antal += x.antal; maal.ventende = true; res.splice(res.indexOf(x), 1); } else { x.stand = d.nyStand; x.ventende = true; }
+        return;
+      }
+      if (!x) { x = { koeb: d.koeb, nr: d.nr, navn: d.navn || '', farve: d.farve || '', type: d.type, antal: 0, stand: d.stand, placering: '', note: '', farveId: d.farveId, billede: d.billede || '' }; res.push(x); }
+      ['antal', 'placering', 'note'].forEach(function (k) { if (d[k] !== undefined) x[k] = d[k]; });
+      x.ventende = true;
+    });
+    return res;
+  }
+  // Løse dele, der passer til en linje i sorteringslisten (samme nummer og farve; figurer: samme nummer) – bedste stand først
+  function ldTil(d) {
+    return ldDele().filter(function (x) {
+      return x.antal > 0 && x.type === (d.type === 'Minifigur' ? 'Minifigur' : 'Del') && x.nr.toLowerCase() === String(d.nr).toLowerCase() &&
+        (x.type === 'Minifigur' || (!!x.farve && String(d.del).indexOf(x.farve + ' ') === 0));
+    }).sort(function (a, b) { return b.stand - a.stand; });
+  }
+  // Delkataloget (ca. 2 MB) hentes første gang og gemmes på enheden. "1 x 6", "1x6" og "1X6" er ens ved søgning.
+  function katNorm(t) { return String(t).toLowerCase().replace(/(\d)\s*x\s*(?=\d)/g, '$1x').replace(/\s+/g, ' ').trim(); }
+  function katUrl(u) { return !u ? '' : u[0] === 'e' ? 'parts/elements/' + u.slice(1) : 'parts/photos/' + u.slice(1); }
+  function katalogHent() {
+    if (katalog) return Promise.resolve(katalog);
+    if (katalogIgang) return katalogIgang;
+    katalogIgang = (async function () {
+      var g = await Lokal.hent('katalog');
+      if (!g || g.fil !== KATALOG) {
+        var r = await fetch(KATALOG); if (!r.ok) throw new Error('Delkataloget kunne ikke hentes (' + r.status + ').');
+        g = { fil: KATALOG, data: await r.json() };
+        await Lokal.saet('katalog', g);
+      }
+      var liste = g.data.dele.split('\n').map(function (l) { var f = l.split('\t'); return { nr: f[0], rb: f[1] || f[0], navn: f[2] || '', bill: katUrl(f[3]), type: 'Del' }; })
+        .concat(g.data.figurer.split('\n').map(function (l) { var f = l.split('\t'); return { nr: f[0], rb: f[0], navn: f[1] || '', bill: f[2] ? 'sets/' + f[0] + '/' + f[2] : '', type: 'Minifigur' }; }));
+      liste.forEach(function (x) { x.n = katNorm(x.navn); x.s = x.n + ' ' + x.nr.toLowerCase() + ' ' + x.rb.toLowerCase(); });
+      katalog = { liste: liste, farver: g.data.farver };
+      return katalog;
+    })();
+    katalogIgang.then(function () { katalogIgang = null; fyr(); }, function () { katalogIgang = null; });
+    return katalogIgang;
+  }
+  function katalogSoeg(q, type, maks) {
+    q = katNorm(q); if (!katalog || q.length < 2) return [];
+    var ord = q.split(' '), res = [];
+    katalog.liste.forEach(function (x) {
+      if (type && x.type !== type) return;
+      for (var i = 0; i < ord.length; i++) if (x.s.indexOf(ord[i]) < 0) return;
+      var nr = x.nr.toLowerCase(), p = nr === q || x.rb.toLowerCase() === q ? 0 : x.n === q ? 1 : x.n.indexOf(q) === 0 ? 2 : 3;
+      res.push([p, x.n.length, x]);
+    });
+    return res.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).slice(0, maks || 20).map(function (r) { return r[2]; });
   }
   // Hent manglende billeder fra maskinrummet (højst 40 pr. kald); hvert navn prøves én gang pr. app-start
   async function lgHentBilleder(navne) {
@@ -683,6 +764,9 @@
     retroHentMaerker: retroHentMaerker, retroOpdaterKoeb: retroOpdaterKoeb,
     pmDele: pmDele, pmFotos: pmFotos, pmDelFotos: pmDelFotos,
     lgHent: lgHent, lgStart: lgStart, lgKoeb: lgKoeb, lgDelFotos: lgDelFotos,
+    ldHent: ldHent, ldDele: ldDele, ldTil: ldTil, ldNoegle: ldNoegle, katalogHent: katalogHent, katalogSoeg: katalogSoeg, katalogKlar: function () { return !!katalog; },
+    rbFarve: function (id) { return katalog && katalog.farver[id] !== undefined ? katalog.farver[id] : null; },
+    koebsdatoer: function () { var o = Object.assign({}, kopi.log); udbakke.forEach(function (p) { if (p.type === 'opretBatch') o[p.data.dato] = 1; }); return Object.keys(o).sort().reverse(); },
     lgBillede: function (n) { return lgb[n] || ''; }, lgHentBilleder: lgHentBilleder, pmHent: pmHent, pmNavn: function (s) { return (pm.navne || {})[s] || ''; }, pmHentet: function () { return pm.hentet; },
     hentetTid: function () { return kopi.hentet; }, kurs: function (aar) { return Number(kopi.kurs[String(aar)]) || 7.46; }, sendteFotos: function (sku) { return sendteFotos[sku] || []; },
     fotos: Fotos

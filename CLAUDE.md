@@ -13,7 +13,7 @@ Thomas koder ikke selv: forklar i almindeligt dansk, ét trin ad gangen, med pr�
 | **Økonomi** | Overordnet for hele CTS: Lego + Retro + andre udgifter (Claude, emballage, Excel …), skat | `docs/noter/okonomi.md` |
 | *Teknik* | Kode, tests, kodetrin for maskinrummet, netværk/Brickset/Rebrickable | `docs/noter/teknik.md` |
 
-Undernoter under Lego: `sortering.md` (sorteringslister), `nyt-lego-koeb.md` (fakturaer/cashback/point), `priser.md` (udgår 2027, pristjek).
+Undernoter under Lego: `sortering.md` (sorteringslister), `loese-dele.md` (lager over løse dele og figurer), `nyt-lego-koeb.md` (fakturaer/cashback/point), `priser.md` (udgår 2027, pristjek).
 **Læs kun de noter, opgaven kræver.**
 
 Thomas skriver bare, hvad dagen handler om. Claude er hovedagent: læser hovednoten + områdets note og laver opgaven.
@@ -60,6 +60,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 ## Næste (pr. 23-12-2026) – detaljer står i områdets note
 1. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
 2. **Pakning (Thomas):** 10262 (løse dele) og 10316 (poser) er klar til at blive startet i appen → `sortering.md`. Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
+   **Løse dele (25-12):** fanerne er oprettet; app v46 + maskinrum 2.12.0 er bygget, ikke lagt ud → `loese-dele.md`.
 3. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag.
    Åbne spørgsmål (BR-mærker/30724), cashback, point → `nyt-lego-koeb.md`.
 4. **Bilag og køb løbende:** Thomas videresender kvitteringen til CTS-Gmail og sætter samtalen med sælger ind → Claude skriver alt ind og laver Bilagsplan

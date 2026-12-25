@@ -49,10 +49,11 @@
   function gaa(navn) {
     if (kameraer[aktiv] && navn !== aktiv) kameraer[aktiv].stop();
     if (aktiv === 'lgs' && navn !== 'lgs') lgSendAlt();
+    if (aktiv === 'ld' && navn !== 'ld') ldSendAlt();
     if (!fm.travl) $('fm').hidden = true;
     document.querySelectorAll('.visning').forEach(function (v) { v.hidden = v.id !== 'v-' + navn; });
     aktiv = navn;
-    var fane = { forside: 'hjem', retro: 'hjem', rk1: 'hjem', rk2: 'hjem', lgs: 'koeb1', koeb2: 'koeb1', nyt: 'koeb1', nytlager: 'lager', nytfoto: 'lager', koeb3: k3 && k3.fra === 'lager' ? 'lager' : 'koeb1', indstillinger: 'mere', udbakke: 'mere' }[navn] || navn;
+    var fane = { forside: 'hjem', retro: 'hjem', rk1: 'hjem', rk2: 'hjem', lgs: 'koeb1', koeb2: 'koeb1', nyt: 'koeb1', nytlager: 'lager', nytfoto: 'lager', ld: 'lager', koeb3: k3 && k3.fra === 'lager' ? 'lager' : 'koeb1', indstillinger: 'mere', udbakke: 'mere' }[navn] || navn;
     document.querySelectorAll('[data-fane]').forEach(function (b) { b.classList.toggle('til', b.getAttribute('data-fane') === fane); });
     window.scrollTo(0, 0);
     if (navn === 'hjem') tjekForbindelse();
@@ -61,6 +62,7 @@
     if (navn === 'koeb2') visKoeb2();
     if (navn === 'nyt') visNyt();
     if (navn === 'nytlager') visNytLager();
+    if (navn === 'ld') visLd();
     if (navn === 'nytfoto') visNytFoto();
     if (navn === 'lager') visLager();
     if (navn === 'udbakke') tegnUdbakke();
@@ -75,7 +77,7 @@
     if (!g || g.disabled) return;
     var maal = g.getAttribute('data-gaa');
     if (maal === 'lagerfane') maal = sidsteLager;
-    if (maal === 'lager' || maal === 'nytlager') sidsteLager = maal;
+    if (maal === 'lager' || maal === 'nytlager' || maal === 'ld') sidsteLager = maal;
     $('koebvalg').hidden = true;
     gaa(maal);
   });
@@ -1599,7 +1601,7 @@
     lgBesked('');
     lgTegn();
     await lgSikrStartet();
-    Data.lgHent(lgv.dato);
+    Data.lgHent(lgv.dato); Data.ldHent();
   }
   async function lgSikrStartet() {
     if (lgDele().length || lgv.starter) return;
@@ -1847,6 +1849,7 @@
       el.querySelector('.af').textContent = '/ ' + d.skal;
       chk.setAttribute('aria-pressed', d.ok ? 'true' : 'false');
       if (!d.ok && d.fundet === d.skal) chk.classList.add('klar');
+      if (mangler > 0) lgLagerKnap(el, d, mangler);
       knp[0].addEventListener('click', function () { lgAendr(d, { fundet: Math.max(0, (d.fundet || 0) - 1) }); lgTegn(); });
       knp[1].addEventListener('click', function () { lgAendr(d, { fundet: (d.fundet || 0) + 1 }); lgTegn(); });
       tal.addEventListener('focus', function () { lgv.redigerer = true; });
@@ -1880,6 +1883,29 @@
       c.appendChild(el);
     });
     if (oenskes.length) Data.lgHentBilleder(oenskes);
+  }
+  // v46: "Du har 3 på lager" ved en del, der mangler → Brug fra lager (lager −, Fundet +). Flere linjer på lager: bedste stand først.
+  function lgLagerKnap(el, d, mangler) {
+    var varer = Data.ldTil(d), har = varer.reduce(function (a, x) { return a + x.antal; }, 0);
+    if (!har) return;
+    var n = Math.min(har, mangler), rk = document.createElement('div');
+    rk.className = 'ld-brug'; rk.innerHTML = '<span></span><button type="button" class="knap"></button>';
+    rk.querySelector('span').textContent = 'Du har ' + har + ' på lager';
+    var b = rk.querySelector('button'); b.textContent = 'Brug ' + n + ' fra lager';
+    b.addEventListener('click', async function () {
+      b.disabled = true;
+      lgSend(d);   // et nyt antal, der ikke er sendt endnu, skal med først
+      var rest = n;
+      for (var i = 0; i < varer.length && rest > 0; i++) {
+        var v = varer[i], tag = Math.min(rest, v.antal); rest -= tag;
+        await Data.tilfoej('ldBrug', { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), dato: lgv.dato, r: d.r, sku: d.sku, nr: d.nr, del: d.del, antal: tag,
+          vare: { koeb: v.koeb, nr: v.nr, farve: v.farve, type: v.type, stand: v.stand } }, { sku: d.sku, nr: d.nr });
+      }
+      var saet = findSaet(d.sku) || Data.lager().find(function (x) { return x.sku === d.sku; }) || {};
+      toast(n + ' stk. flyttet fra lageret til ' + d.sku + (saet.sorteret ? '. Sættet er allerede overført – ret selv "Missing" i Noter.' : ''));
+      lgTegn();
+    });
+    el.appendChild(rk);
   }
   // v43: én del i "Pak i poser": antal i den valgte pose (−/+/tal), "Alle" = resten i posen, mærkatark: "Monteret"
   function lgBillede(el, d, oenskes) {
@@ -2108,11 +2134,173 @@
     toast('Overfører til klargøring …');
   });
 
+  // ================= Løse dele (v46) =================
+  // Lager over løse dele og figurer. Søgefeltet finder både det, der er på lager, og nye dele i kataloget.
+  var FARVE_DK = { 'White': 'hvid', 'Black': 'sort', 'Red': 'rød', 'Blue': 'blå', 'Yellow': 'gul', 'Green': 'grøn', 'Tan': 'sandfarvet', 'Brown': 'gl. brun', 'Reddish Brown': 'brun', 'Orange': 'orange',
+    'Light Gray': 'gl. lysegrå', 'Dark Gray': 'gl. mørkegrå', 'Light Bluish Gray': 'lysegrå', 'Dark Bluish Gray': 'mørkegrå', 'Dark Red': 'mørkerød', 'Dark Blue': 'mørkeblå', 'Dark Green': 'mørkegrøn', 'Dark Tan': 'mørk sand',
+    'Lime': 'lime', 'Pink': 'lyserød', 'Dark Pink': 'mørk lyserød', 'Purple': 'lilla', 'Trans-Clear': 'klar', 'Trans-Red': 'klar rød', 'Trans-Dark Blue': 'klar blå', 'Trans-Light Blue': 'klar lyseblå', 'Trans-Yellow': 'klar gul', 'Trans-Green': 'klar grøn', 'Trans-Orange': 'klar orange', 'Trans-Black': 'røgfarvet' };
+  var ldv = { filter: 'alle', maks: 60, pend: {}, timere: {}, redigerer: false, vist: {}, klar: false };
+  var LD_CDN = 'https://cdn.rebrickable.com/media/', LD_FELT = { koeb: 1, nr: 1, navn: 1, farve: 1, type: 1, stand: 1, farveId: 1, billede: 1 };
+  function ldFarveTekst(f) { return f + (FARVE_DK[f] ? ' (' + FARVE_DK[f] + ')' : ''); }
+  function ldIdent(x) { var o = {}; Object.keys(LD_FELT).forEach(function (k) { o[k] = x[k]; }); return o; }
+  function ldListe() {
+    return Data.ldDele().map(function (x) { var p = ldv.pend[Data.ldNoegle(x)]; return p ? Object.assign(x, p.felter, { ventende: true }) : x; });
+  }
+  function ldAendr(x, felter, ms) {
+    var k = Data.ldNoegle(x), p = ldv.pend[k] = ldv.pend[k] || { ident: ldIdent(x), felter: {} };
+    Object.assign(p.felter, felter);
+    if (felter.antal !== undefined) ldv.vist[k] = true;   // sat til 0: bliver stående, til siden åbnes igen
+    clearTimeout(ldv.timere[k]);
+    ldv.timere[k] = setTimeout(function () { ldSend(k); }, ms || 700);
+  }
+  function ldSend(k) {
+    var p = ldv.pend[k]; clearTimeout(ldv.timere[k]); delete ldv.timere[k];
+    if (!p) return Promise.resolve();
+    delete ldv.pend[k];
+    return Data.tilfoej('ldGem', Object.assign({}, p.ident, p.felter), { nr: p.ident.nr });
+  }
+  function ldSendAlt() { return Promise.all(Object.keys(ldv.pend).map(ldSend)); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) ldSendAlt(); });
+  function ldNorm(t) { return String(t).toLowerCase().replace(/(\d)\s*x\s*(?=\d)/g, '$1x'); }
+  function visLd() {
+    if (!ldv.klar) {
+      ldv.klar = true;
+      $('ld-farve').innerHTML = '<option value="">Alle farver</option><optgroup label="Mest brugte">' + Object.keys(FARVE_DK).map(function (f) { return '<option value="' + esc(f) + '">' + esc(ldFarveTekst(f)) + '</option>'; }).join('') +
+        '</optgroup><optgroup label="Andre">' + Object.keys(BL_FARVER).filter(function (f) { return !FARVE_DK[f]; }).sort().map(function (f) { return '<option value="' + esc(f) + '">' + esc(f) + '</option>'; }).join('') + '</optgroup>';
+    }
+    ldv.vist = {}; ldv.maks = 60;
+    ldTegn(); Data.ldHent();
+    Data.katalogHent().catch(function () { if (aktiv === 'ld') ldTegn(); });
+  }
+  function ldTegnKoeb() {
+    var sel = $('ld-koeb'), v = sel.value || localStorage.getItem('cts.ldKoeb') || '', datoer = Data.koebsdatoer(), html = '<option value="alle">Alle køb</option>' +
+      datoer.map(function (d) { return '<option value="' + esc(d) + '">Køb ' + esc(d) + (d === '250000' ? ' (eget LEGO)' : '') + '</option>'; }).join('');
+    if (sel.innerHTML !== html) sel.innerHTML = html;
+    sel.value = v === 'alle' || datoer.indexOf(v) >= 0 ? v : 'alle';
+  }
+  function ldBillede(el, urler, tekst) {
+    var bk = el.querySelector('.lg-bill'), bi = bk.querySelector('img'), i = 0;
+    urler = urler.filter(Boolean);
+    function naeste() { if (i >= urler.length) { bk.classList.add('tom'); bi.removeAttribute('src'); return; } bi.src = urler[i++]; }
+    bi.addEventListener('error', naeste);
+    bk.addEventListener('click', function () { if (!bk.classList.contains('tom')) lgVisStort(bi.src, tekst); });
+    naeste();
+    return function () { var s = bi.getAttribute('src') || ''; return s.indexOf(LD_CDN) === 0 ? s.slice(LD_CDN.length) : ''; };
+  }
+  function ldTegn() {
+    ldTegnKoeb();
+    var q = $('ld-q').value.trim(), farve = $('ld-farve').value, koeb = $('ld-koeb').value, alle = ldListe(), ord = ldNorm(q).split(/\s+/).filter(Boolean);
+    var iKoeb = alle.filter(function (x) { return koeb === 'alle' || x.koeb === koeb; });
+    var stk = 0, fig = 0, slags = 0; iKoeb.forEach(function (x) { if (x.antal > 0) { slags++; if (x.type === 'Minifigur') fig += x.antal; else stk += x.antal; } });
+    $('ld-sum').innerHTML = '<span><b>' + stk.toLocaleString('da-DK') + '</b> dele</span><span><b>' + fig.toLocaleString('da-DK') + '</b> figurer</span><span><b>' + slags.toLocaleString('da-DK') + '</b> slags</span>';
+    var ialt = {}; alle.forEach(function (x) { var k = x.type + '|' + x.nr + '|' + x.farve; ialt[k] = (ialt[k] || 0) + x.antal; });
+    var liste = iKoeb.filter(function (x) {
+      if (!(x.antal > 0) && !ldv.vist[Data.ldNoegle(x)]) return false;
+      if (ldv.filter === 'dele' && x.type === 'Minifigur' || ldv.filter === 'figurer' && x.type !== 'Minifigur') return false;
+      if (farve && x.type !== 'Minifigur' && x.farve !== farve) return false;
+      var t = ldNorm([x.nr, x.navn, x.farve, FARVE_DK[x.farve] || '', x.placering, x.note].join(' '));
+      return ord.every(function (o) { return t.indexOf(o) >= 0; });
+    }).sort(function (a, b) { return a.farve.localeCompare(b.farve) || a.navn.localeCompare(b.navn, 'en', { numeric: true }) || b.stand - a.stand; });
+    var fejl = Data.status().ldFejl, bs = $('ld-besked'); bs.hidden = !fejl; bs.textContent = fejl || '';
+    $('ld-titel').textContent = 'På lager' + (q || farve ? ' (' + liste.length + ')' : '');
+    var c = $('ld-liste'), oenskes = []; c.innerHTML = '';
+    if (!liste.length) c.innerHTML = '<p class="hjaelp">' + (q || farve ? 'Ikke på lager.' : 'Ingen løse dele endnu. Søg efter en del, fx "plate 1x6".') + '</p>';
+    liste.slice(0, ldv.maks).forEach(function (x) { c.appendChild(ldEl(x, ialt[x.type + '|' + x.nr + '|' + x.farve], oenskes)); });
+    $('ld-flere').hidden = liste.length <= ldv.maks; $('ld-flere').textContent = 'Vis flere (' + (liste.length - ldv.maks) + ')';
+    if (oenskes.length) Data.lgHentBilleder(oenskes);
+    ldTegnNye(q, farve, koeb);
+  }
+  function ldEl(x, ialt, oenskes) {
+    var el = document.createElement('div'); el.className = 'pm-del';
+    el.innerHTML = '<div class="info lg-info"><button type="button" class="lg-bill" aria-label="Vis stort billede"><img alt="" loading="lazy"></button><div><div class="nr"></div><div class="navn"></div><div class="meta"></div></div></div>' +
+      '<div class="pm-taeller"><button type="button" aria-label="En mindre">−</button><input type="number" inputmode="numeric" min="0" aria-label="Antal"><button type="button" aria-label="En mere">+</button>' +
+      '<label class="ld-stand">Stand <select aria-label="Stand"></select></label></div>' +
+      '<div class="pm-noterad"><input class="note ld-plads" type="text" placeholder="Placering" aria-label="Placering"><input class="note ld-note" type="text" placeholder="Note …" aria-label="Note"></div>';
+    el.querySelector('.nr').innerHTML = esc(x.nr) + (x.type === 'Minifigur' ? '<span class="type">Minifigur</span>' : '');
+    el.querySelector('.navn').textContent = (x.farve ? ldFarveTekst(x.farve) + ' · ' : '') + x.navn;
+    el.querySelector('.meta').textContent = 'Køb ' + x.koeb + (ialt !== x.antal ? ' · i alt ' + ialt + ' på lager' : '') + (x.ventende ? ' · gemmer …' : '');
+    var bn = x.nr + '-' + (x.type === 'Minifigur' ? 'MN' : x.farveId === '' || x.farveId === undefined ? 0 : x.farveId), bu = Data.lgBillede(bn);
+    if (!bu) oenskes.push(bn);
+    ldBillede(el, [bu, x.billede ? (/^https:/.test(x.billede) ? '' : LD_CDN) + x.billede : ''], x.nr + ' · ' + (x.farve ? x.farve + ' ' : '') + x.navn);
+    var knp = el.querySelectorAll('.pm-taeller button'), tal = el.querySelector('.pm-taeller input'), st = el.querySelector('select');
+    tal.value = x.antal;
+    knp[0].disabled = x.antal <= 0;
+    knp[0].addEventListener('click', function () { ldAendr(x, { antal: Math.max(0, x.antal - 1) }); ldTegn(); });
+    knp[1].addEventListener('click', function () { ldAendr(x, { antal: x.antal + 1 }); ldTegn(); });
+    tal.addEventListener('input', function () { if (tal.value.trim() !== '') ldAendr(x, { antal: Math.max(0, Math.floor(Number(tal.value)) || 0) }); });
+    var s = ''; for (var i = 10; i >= 1; i--) s += '<option value="' + i + '">' + i + '</option>';
+    st.innerHTML = s; st.value = String(x.stand);
+    st.addEventListener('change', async function () {
+      var ny = Number(st.value), id = ldIdent(x);
+      ldv.redigerer = false;
+      await ldSend(Data.ldNoegle(x));   // antal/noter først – nøglen skifter med standen
+      await Data.tilfoej('ldGem', Object.assign(id, { nyStand: ny }), { nr: x.nr });
+    });
+    [['.ld-plads', 'placering'], ['.ld-note', 'note']].forEach(function (f) {
+      var i = el.querySelector(f[0]); i.value = x[f[1]] || '';
+      i.addEventListener('input', function () { var o = {}; o[f[1]] = i.value; ldAendr(x, o, 900); });
+    });
+    [tal, st].concat(Array.prototype.slice.call(el.querySelectorAll('.note'))).forEach(function (i) {
+      i.addEventListener('focus', function () { ldv.redigerer = true; });
+      i.addEventListener('blur', function () { ldv.redigerer = false; ldSend(Data.ldNoegle(x)); setTimeout(function () { if (aktiv === 'ld' && !ldv.redigerer) ldTegn(); }, 150); });
+    });
+    return el;
+  }
+  // Nye dele fra kataloget: farve vælges øverst, antal skrives, "Læg på lager"
+  function ldTegnNye(q, farve, koeb) {
+    var c = $('ld-nye'), h = $('ld-nye-titel'); c.innerHTML = ''; h.hidden = q.length < 2;
+    if (q.length < 2) return;
+    if (!Data.katalogKlar()) { c.innerHTML = '<p class="hjaelp">' + (navigator.onLine === false ? 'Delkataloget hentes første gang, der er net.' : 'Henter delkataloget (kun første gang) …') + '</p>'; return; }
+    var fund = Data.katalogSoeg(q, ldv.filter === 'dele' ? 'Del' : ldv.filter === 'figurer' ? 'Minifigur' : '', 20);
+    if (!fund.length) { c.innerHTML = '<p class="hjaelp">Ingen dele i kataloget passer. Prøv på engelsk (plate, brick, tile, slope) eller med delnummeret.</p>'; return; }
+    fund.forEach(function (k) {
+      var el = document.createElement('div'), fig = k.type === 'Minifigur', rb = farve ? Data.rbFarve(BL_FARVER[farve]) : null; el.className = 'pm-del ld-ny';
+      el.innerHTML = '<div class="info lg-info"><button type="button" class="lg-bill" aria-label="Vis stort billede"><img alt="" loading="lazy"></button><div><div class="nr"></div><div class="navn"></div><div class="meta"></div></div></div>' +
+        '<div class="pm-taeller"><input type="number" inputmode="numeric" min="1" value="1" aria-label="Antal"><button type="button" class="knap knap-primaer ld-laeg">Læg på lager</button></div>';
+      el.querySelector('.nr').innerHTML = esc(k.nr) + (fig ? '<span class="type">Minifigur</span>' : '');
+      el.querySelector('.navn').textContent = k.navn;
+      el.querySelector('.meta').textContent = fig ? '' : farve ? ldFarveTekst(farve) : 'Vælg farve øverst (billedet kan vise en anden farve)';
+      var url = ldBillede(el, [!fig && rb !== null ? LD_CDN + 'parts/ldraw/' + rb + '/' + encodeURIComponent(k.rb) + '.png' : '', k.bill ? LD_CDN + k.bill : ''], k.nr + ' · ' + k.navn);
+      var tal = el.querySelector('input');
+      tal.addEventListener('focus', function () { ldv.redigerer = true; tal.select(); });
+      tal.addEventListener('blur', function () { ldv.redigerer = false; });
+      el.querySelector('.ld-laeg').addEventListener('click', async function () {
+        var n = Math.floor(Number(tal.value));
+        if (!(n >= 1)) { toast('Skriv et antal.'); return; }
+        if (koeb === 'alle') { toast('Vælg først, hvilket køb delen kommer fra.'); $('ld-koeb').focus(); return; }
+        if (!fig && !farve) { toast('Vælg først en farve.'); $('ld-farve').focus(); return; }
+        var ny = { koeb: koeb, nr: k.nr, navn: k.navn, farve: fig ? '' : farve, type: k.type, stand: 8, farveId: fig ? '' : BL_FARVER[farve], billede: url() };
+        ldv.redigerer = false;
+        var noegle = Data.ldNoegle(ny), gl = ldListe().find(function (x) { return Data.ldNoegle(x) === noegle; }), sum = (gl ? gl.antal : 0) + n;
+        clearTimeout(ldv.timere[noegle]); delete ldv.timere[noegle];
+        var p = ldv.pend[noegle]; delete ldv.pend[noegle];
+        await Data.tilfoej('ldGem', Object.assign(ny, p ? p.felter : {}, { antal: sum }), { nr: k.nr });
+        toast(n + ' × ' + (fig ? '' : ldFarveTekst(farve) + ' ') + k.navn + ' lagt på lager (nu ' + sum + ')');
+        $('ld-q').focus(); $('ld-q').select();
+      });
+      c.appendChild(el);
+    });
+  }
+  var ldSoegTimer = null;
+  $('ld-q').addEventListener('input', function () { clearTimeout(ldSoegTimer); ldSoegTimer = setTimeout(function () { ldv.maks = 60; ldTegn(); }, 200); });
+  $('ld-ryd').addEventListener('click', function () { $('ld-q').value = ''; ldTegn(); $('ld-q').focus(); });
+  $('ld-farve').addEventListener('change', function () { ldv.maks = 60; ldTegn(); });
+  $('ld-koeb').addEventListener('change', function () { localStorage.setItem('cts.ldKoeb', this.value); ldv.maks = 60; ldTegn(); });
+  $('ld-flere').addEventListener('click', function () { ldv.maks += 60; ldTegn(); });
+  document.querySelectorAll('[data-ldfilter]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      ldv.filter = b.getAttribute('data-ldfilter');
+      document.querySelectorAll('[data-ldfilter]').forEach(function (x) { x.classList.toggle('til', x === b); });
+      ldTegn();
+    });
+  });
+
   // ================= Udbakke =================
   var TYPENAVN = { tilfoejDb: 'Nyt sæt i DB', opretBatch: 'Nyt køb', nytKoeb: 'Nyt LEGO – køb', nytFoto: 'Nyt LEGO – foto', gemKlargoering: 'Klargøring', uploadFoto: 'Foto', registrerSalg: 'Salg', saetListet: 'Listet',
     retroOpretKoeb: 'Retro: nyt køb', retroGemTing: 'Retro: klargøring', retroUploadFoto: 'Retro: foto',
     pmGem: 'Playmobil', pmNytSaet: 'Playmobil: nyt sæt', pmUploadFoto: 'Playmobil: foto',
     lgGem: 'Lego-sortering', lgGemAlle: 'Lego: alt i orden', lgFaerdig: 'Lego: sorteret', lgUploadFoto: 'Lego: foto af del',
+    ldGem: 'Løse dele', ldBrug: 'Løse dele: brugt i sæt',
     lgPose: 'Lego: pose', lgPoseOpsaet: 'Lego: antal poser', lgPoseFaerdig: 'Lego: pakket i poser' };
   function tegnUdbakke() {
     var c = $('u-liste'); c.innerHTML = '';
@@ -2127,6 +2315,8 @@
         : x.type === 'tilfoejDb' ? x.data.setnr + ' ' + x.data.navn
         : x.type === 'pmGem' ? x.data.saet + ' · ' + (x.data.nr || 'note')
         : x.type === 'lgGem' || x.type === 'lgUploadFoto' ? x.data.sku + ' · ' + x.data.nr
+        : x.type === 'ldGem' ? x.data.nr + ' ' + (x.data.farve || '') + (x.data.antal !== undefined ? ' · ' + x.data.antal + ' stk.' : '')
+        : x.type === 'ldBrug' ? x.data.sku + ' · ' + x.data.nr + ' · ' + x.data.antal + ' stk.'
         : x.type === 'lgGemAlle' ? x.data.sku + ' · resten krydset af'
         : x.type === 'lgPose' ? x.data.sku + ' · ' + x.data.nr + ' · ' + lgPoseNavn(x.data.pose).toLowerCase() + ': ' + x.data.antal
         : x.type === 'lgPoseOpsaet' ? x.data.sku + ' · ' + x.data.antal + ' poser' + (x.data.diverse ? ' + diverse' : '')
@@ -2161,6 +2351,7 @@
     if (aktiv === 'rk1') rk1Opdater();
     if (aktiv === 'rk2') opdaterRk2();
     if (aktiv === 'lgs') lgOpdater();
+    if (aktiv === 'ld' && !ldv.redigerer) ldTegn();
     if (aktiv === 'koeb3') k3SorterInfo();
     tegnFotoMenu();
   });

@@ -5,6 +5,7 @@ Status pr. 15-12-2026: app **v42** + maskinrum **2.8.1**. Beskriver hvordan det 
 **Undernoter – læs kun den, opgaven kræver:**
 | Note | Hvornår |
 |---|---|
+| `loese-dele.md` | Løse dele og figurer på lager, find sæt i blandede kasser, "Brug fra lager" |
 | `sortering.md` | Ny sorteringsliste fra BrickLink, billeder af dele, "Sortér dele" i appen |
 | `nyt-lego-koeb.md` | Fakturaer, bilag, cashback, point og opgørelser for Nyt LEGO |
 | `priser.md` | Udgår 2027, pristjek, købsliste |
