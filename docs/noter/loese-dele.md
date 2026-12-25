@@ -17,7 +17,15 @@ Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** +
 2. Læs fanen først: findes linjen (samme køb/nr/farve/type/stand), lægges antallet til. Ellers ny linje. Læs tilbage bagefter.
 3. **Figurer:** skriv BrickLink-nr. (fx sw0011a), hvis det kan findes – kun så passer de til sorteringslisterne. Ellers Rebrickables fig-nr.
 
+- **Thomas 25-12: ja til, at figurer og dele, han sender fra køb 261221, skrives direkte ind og vises bagefter** (kun nummeret, fx "sw0951, mangler hjelm"). Tvivl om nummer/farve: spørg først.
+
+## Mulige sæt i køb 261221 (spor pr. 25-12)
+- **75217 Imperial Conveyex Transport** – sw0951 findes kun i det sæt. Kig efter: 77 bælteled 15379, 6 hjul 13971, 2 skiver 18675, Range Troopers, Chewbacca, Han Solo.
+- **70621 The Vermillion Attack** eller **70625 Samurai VXL** – njo0276 Rivett (også i en bog). Tidsklinge: lysegrøn = 70621, mørkeblå = 70625.
+- Begge figurer mangler hjelm (24586 / 15310pb02).
+
 ## Find sæt
+Figurens BrickLink-nr.: `brickset.com/minifigs/<nr>` (curl med Mozilla/5.0) viser navn, år og "Appears in".
 Rebrickable: `parts/<del>/colors/<farve>/sets/` og `minifigs/<fig>/sets/` (testet 25-12). Almindelige dele siger intet (sort 3666 er i over 1.700 sæt) –
 brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hvert sæt har til fælles.
 
