@@ -3,7 +3,7 @@
 Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" (5 slags sandfarvede plader, tjekket i arket).
 **Ikke prøvet på rigtige data:** "Brug fra lager", ændring af stand, offline.
 
-På lager pr. 25-12 (række 3–27): 5 slags sandfarvede plader (9 stk.), 9 figurer og 11 dele med tryk/figurdele. Fanen er facit.
+På lager pr. 25-12 (række 3–29): 5 slags sandfarvede plader (9 stk.), 9 figurer og 13 dele med tryk/figurdele. Fanen er facit.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.
@@ -27,6 +27,7 @@ På lager pr. 25-12 (række 3–27): 5 slags sandfarvede plader (9 stk.), 9 figu
 |---|---|---|
 | **75217** Imperial Conveyex Transport | sw0951 (kun dette sæt) | 77 bælteled 15379, 6 hjul 13971, 2 skiver 18675, 2 Range Troopers, Chewbacca, Han Solo |
 | **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
+| **10745** Florida 500 Race Final (Cars, 2017, 266 dele) | røde paneler 60581pb089R + 60581pb088R (begge kun i dette sæt) | samme to paneler spejlvendt (089L/088L), 2 Piston Cup-paneler, 2 Rust-eze-paneler, rødt flag 6x4 med 95, rød trailerbund 30836 |
 | **60177** Airshow Jet | cty0841 (kun dette sæt) | 3 mørkeblå 6239, brun rude 23448 |
 | **31093** Riverside Houseboat | twn362 (kun dette sæt) + sandfarvet 3710/3460 | sandgrøn 41767/41768, orange fisk 64648 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
