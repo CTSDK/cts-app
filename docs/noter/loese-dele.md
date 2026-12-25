@@ -20,6 +20,7 @@ På lager pr. 25-12 (række 3–29): 5 slags sandfarvede plader (9 stk.), 9 figu
 1. Slå op: BrickLink-nr. `parts/?bricklink_id=`, LEGO element-nr. `elements/<nr>/`, navn `parts/?search=`. Farve = BrickLinks navn + id. Find også nr. på det, der mangler på figuren, og skriv det i Note.
 2. Læs fanen først: samme køb/nr/farve/type/stand → læg antallet til. Ellers ny linje nederst (`appendCells`, sheetId 777000301). Læs tilbage bagefter.
 3. Figurer skrives med BrickLink-nr. (kun så passer de til sorteringslisterne). Løse figurdele, der ikke hører sammen, skrives som dele.
+- **Foto direkte i samtalen virker (prøvet 25-12 med to paneler):** find delen hos Rebrickable og sammenlign fotoet med delens billede (venstre/højre-udgave!), før den skrives ind.
 4. Svar med: hvilke sæt delen findes i, og 3–5 kendetegn at lede efter (sjældneste dele i sættet: `sets/<nr>-1/parts/`, lavest `num_sets`).
 
 ## Mulige sæt i køb 261221 (spor pr. 25-12 – ingen sæt er bekræftet)
