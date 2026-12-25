@@ -23,6 +23,8 @@ Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** +
 - **75217 Imperial Conveyex Transport** – sw0951 findes kun i det sæt. Kig efter: 77 bælteled 15379, 6 hjul 13971, 2 skiver 18675, Range Troopers, Chewbacca, Han Solo.
 - **70621 The Vermillion Attack** eller **70625 Samurai VXL** – njo0276 Rivett (også i en bog). Tidsklinge: lysegrøn = 70621, mørkeblå = 70625.
 - Begge figurer mangler hjelm (24586 / 15310pb02).
+- **21168 The Warped Forest** (Minecraft 2021) – hoved 19729pb037 (Huntress) + torso 973pb4247c01 (Piglin; også i 21185). Kig efter: øjenklods 3004 med tryk (sandfarvet), Piglin-hoveder 73232pb01, mørk turkis plader 6x6, guldsværd.
+- **Loki-ben 970c00pb0172** (6867, 6868, 6869 eller 10721) – hører ikke til Minecraft-figuren. De tre dele er lagt ind som dele, ikke som én figur.
 
 ## Find sæt
 Figurens BrickLink-nr.: `brickset.com/minifigs/<nr>` (curl med Mozilla/5.0) viser navn, år og "Appears in".
