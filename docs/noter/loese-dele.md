@@ -26,6 +26,11 @@ Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** +
 - **21168 The Warped Forest** (Minecraft 2021) – hoved 19729pb037 (Huntress) + torso 973pb4247c01 (Piglin; også i 21185). Kig efter: øjenklods 3004 med tryk (sandfarvet), Piglin-hoveder 73232pb01, mørk turkis plader 6x6, guldsværd.
 - **Loki-ben 970c00pb0172** (6867, 6868, 6869 eller 10721) – hører ikke til Minecraft-figuren. De tre dele er lagt ind som dele, ikke som én figur.
 
+- Kun ét sæt pr. figur (Brickset): **60177** Airshow Jet (cty0841) · **31093** Riverside Houseboat (twn362; passer også med sandfarvet 3710 og 3460) · **60151** Dragster Transporter (cty0750).
+- Flere muligheder: Snowtrooper sw1009 = 75239/75241/75268 · flagermus elf045 = 41190/41192 · Grievous-krop 87566pb02 = 75040/75199/75286 · panda 16674pb01 = 41038/41049.
+- Ingen sæt: hol209 Ice King + hol210 Penguin Boy (Build-A-Minifigure fra LEGO-butik). Brandmand og politi (løse overkroppe/ben) findes i for mange sæt.
+- **Mangler svar:** hovederne 6214069 (brandmand) og 6035370 (politi) findes ikke hos Rebrickable/Brickset – ikke lagt ind; Thomas sender BrickLink-nr. eller foto.
+
 ## Find sæt
 Figurens BrickLink-nr.: `brickset.com/minifigs/<nr>` (curl med Mozilla/5.0) viser navn, år og "Appears in".
 Rebrickable: `parts/<del>/colors/<farve>/sets/` og `minifigs/<fig>/sets/` (testet 25-12). Almindelige dele siger intet (sort 3666 er i over 1.700 sæt) –
