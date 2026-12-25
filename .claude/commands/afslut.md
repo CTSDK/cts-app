@@ -2,7 +2,7 @@ Afslut dagens arbejde for CTS (fast rutine – Thomas skriver "afslut" eller /af
 
 1. Gennemgå hvad der i dag er aftalt, bygget og testet.
 2. Opdatér CLAUDE.md (hovednote) og de berørte noter:
-   - cts-app `docs/noter/`: lego.md, sortering.md, nyt-lego-koeb.md, priser.md, teknik.md, retro.md, okonomi.md
+   - cts-app `docs/noter/`: lego.md, sortering.md, loese-dele.md, nyt-lego-koeb.md, priser.md, teknik.md, retro.md, okonomi.md
    - cts-web `docs/noter/web.md` (den eneste web-note – cts-app/docs/noter/web.md er kun en henvisning)
    - skriv hvordan det ER nu og hvad der er NÆSTE; slet forældet historik og gamle "status"-linjer (git gemmer historikken).
    - skeln tydeligt mellem planlagt, bygget og testet.

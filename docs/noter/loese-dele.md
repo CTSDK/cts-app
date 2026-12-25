@@ -1,6 +1,9 @@
 # Lego: Løse dele (lager over dele og figurer)
 
-Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** + maskinrum **2.12.0** er lagt ud 25-12 (testet simuleret). ✅ Maskinrum indkopieret; Thomas lagde de første 5 slags sandfarvede plader ind 25-12, tjekket i arket. "Brug fra lager" er ikke prøvet på et rigtigt sæt.
+Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" (5 slags sandfarvede plader, tjekket i arket).
+**Ikke prøvet på rigtige data:** "Brug fra lager", ændring af stand, offline.
+
+På lager pr. 25-12 (række 3–27): 5 slags sandfarvede plader (9 stk.), 9 figurer og 11 dele med tryk/figurdele. Fanen er facit.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.
@@ -12,24 +15,32 @@ Aftalt med Thomas 25-12-2026. Status: fanerne er oprettet i arket. App **v46** +
   J Farve-id (BrickLink, `BL_FARVER` i js/app.js) · K Billede (kort Rebrickable-adresse, fx `parts/ldraw/0/3666.png`). Én linje pr. køb + del + farve + type + stand.
 - **Løse dele log:** A Dato · B Køb · C Delnr. · D Navn · E Farve · F Antal · G Til sæt (SKU) · H Note · I Id (gør, at et gentaget kald ikke tæller to gange).
 
-## Når Thomas skriver dele ("sort: 10 plate 1x6, 4 plate 2x4")
-1. Find BrickLink-nr. (Rebrickable `parts/?search=`, `external_ids.BrickLink`) – tvivl om del/farve: spørg. Vis listen, vent på ja.
-2. Læs fanen først: findes linjen (samme køb/nr/farve/type/stand), lægges antallet til. Ellers ny linje. Læs tilbage bagefter.
-3. **Figurer:** skriv BrickLink-nr. (fx sw0011a), hvis det kan findes – kun så passer de til sorteringslisterne. Ellers Rebrickables fig-nr.
+## Når Thomas sender dele eller figurer
+- **Køb 261221: Thomas har sagt ja (25-12) til, at det skrives direkte ind og vises bagefter.** Nummeret er nok ("sw0951, mangler hjelm"). Tvivl om nummer/farve: spørg først. Andre køb: vis listen, vent på ja.
+1. Slå op: BrickLink-nr. `parts/?bricklink_id=`, LEGO element-nr. `elements/<nr>/`, navn `parts/?search=`. Farve = BrickLinks navn + id. Find også nr. på det, der mangler på figuren, og skriv det i Note.
+2. Læs fanen først: samme køb/nr/farve/type/stand → læg antallet til. Ellers ny linje nederst (`appendCells`, sheetId 777000301). Læs tilbage bagefter.
+3. Figurer skrives med BrickLink-nr. (kun så passer de til sorteringslisterne). Løse figurdele, der ikke hører sammen, skrives som dele.
+4. Svar med: hvilke sæt delen findes i, og 3–5 kendetegn at lede efter (sjældneste dele i sættet: `sets/<nr>-1/parts/`, lavest `num_sets`).
 
-- **Thomas 25-12: ja til, at figurer og dele, han sender fra køb 261221, skrives direkte ind og vises bagefter** (kun nummeret, fx "sw0951, mangler hjelm"). Tvivl om nummer/farve: spørg først.
+## Mulige sæt i køb 261221 (spor pr. 25-12 – ingen sæt er bekræftet)
+| Sæt | Spor | Kig efter |
+|---|---|---|
+| **75217** Imperial Conveyex Transport | sw0951 (kun dette sæt) | 77 bælteled 15379, 6 hjul 13971, 2 skiver 18675, 2 Range Troopers, Chewbacca, Han Solo |
+| **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
+| **60177** Airshow Jet | cty0841 (kun dette sæt) | 3 mørkeblå 6239, brun rude 23448 |
+| **31093** Riverside Houseboat | twn362 (kun dette sæt) + sandfarvet 3710/3460 | sandgrøn 41767/41768, orange fisk 64648 |
+| **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
+| 70621 / 70625 | njo0276 Rivett | tidsklinge: lysegrøn = 70621, mørkeblå = 70625 |
+| 30585 / 60292 / 60308 | brandmand: 3626pb2147 + 973pb4114c01 + 970c00pb0160 | |
+| 40175 / 60136 / 60139 / 60241 / 60277 / 952016 | politi: 3626pb0857 + 973pb2600c01 + mørkeblå 970c00 | |
+| 75239 / 75241 / 75268 | sw1009 Snowtrooper | |
+| 41190 / 41192 | elf045 flagermus | |
+| 75040 / 75199 / 75286 | 87566pb02 Grievous-krop | |
+| 41038 / 41049 | 16674pb01 panda | |
+| 6867 / 6868 / 6869 / 10721 | 970c00pb0172 Loki-ben | Lokis krop/hoved, Iron Man, Hawkeye, Thor, Black Widow |
 
-## Mulige sæt i køb 261221 (spor pr. 25-12)
-- **75217 Imperial Conveyex Transport** – sw0951 findes kun i det sæt. Kig efter: 77 bælteled 15379, 6 hjul 13971, 2 skiver 18675, Range Troopers, Chewbacca, Han Solo.
-- **70621 The Vermillion Attack** eller **70625 Samurai VXL** – njo0276 Rivett (også i en bog). Tidsklinge: lysegrøn = 70621, mørkeblå = 70625.
-- Begge figurer mangler hjelm (24586 / 15310pb02).
-- **21168 The Warped Forest** (Minecraft 2021) – hoved 19729pb037 (Huntress) + torso 973pb4247c01 (Piglin; også i 21185). Kig efter: øjenklods 3004 med tryk (sandfarvet), Piglin-hoveder 73232pb01, mørk turkis plader 6x6, guldsværd.
-- **Loki-ben 970c00pb0172** (6867, 6868, 6869 eller 10721) – hører ikke til Minecraft-figuren. De tre dele er lagt ind som dele, ikke som én figur.
-
-- Kun ét sæt pr. figur (Brickset): **60177** Airshow Jet (cty0841) · **31093** Riverside Houseboat (twn362; passer også med sandfarvet 3710 og 3460) · **60151** Dragster Transporter (cty0750).
-- Flere muligheder: Snowtrooper sw1009 = 75239/75241/75268 · flagermus elf045 = 41190/41192 · Grievous-krop 87566pb02 = 75040/75199/75286 · panda 16674pb01 = 41038/41049.
-- Ingen sæt: hol209 Ice King + hol210 Penguin Boy (Build-A-Minifigure fra LEGO-butik).
-- Brandmand (hoved 3626pb2147 + krop 973pb4114c01 + ben 970c00pb0160): alle tre dele findes kun samlet i 30585, 60292 eller 60308. Politi (hoved 3626pb0857 + krop 973pb2600c01 + ben 970c00 mørkeblå): 40175, 60136, 60139, 60241, 60277 eller 952016.
+Uden sæt: hol209 Ice King (mangler hår) og hol210 Penguin Boy (Build-A-Minifigure fra LEGO-butik).
+Hold øje med manglende hjelme: 24586 (Rivett), 15310pb02 (Imperial Gunner), 2446 hvid + visir 2447 (pilot); hår 87990 i Medium Nougat (twn362) og Reddish Brown (cty0750).
 
 ## Find sæt
 Figurens BrickLink-nr.: `brickset.com/minifigs/<nr>` (curl med Mozilla/5.0) viser navn, år og "Appears in".
@@ -46,5 +57,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Første rigtige "Brug fra lager" i Sortér dele → Claude tjekker Løse dele, loggen og sorteringsarket.
-2. Thomas sender dele – helst figurer og dele med tryk først. Claude leder efter sæt.
+1. Thomas sender resten af figurerne og delene med tryk (fortsætter 26-12).
+2. Claude laver en samlet liste over de mest sandsynlige sæt med dele at lede efter – ét sæt ad gangen.
+3. Findes et sæt: opret det i Indkøb under 261221 (vis først), ren sorteringsliste, og flyt delene fra lageret over i sættet.
+4. Første rigtige "Brug fra lager" → Claude tjekker Løse dele, loggen og sorteringsarket.

@@ -57,22 +57,22 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 23-12-2026) – detaljer står i områdets note
-1. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
-2. **Pakning (Thomas):** 10262 (løse dele) og 10316 (poser) er klar til at blive startet i appen → `sortering.md`. Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
-   **Løse dele (25-12):** fanerne er oprettet; app v46 lagt ud 25-12; maskinrum 2.12.0 indkopieret ✅; Thomas tæller dele ind → `loese-dele.md`.
-3. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag.
+## Næste (pr. 25-12-2026) – detaljer står i områdets note
+1. **Løse dele (fortsætter 26-12):** Thomas sender figurer/dele med tryk fra køb 261221 → Claude skriver dem direkte ind, viser dem og leder efter sæt. Derefter samlet liste over sandsynlige sæt → `loese-dele.md`.
+2. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
+3. **Pakning (Thomas):** 10262 (løse dele) og 10316 (poser) er klar til at blive startet i appen → `sortering.md`. Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
+4. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag.
    Åbne spørgsmål (BR-mærker/30724), cashback, point → `nyt-lego-koeb.md`.
-4. **Bilag og køb løbende:** Thomas videresender kvitteringen til CTS-Gmail og sætter samtalen med sælger ind → Claude skriver alt ind og laver Bilagsplan
+5. **Bilag og køb løbende:** Thomas videresender kvitteringen til CTS-Gmail og sætter samtalen med sælger ind → Claude skriver alt ind og laver Bilagsplan
    → Thomas kører Udfør bilagsplan og trykker OK → først derefter tjekker Claude (okonomi.md).
-5. **Salg:** Claude registrerer eBay-salg selv (vis først, vent på ja) – okonomi.md. Alle salg til 23-12 er med.
-6. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
-7. **App, ikke set/testet hos Thomas:** v42 (Redigér alle), v25.
-8. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen.
-9. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
-10. **Ikke hastende – repoet er offentligt:** noterne kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
+6. **Salg:** Claude registrerer eBay-salg selv (vis først, vent på ja) – okonomi.md. Alle salg til 23-12 er med.
+7. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
+8. **App, ikke set/testet hos Thomas:** v42 (Redigér alle), v25.
+9. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen.
+10. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
+11. **Ikke hastende – repoet er offentligt:** noterne kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
-## Status pr. 23-12-2026
+## Status pr. 25-12-2026
 - ✅ **App v46** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12). 10316 med 49 poser → 37 set i appen hos Thomas; selve pakningen ikke bekræftet.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B202, næste **B203**; 2025 næste B029.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.

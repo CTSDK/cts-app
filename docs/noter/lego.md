@@ -1,6 +1,6 @@
 # Område: Lego (CTS-appen + regnearket cts-app)
 
-Status pr. 15-12-2026: app **v42** + maskinrum **2.8.1**. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
+Versioner: se hovednoten. Beskriver hvordan det ER nu. Brugervejledning: `docs/GUIDE.md`.
 
 **Undernoter – læs kun den, opgaven kræver:**
 | Note | Hvornår |
@@ -32,7 +32,7 @@ Status pr. 15-12-2026: app **v42** + maskinrum **2.8.1**. Beskriver hvordan det 
   A, D, F, N er formler. SKU = ÅÅMMDD-setnr (+ -a/-b ved ens sæt i samme køb).
 - **Indkøbslog:** A dato, B pris, C skattepligt, D noter, E–L formler, M mappe-id.
 - **Indkøb F (købspris)** = fast pris i U; uden U deles resten af købets pris (Indkøbslog B) efter værdi. Køb **261221** = 2.800 kr: 10262 fast 600, 10316 fast 2.000,
-  200 kr løse dele (ufordelt – kan lægges på sæt, der senere findes i dem). De nye sæt fra samme dag står i Nyt LEGO køb.
+  200 kr løse dele (ufordelt – kan lægges på sæt, der senere findes i dem; tælles i "Løse dele", se `loese-dele.md`). De nye sæt fra samme dag står i Nyt LEGO køb.
 - **Salg 2025/2026:** data fra række 4. **DB:** A Lego number, B navn, C tema, D undertema, E år, F "Tilføjet i appen <dato>". Header række 2.
 - **Nyt LEGO køb** og **Nyt LEGO lager** (fra 27-11) – se afsnittet "Nyt LEGO".
 - Også: Lager, DB Salgspriser, eBay-afstemning, Kontrol, Foto-import, Ikke matchet. (Udgifter, Skat, Kontoplan → CTS Økonomi 08-11.)
@@ -40,7 +40,7 @@ Status pr. 15-12-2026: app **v42** + maskinrum **2.8.1**. Beskriver hvordan det 
 ## App-struktur og funktioner
 Hjem = områdevalg (Lego · Retro Design · Økonomi). Menubjælken: Hjem · **Nyt sæt** · Lager · Salg · Mere.
 - **Nyt sæt** → Nyt brugt sæt · Nyt ubrugt sæt (Nyt LEGO) · **Tilføj sæt til et køb** (vælg købsdato, 250000 nederst → klargøring med "+ Tilføj sæt" åben).
-- **Lager** = én side med fanerne **Brugt | Nyt LEGO** (husker sidst brugte fane). Nyt LEGO: "X sæt mangler fotos · tryk for at se dem".
+- **Lager** = én side med fanerne **Brugt | Nyt LEGO | Løse dele** (husker sidst brugte fane). Nyt LEGO: "X sæt mangler fotos · tryk for at se dem".
   Senere evt. fane "Alle" – kræver aftale om, hvad kortene viser.
 - **Testet hos Thomas:** Nyt køb (3 sider) + købsprisfordeling · klargøring med live-kamera · Lager med søgning, tema-felt, filtre, nummerorden,
   solgte sæt skjult · store køb (>12 sæt) med søgefelt · offline + udbakke · import fra Excel (5232/5232) ·

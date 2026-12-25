@@ -1,6 +1,6 @@
 # Område: Økonomi (overordnet for hele CTS)
 
-Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører** (maskinrum 2.11.0). Bilag til **B202** (næste B203). Varekøb af nye sæt (konto 2020) fra 27-11.
+Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører**. Bilag til **B202** (næste B203). Varekøb af nye sæt (konto 2020) fra 27-11.
 
 ## Sådan er det nu
 - **CTS Økonomi** (id `1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`, mappe `CTS/Økonomi`): Overblik, Bilag, Udgifter 2025/2026, Skat 2025/2026,

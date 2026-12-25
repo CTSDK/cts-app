@@ -31,7 +31,7 @@
   `tests/retro.test.js`.
 - Playwright (server: `python3 -m http.server 8765`): `tests/e2e.js`, `tests/stortkoeb.js`, `tests/forbindelse.js`, `tests/tilfoejdb.js`, `tests/retro-e2e.js`,
   `tests/beskaer-e2e.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js`, `tests/nyt-e2e.js` (Nyt LEGO, mock), `tests/fotos-e2e.js` (mock).
-- **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js`, `node tests/poser-gs.test.js`.
+- **Maskinrum direkte:** `node tests/nytkoeb-gs.test.js` (kører `nytKoeb_` fra Code.gs med opdigtede data), `node tests/fotos-gs.test.js`, `node tests/poser-gs.test.js`, `node tests/loesedele-gs.test.js`.
 - Pak i poser i browseren: `tests/poser-e2e.js <url> <mappe> iphone|ipad|pc`.
   Lært 01-12: mock-tests afprøver IKKE Code.gs – en ændring i maskinrummet skal testes sådan.
 
