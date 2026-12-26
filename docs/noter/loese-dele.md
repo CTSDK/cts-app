@@ -1,9 +1,9 @@
 # Lego: Løse dele (lager over dele og figurer)
 
-Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" (5 slags sandfarvede plader, tjekket i arket).
-**Ikke prøvet på rigtige data:** "Brug fra lager", ændring af stand, offline.
+Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" og **"Brug fra lager"** (26-12: Chewbacca og 3710; lager, log og sorteringsark passede).
+**Ikke prøvet på rigtige data:** ændring af stand, offline.
 
-På lager pr. 25-12 (række 3–29): 5 slags sandfarvede plader (9 stk.), 9 figurer og 13 dele med tryk/figurdele. Fanen er facit.
+På lager pr. 26-12: række 3–46 (linjer med antal 0 er brugt i sæt). Fanen er facit.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.
@@ -21,26 +21,38 @@ På lager pr. 25-12 (række 3–29): 5 slags sandfarvede plader (9 stk.), 9 figu
 2. Læs fanen først: samme køb/nr/farve/type/stand → læg antallet til. Ellers ny linje nederst (`appendCells`, sheetId 777000301). Læs tilbage bagefter.
 3. Figurer skrives med BrickLink-nr. (kun så passer de til sorteringslisterne). Løse figurdele, der ikke hører sammen, skrives som dele.
 - **Foto direkte i samtalen virker (prøvet 25-12 med to paneler):** find delen hos Rebrickable og sammenlign fotoet med delens billede (venstre/højre-udgave!), før den skrives ind.
-4. Svar med: hvilke sæt delen findes i, og 3–5 kendetegn at lede efter (sjældneste dele i sættet: `sets/<nr>-1/parts/`, lavest `num_sets`).
+4. **Vær hurtig (Thomas 26-12):** skriv det sikre ind med det samme, spørg om resten, led ikke længe. Forslag fra Google tjekkes mod fotoet.
+   Dele med mærkat skrives under grundnummeret med note om mærkaten. Svar med: hvilke sæt delen findes i, og 3–5 kendetegn at lede efter (sjældneste dele i sættet: `sets/<nr>-1/parts/`, lavest `num_sets`).
 
-## Mulige sæt i køb 261221 (spor pr. 25-12 – ingen sæt er bekræftet)
+## Fundne sæt i køb 261221 (oprettet i Indkøb, sorteres i appen under "Sortér dele")
+De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt oprettes. Alle uden æske og vejledning. Sorteringsarket er facit for antal.
+- **75217 Imperial Conveyex Transport:** de fleste dele fundet 26-12. Mangler bl.a. næsten alle 77 bælteled 3873, Han Solo og Imperial Gunner (ligger på lager uden hjelm 15310pb02; findes hjelmen → "Brug fra lager" + ret noten). Vejledning (PDF, 5 poser): assets.prod.dbix.i.lego.com/pdf/75217/6241993.pdf. Poser i appen: aftalt at vente.
+- **75281 Anakin's Jedi Interceptor (2020):** næsten komplet 26-12. Mangler: Anakin sw1095, mærkatark, 4085d ×4, 15303 grøn ×3, 24201 gul ×2, 1 af hver: 32828, 64567 sort, 64567 sølv, 30374 lysegrå, 30374 lyseblå, 48183, 4740, x1435.
+- **75150 Vader's TIE Advanced vs. A-Wing:** i gang 26-12; ingen af de 4 figurer fundet. Mangler 2 af 4 affyringsramper 15301c01 (samme del som i 75281, der har sine 2).
+- 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
+
+## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
 | Sæt | Spor | Kig efter |
 |---|---|---|
-| **75217** Imperial Conveyex Transport | sw0951 (kun dette sæt) | 77 bælteled 15379, 6 hjul 13971, 2 skiver 18675, 2 Range Troopers, Chewbacca, Han Solo |
+| **10745** Florida 500 Race Final (Cars) | røde paneler 60581pb088R/089R/090R + Guido (3004pb159, 3678bpb103; også i 10732) | samme paneler spejlvendt (L), Piston Cup-/Rust-eze-paneler, rødt flag 6x4 med 95, rød trailerbund 30836 |
+| **60177** Airshow Jet | cty0841 (kun dette sæt) + 2 af 3 mørkeblå haler 6239 | den sidste hale, brun rude 23448, røde vinger 50304/50305 |
+| **70652** Stormbringer | drageøjne 3010pb241R/L, hoved 3626pb2210 (kun her og i 891950), krop 973pb3257c01, maske 15619 | 4 mørkeblå 24204, 2 lysorange 43713 |
+| **76113** Spider-Man Bike Rescue | rød 47753 med net-mærkat + Carnage-ben 970c00pb0938 (også 76163/76173/76178/242216) | rød 98835, rød 18395, 2 stk. 35039, spindelvæv 36083 |
+| **70669** Cole's Earth Driller | njo0508 (kun dette sæt) | guld borespids 64713, 24593pb05, 98137 |
+| **60179** (mærkat på gul hale 6239) | gul hale | gul 87613, 87612, limegrønt snowboard 18746 |
 | **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
-| **10745** Florida 500 Race Final (Cars, 2017, 266 dele) | røde paneler 60581pb089R + 60581pb088R (begge kun i dette sæt) | samme to paneler spejlvendt (089L/088L), 2 Piston Cup-paneler, 2 Rust-eze-paneler, rødt flag 6x4 med 95, rød trailerbund 30836 |
-| **60177** Airshow Jet | cty0841 (kun dette sæt) | 3 mørkeblå 6239, brun rude 23448 |
-| **31093** Riverside Houseboat | twn362 (kun dette sæt) + sandfarvet 3710/3460 | sandgrøn 41767/41768, orange fisk 64648 |
+| **31093** Riverside Houseboat | twn362 (kun dette sæt) | sandgrøn 41767/41768, orange fisk 64648 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
 | 70621 / 70625 | njo0276 Rivett | tidsklinge: lysegrøn = 70621, mørkeblå = 70625 |
+| 75040 / 75199 / 75286 | Grievous-krop 87566pb02 + hoved 87567pb02 | |
 | 30585 / 60292 / 60308 | brandmand: 3626pb2147 + 973pb4114c01 + 970c00pb0160 | |
 | 40175 / 60136 / 60139 / 60241 / 60277 / 952016 | politi: 3626pb0857 + 973pb2600c01 + mørkeblå 970c00 | |
 | 75239 / 75241 / 75268 | sw1009 Snowtrooper | |
 | 41190 / 41192 | elf045 flagermus | |
-| 75040 / 75199 / 75286 | 87566pb02 Grievous-krop | |
 | 41038 / 41049 | 16674pb01 panda | |
 | 6867 / 6868 / 6869 / 10721 | 970c00pb0172 Loki-ben | Lokis krop/hoved, Iron Man, Hawkeye, Thor, Black Widow |
 
+min017 Alex er i 24 sæt (ikke 21168) og hjælper derfor ikke alene.
 Uden sæt: hol209 Ice King (mangler hår) og hol210 Penguin Boy (Build-A-Minifigure fra LEGO-butik).
 Hold øje med manglende hjelme: 24586 (Rivett), 15310pb02 (Imperial Gunner), 2446 hvid + visir 2447 (pilot); hår 87990 i Medium Nougat (twn362) og Reddish Brown (cty0750).
 
@@ -59,7 +71,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sender resten af figurerne og delene med tryk (fortsætter 26-12).
-2. Claude laver en samlet liste over de mest sandsynlige sæt med dele at lede efter – ét sæt ad gangen.
-3. Findes et sæt: opret det i Indkøb under 261221 (vis først), ren sorteringsliste, og flyt delene fra lageret over i sættet.
-4. Første rigtige "Brug fra lager" → Claude tjekker Løse dele, loggen og sorteringsarket.
+1. Thomas sorterer videre på 75217, 75281 og 75150 i appen og sender flere figurer/dele med tryk.
+2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
+3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
+4. Hører dele på lageret til sættet: "Brug fra lager" i appen.

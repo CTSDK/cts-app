@@ -42,7 +42,7 @@
 - **Brickset API v3** (https://brickset.com/api/v3.asmx/{metode}, `apiKey`): nøgle i miljøvariabel `BRICKSET_API_KEY` (vis ALDRIG værdien). ✅ Testet og brugt 04-12
   (getSets med flere sæt pr. kald – tæller i daglig grænse; checkKey tæller ikke). Giver rating, stemmer, tema, klodser, RRP € (DE), forventet udgår (skøn).
 - **Brickset /buy med dansk cookie** giver LEGO.com DK-priser og vejl. pris i kr – se `priser.md`.
-- Blokeret/ubrugeligt: lego.com, Proshop, Prisjagt, Saxo (403), PriceRunner (bot-blok), BR/Elgiganten (JS), Coolshop (ikke i netværk), skat.dk.
+- Blokeret/ubrugeligt: bricklink.com (tilladt i netværket 26-12, men kræver CAPTCHA – omgås ikke; Thomas indsætter teksten), lego.com (men PDF-vejledninger på assets.prod.dbix.i.lego.com virker), Proshop, Prisjagt, Saxo (403), PriceRunner (bot-blok), BR/Elgiganten (JS), Coolshop (ikke i netværk), skat.dk.
   Virker: Toyspace, Legekæden (`Cts-tilbud/hent.py`) og **ctsdk.github.io** (tilladt 23-12 → tjek siden live efter hver udlægning).
 - **Gmail → Drive:** download_gmail_attachment → kopi under /home/user → Drive create_file med `sha256:<hash>:<sti>` (virker ikke fra /root-stier).
   Mails uden PDF → print mailens HTML til PDF med Playwright.
