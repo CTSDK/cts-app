@@ -55,7 +55,7 @@ Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister f
 - **Køb 261221, løse dele (26-12, stk.-tal tjekket mod BrickLink):** 75217 Imperial Conveyex Transport `1oAe8TzsnCZ5ZCc1UqAGIJ71D8GWMQx3ErOUq0W37_8U` (171 dele/600 stk. + 5 figurer; Han Solo uden billede) ·
   75281 Anakin's Jedi Interceptor `1dVh2kxc-R7e3_YicxBJncNu-s7SrsItgNGj8ENCYAms` (94/240 + 2) · 75150 Vader's TIE vs. A-Wing `1rX2OSIl8XB57eLaIPCy-LCTi6XPqczOunpmrx_Jwf3A` (222/684 + 4) ·
   75038 Jedi Interceptor `1LaDByNkCFmEKBB-nqe36OZ4Ml5TTvLSYShWE8pdexfw` (80/215 + 2; ikke i brug, beholdt efter ønske).
-  42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (27-12; 91 linjer/332 = 324 + 8 extras, ingen figurer; første liste med counterparts og extras).
+  42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (27-12; 91 linjer/332 = 324 + 8 extras, ingen figurer; første liste med counterparts og extras). **Uden poser** (Thomas 27-12): manualen har ingen posenumre.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
   + testside https://claude.ai/artifact/2fqHt1ppFSatTcd8XpMwKy (rød). Ikke testet mod arket af Thomas. Når testen er færdig, slettes testarket og testsiden.
@@ -103,6 +103,7 @@ Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister f
   49 poser i 3 hæfter → 37 kolonner; åbnes sammen: 1+2, 3+4, 12+13, 16+17, 24+25, 28+29, 31+32, 37+38+39, 42+43, 44+45, 48+49. Klodsadskiller i Diverse.
   Løse plader og kapper (+klods-ikon) ligger i den pose, hvor de bruges.
 - **Poser, der åbnes sammen (v45 + 2.11.0):** kolonnen hedder "Pose 1+2" og er én pose i appen. Højst 60 poser. Over 12 poser vises knapperne i én række, der rulles til siden.
+- **Find manualen selv:** `lego.com/en-us/service/building-instructions/<setnr>` (curl med Mozilla/5.0, prøvet 27-12) indeholder PDF-adressen. Tjek først, om manualen har posenumre.
 - **Sådan tælles en manual op** (prøvet på 10262 og 10316; PDF fra `assets.prod.dbix.i.lego.com`, tilladt 23-12): pymupdf. Tæl kun de blå kasser (fyld 0.72/0.84/0.95), ikke blå kasser inde i gule
   (fyld 1/.94/.79) og ikke 1:1-kasser. Par hvert "Nx" med billedet lige over; samme del = samme billed-xref gennem hele manualen. Match mod delelisten bagest (element-nr → Rebrickable `elements.csv` → BrickLink-nr/farve).
   Faldgruber: dobbelte usynlige "Nx"-tekster; dele tegnet i flere billedstumper (ret med øjnene); løse dele vist ved posen (rød stang s. 12, dæk s. 126) står igen i et trin – tæl kun trinet;
