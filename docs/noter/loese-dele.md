@@ -33,6 +33,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - 75038 er ikke i købet (listen og DB-linjen er beholdt).
 - **31093 Riverside Houseboat (2019):** oprettet 27-12 i Indkøb + DB (€14 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. Begge figurer talt; twn362 taget fra lageret (antal 0 + linje i loggen, skrevet af Claude).
 - **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); næsten talt i appen 27-12. Figurerne (sw0515, sw0889) står med deres dele lige under, derefter extras og counterparts. Grievous-krop 87566pb02 og hoved 87567pb02 er taget fra lageret (antal 0 + log).
+- **10745 Florida 500 Final Race (Cars 3, 2017):** oprettet 27-12 (€41 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. På lager til sættet: 60581pb088R, 60581pb089R, 60581pb090R (Mack), 3004pb159, 3678bpb103 (Guido) → "Brug fra lager".
 - **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret; ikke set i appen).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
@@ -41,7 +42,6 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 ## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
 | Sæt | Spor | Kig efter |
 |---|---|---|
-| **10745** Florida 500 Race Final (Cars) | røde paneler 60581pb088R/089R/090R + Guido (3004pb159, 3678bpb103; også i 10732) | samme paneler spejlvendt (L), Piston Cup-/Rust-eze-paneler, rødt flag 6x4 med 95, rød trailerbund 30836 |
 | **60177** Airshow Jet | cty0841 (kun dette sæt) + 2 af 3 mørkeblå haler 6239 | den sidste hale, brun rude 23448, røde vinger 50304/50305 |
 | **70652** Stormbringer | drageøjne 3010pb241R/L, hoved 3626pb2210 (kun her og i 891950), krop 973pb3257c01, maske 15619 | 4 mørkeblå 24204, 2 lysorange 43713 |
 | **76113** Spider-Man Bike Rescue | rød 47753 med net-mærkat + Carnage-ben 970c00pb0938 (også 76163/76173/76178/242216) | rød 98835, rød 18395, 2 stk. 35039, spindelvæv 36083 |
@@ -77,7 +77,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på 75217, 75281, 75150 og 42095, 31093 og 75199 i appen, og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på 75217, 75281, 75150 og 42095, 31093 og 75199, starter 10745 i appen, og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.
