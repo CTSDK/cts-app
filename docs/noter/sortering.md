@@ -3,7 +3,7 @@
 Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres dele. Hører under Lego (`lego.md`).
 
 ## Status og næste
-- **Køb 261221:** 75217, 75281 og 75150 sorteres i appen; 42095 er næsten talt (80 af 91 linjer); 31093 er i gang; 75199 er næsten talt; 10745, 60179, 60107 og 42046 er klar til start → `loese-dele.md`.
+- **Køb 261221:** 75217, 75281 og 75150 sorteres i appen; 42095 er næsten talt (80 af 91 linjer); 31093 er i gang; 75199 er næsten talt; 10745, 60179, 60107, 42046 og 60177 er klar til start → `loese-dele.md`.
 - **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
 - **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (6 poser + Diverse): alle poser talt, Overfør kørt → Indkøb række 894 fik Sorteret ✓,
   Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
@@ -27,12 +27,12 @@ Fane **Liste**: A Item No (tekst) · B Beskrivelse (BrickLinks navn inkl. farve,
 F "Billede (Rebrickable)" = kort billedadresse, fx `parts/elements/306901.jpg` eller `sets/fig-003064/108485.jpg` (maskinrummet sætter
 `https://cdn.rebrickable.com/media/` foran). Maskinrummet læser A–D til sortering og A, D, E, F til billeder.
 Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas) – **Counterparts og Extra Items**. **Ikke med:** Alternate Items.
-  Counterparts (dele med klistermærke): **samlet nederst efter extras** med " (Counterpart)" sidst i beskrivelsen (Thomas 27-12: spredt i listen var ikke godt nok); antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
+  Counterparts (dele med klistermærke): **på grunddelens plads i listen, under samme farve** (Thomas 27-12, fra 60177; samlede dele står ved hoveddelen, fx hjul ved fælgen). Lister lavet før 60177 har dem samlet nederst. " (Counterpart)" sidst i beskrivelsen; antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
   Billede af counterparts: med klistermærke, hele adressen i kolonne F: `https://img.bricklink.com/ItemImage/PN/<BL farve-id>/<item no>.png` (tjek hver adresse; alle 16 til 42095 fandtes 27-12).
   42095 har numrene med stort PB (2723PB078), fordi appen gemmer billeder på enheden efter navn og ellers viste de gamle. Nye lister: almindeligt lille pb.
   Samlede dele som counterpart (fx vindue + glas 60592c01): trækkes fra begge grunddele, så stk.-summen bliver tilsvarende lavere.
   Extras: egne linjer nederst med " (Extra)" sidst i beskrivelsen (nr. + beskrivelse skal være unikt). Mangler en extra: ✓ uden tal = tæller ikke som mangel. Sum = "xx Parts" + extras.
-  **Rækkefølge på nye lister som hos BrickLink (Thomas 27-12, først i 75199):** dele → hver minifigur med sine dele lige under → extras → counterparts.
+  **Rækkefølge på nye lister som hos BrickLink (Thomas 27-12, først i 75199):** dele (med counterparts ved grunddelen, fra 60177) → hver minifigur med sine dele lige under → extras.
   Figurlinjen har Type Minifigur; dens dele har Type Del og figurens nr. sidst i beskrivelsen, fx " (sw0889)". Figurens inventory: fra Thomas (BrickLink) eller Rebrickable `minifigs/<fig>/parts/`.
   Mangler en figur dele: ✓ på figurlinjen uden tal, så kun de manglende dele kommer i "Missing" (ellers står både figur og dele der).
   Lister fra før 27-12 ændres ikke (undtagen køb 261221, rettet 27-12). Startet sæt: flyt Fundet/✓ til den nye linje, slet aldrig tællinger (`poser.md` → "Ret et startet sæt").
@@ -67,6 +67,7 @@ Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas)
   75199 General Grievous' Combat Speeder `1jnsaTDkI7-Avqu3RU8qpSl71M5J43LlAuJscC5anEOk` (27-12; 85 dele-linjer/164 = 146 + 7 extras + 11 figurdele, + 2 figurer) ·
   10745 Florida 500 Final Race `1mP5pjmijPT0CiUq92yZQdRICyUoQjd9uTFluWbbiuVE` (27-12; 141 dele-linjer/248 = 114 + 152 figurdele − 24 samlede hjul + 6 extras, + 5 figurer; hjul og dæk står kun som samlede hjul under counterparts;
   figurdele har Rebrickables navne, fordi BrickLink er spærret for Claude; Macks trailer = dele, der står i sættet hos Rebrickable, men ikke i BrickLinks liste) ·
+  60177 Airshow Jet `1hasiRMgWhparVFlgXB5C6hf6J2p5cikNqIBwLyPHScA` (27-12; 63 dele-linjer/89 = 82 − 3 samlede hjul + 5 figurdele + 5 extras, + 1 figur; første liste med counterparts ved grunddelen) ·
   42046 Getaway Racer `14ex1Ta2YT1GGXPz7LnEa77hutzGezUN-uHUnlFKV_jY` (27-12; 57 linjer/172 = 170 − 4 samlede hjul + 6 extras, ingen figurer) ·
   60107 Fire Ladder Truck `10AM8kS-3xHcecPm6ZU-2E9gqQ4u9lBgKg41BVjWe85Q` (27-12; 112 dele-linjer/215 = 202 − 4 samlede hjul − 2 samlet spil + 11 figurdele + 8 extras, + 2 figurer; spillet står kun som 4209c09 med snor, 4209c01 uden snor er udeladt) ·
   60179 Ambulance Helicopter `18a-ILBhlxtRT5tnip5PPjeHCP5x3kcWFRqGKusTLE90` (27-12; 116 dele-linjer/196 = 177 − 2 samlede motorer + 13 figurdele + 8 extras, + 3 figurer) ·

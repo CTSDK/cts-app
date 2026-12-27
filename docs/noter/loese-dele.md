@@ -34,6 +34,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **31093 Riverside Houseboat (2019):** oprettet 27-12 i Indkøb + DB (€14 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. Begge figurer talt; twn362 taget fra lageret (antal 0 + linje i loggen, skrevet af Claude).
 - **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); næsten talt i appen 27-12. Figurerne (sw0515, sw0889) står med deres dele lige under, derefter extras og counterparts. Grievous-krop 87566pb02 og hoved 87567pb02 er taget fra lageret (antal 0 + log).
 - **10745 Florida 500 Final Race (Cars 3, 2017):** oprettet 27-12 (€41 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. På lager til sættet: 60581pb088R, 60581pb089R, 60581pb090R (Mack), 3004pb159, 3678bpb103 (Guido) → "Brug fra lager".
+- **60177 Airshow Jet (2018):** oprettet 27-12 (€6 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. På lager til sættet: figuren cty0841 (uden hjelm og visir) og 2 mørkeblå haler 6239 med mærkat (står i listen som 6239pb090 og 6239pb086L/R, så "Brug fra lager" virker ikke for halerne).
 - **42046 Getaway Racer (2016):** oprettet 27-12 (€10 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet.
 - **60107 Fire Ladder Truck (2016):** oprettet 27-12 (€13 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. Benene 970c00pb0160 på lager passer til begge figurer ("Brug fra lager").
 - **60179 Ambulance Helicopter (2018):** oprettet 27-12 (€14 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. Den gule hale ligger på lager som 6239, men står i listen som 6239pb077 (med mærkat) → "Brug fra lager" virker ikke for den.
@@ -45,7 +46,6 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 ## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
 | Sæt | Spor | Kig efter |
 |---|---|---|
-| **60177** Airshow Jet | cty0841 (kun dette sæt) + 2 af 3 mørkeblå haler 6239 | den sidste hale, brun rude 23448, røde vinger 50304/50305 |
 | **70652** Stormbringer | drageøjne 3010pb241R/L, hoved 3626pb2210 (kun her og i 891950), krop 973pb3257c01, maske 15619 | 4 mørkeblå 24204, 2 lysorange 43713 |
 | **76113** Spider-Man Bike Rescue | rød 47753 med net-mærkat + Carnage-ben 970c00pb0938 (også 76163/76173/76178/242216) | rød 98835, rød 18395, 2 stk. 35039, spindelvæv 36083 |
 | **70669** Cole's Earth Driller | njo0508 (kun dette sæt) | guld borespids 64713, 24593pb05, 98137 |
@@ -79,7 +79,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på 75217, 75281, 75150 og 42095, 31093 og 75199, starter 10745, 60179, 60107 og 42046 i appen, og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på 75217, 75281, 75150 og 42095, 31093 og 75199, starter 10745, 60179, 60107, 42046 og 60177 i appen, og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.
