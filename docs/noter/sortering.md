@@ -27,12 +27,12 @@ Fane **Liste**: A Item No (tekst) · B Beskrivelse (BrickLinks navn inkl. farve,
 F "Billede (Rebrickable)" = kort billedadresse, fx `parts/elements/306901.jpg` eller `sets/fig-003064/108485.jpg` (maskinrummet sætter
 `https://cdn.rebrickable.com/media/` foran). Maskinrummet læser A–D til sortering og A, D, E, F til billeder.
 Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas) – **Counterparts og Extra Items**. **Ikke med:** Alternate Items.
-  Counterparts (dele med klistermærke): **på grunddelens plads i listen, under samme farve** (Thomas 27-12, fra 60177; samlede dele står ved hoveddelen, fx hjul ved fælgen). Lister lavet før 60177 har dem samlet nederst. " (Counterpart)" sidst i beskrivelsen; antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
+  Counterparts (dele med klistermærke): **på grunddelens plads i listen, under samme farve** (Thomas 27-12; samlede dele står ved hoveddelen, fx hjul ved fælgen). Gælder alle lister i køb 261221 (flyttet 27-12, også i "261221 Sortering"; læst tilbage uden afvigelser, tællinger bevaret; ikke set i appen). " (Counterpart)" sidst i beskrivelsen; antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
   Billede af counterparts: med klistermærke, hele adressen i kolonne F: `https://img.bricklink.com/ItemImage/PN/<BL farve-id>/<item no>.png` (tjek hver adresse; alle 16 til 42095 fandtes 27-12).
   42095 har numrene med stort PB (2723PB078), fordi appen gemmer billeder på enheden efter navn og ellers viste de gamle. Nye lister: almindeligt lille pb.
   Samlede dele som counterpart (fx vindue + glas 60592c01): trækkes fra begge grunddele, så stk.-summen bliver tilsvarende lavere.
   Extras: egne linjer nederst med " (Extra)" sidst i beskrivelsen (nr. + beskrivelse skal være unikt). Mangler en extra: ✓ uden tal = tæller ikke som mangel. Sum = "xx Parts" + extras.
-  **Rækkefølge på nye lister som hos BrickLink (Thomas 27-12, først i 75199):** dele (med counterparts ved grunddelen, fra 60177) → hver minifigur med sine dele lige under → extras.
+  **Rækkefølge på nye lister som hos BrickLink (Thomas 27-12, først i 75199):** dele (med counterparts ved grunddelen) → hver minifigur med sine dele lige under → extras.
   Figurlinjen har Type Minifigur; dens dele har Type Del og figurens nr. sidst i beskrivelsen, fx " (sw0889)". Figurens inventory: fra Thomas (BrickLink) eller Rebrickable `minifigs/<fig>/parts/`.
   Mangler en figur dele: ✓ på figurlinjen uden tal, så kun de manglende dele kommer i "Missing" (ellers står både figur og dele der).
   Lister fra før 27-12 ændres ikke (undtagen køb 261221, rettet 27-12). Startet sæt: flyt Fundet/✓ til den nye linje, slet aldrig tællinger (`poser.md` → "Ret et startet sæt").

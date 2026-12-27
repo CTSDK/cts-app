@@ -58,7 +58,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 27-12-2026) – detaljer står i områdets note
-1. **Løse dele, køb 261221:** 11 sæt fundet: 75217, 75281, 75150, 42095, 31093 og 75199 sorteres i appen; 10745, 60179, 60107, 42046 og 60177 er klar til start. Thomas sorterer videre og sender flere figurer/dele med tryk → Claude skriver ind og leder efter resten af sættene → `loese-dele.md`.
+1. **Løse dele, køb 261221:** 11 sæt fundet: 75217, 75281, 75150, 42095, 31093, 75199, 10745, 60179, 60107 og 42046 sorteres i appen; 60177 er klar til start. Thomas sorterer videre og sender flere figurer/dele med tryk → Claude skriver ind og leder efter resten af sættene → `loese-dele.md`.
 2. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
 3. **Pakning (Thomas):** 10262 (godt i gang) og 10316 (kun figurerne lagt) pakkes videre i appen → `poser.md`. Nye sæt får altid counterparts og extras med (`sortering.md`). Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
 4. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag.
