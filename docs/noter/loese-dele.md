@@ -1,6 +1,6 @@
 # Lego: Løse dele (lager over dele og figurer)
 
-Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" og **"Brug fra lager"** (26-12: Chewbacca og 3710; lager, log og sorteringsark passede).
+Aftalt med Thomas 25-12-2026. Status: app **v47** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" og **"Brug fra lager"** (26-12: Chewbacca og 3710; lager, log og sorteringsark passede).
 **Ikke prøvet på rigtige data:** ændring af stand, offline.
 
 På lager pr. 27-12: række 3–49 (linjer med antal 0 er brugt i sæt). Fanen er facit.
@@ -29,17 +29,17 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **75217 Imperial Conveyex Transport:** de fleste dele fundet 26-12. Mangler bl.a. næsten alle 77 bælteled 3873, Han Solo og Imperial Gunner (ligger på lager uden hjelm 15310pb02; findes hjelmen → "Brug fra lager" + ret noten). Vejledning (PDF, 5 poser): assets.prod.dbix.i.lego.com/pdf/75217/6241993.pdf. Poser i appen: aftalt at vente.
 - **75281 Anakin's Jedi Interceptor (2020):** næsten komplet 26-12. Mangler: Anakin sw1095, mærkatark, 4085d ×4, 15303 grøn ×3, 24201 gul ×2, 1 af hver: 32828, 64567 sort, 64567 sølv, 30374 lysegrå, 30374 lyseblå, 48183, 4740, x1435.
 - **75150 Vader's TIE Advanced vs. A-Wing:** i gang 26-12; ingen af de 4 figurer fundet. Mangler 2 af 4 affyringsramper 15301c01 (samme del som i 75281, der har sine 2).
-- **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); under sortering, 80 af 91 linjer talt 27-12. Uden poser.
-- 75038 er ikke i købet (listen og DB-linjen er beholdt).
-- **31093 Riverside Houseboat (2019):** oprettet 27-12 i Indkøb + DB (€14 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. Begge figurer talt; twn362 taget fra lageret (antal 0 + linje i loggen, skrevet af Claude).
-- **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); næsten talt i appen 27-12. Figurerne (sw0515, sw0889) står med deres dele lige under, derefter extras. Grievous-krop 87566pb02 og hoved 87567pb02 er taget fra lageret (antal 0 + log).
-- **10745 Florida 500 Final Race (Cars 3, 2017):** oprettet 27-12 (€41 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. På lager til sættet: 60581pb088R, 60581pb089R, 60581pb090R (Mack), 3004pb159, 3678bpb103 (Guido) → "Brug fra lager".
-- **70601 Sky Shark (Ninjago, 2016):** oprettet 27-12 (€22 BrickLink, uden æske og vejledning); sorteringsliste klar (`1zRtCTaj7ZvHmQgvQztx4rttTCly3CDtK_30q1aS7j4g`), sortering ikke startet. Intet på lager til sættet.
-- **60177 Airshow Jet (2018):** oprettet 27-12 (€6 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. På lager til sættet: figuren cty0841 (uden hjelm og visir) og 2 mørkeblå haler 6239 med mærkat (står i listen som 6239pb090 og 6239pb086L/R, så "Brug fra lager" virker ikke for halerne).
-- **42046 Getaway Racer (2016):** oprettet 27-12 (€10 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12.
-- **60107 Fire Ladder Truck (2016):** oprettet 27-12 (€13 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. Benene 970c00pb0160 på lager passer til begge figurer ("Brug fra lager").
-- **60179 Ambulance Helicopter (2018):** oprettet 27-12 (€14 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. Den gule hale ligger på lager som 6239, men står i listen som 6239pb077 (med mærkat) → "Brug fra lager" virker ikke for den.
-- **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret; ikke set i appen).
+- **Status 27-12 (linjer med ✓ / alle; alle de nye er oprettet 27-12, værdi fra BrickLink står i Indkøb):** 75217 141/191 · 75281 90/107 · 75150 59/256 · 42095 79/91 · 31093 84/165 · 75199 59/87 ·
+  10745 11/146 · 60179 64/119 · 60107 48/114 · 42046 43/57 · 60177 36/64 · 70601 74/142. Ingen er overført til klargøring.
+- **42095 Remote-Controlled Stunt Racer (2019):** uden poser. 75038 er ikke i købet (listen og DB-linjen er beholdt).
+- **31093 Riverside Houseboat (2019):** begge figurer talt; twn362 er taget fra lageret (antal 0 + log).
+- **75199 General Grievous' Combat Speeder (2018):** Grievous-krop 87566pb02 og hoved 87567pb02 er taget fra lageret (antal 0 + log).
+- **10745 Florida 500 Final Race (Cars 3, 2017):** på lager til sættet: 60581pb088R, 60581pb089R, 60581pb090R (Mack), 3004pb159, 3678bpb103 (Guido) → "Brug fra lager".
+- **60177 Airshow Jet (2018):** på lager: figuren cty0841 (uden hjelm og visir) og 2 mørkeblå haler 6239 med mærkat. I listen hedder halerne 6239pb090 og 6239pb086L/R, så "Brug fra lager" virker ikke for dem: tæller Thomas dem i sættet, trækker Claude dem fra lageret.
+- **60179 Ambulance Helicopter (2018):** den gule hale ligger på lager som 6239, men hedder 6239pb077 i listen → samme fremgangsmåde.
+- **60107 Fire Ladder Truck (2016):** benene 970c00pb0160 på lager passer til begge figurer ("Brug fra lager").
+- **42046 Getaway Racer (2016)** og **70601 Sky Shark (Ninjago, 2016):** intet på lager til sættene.
+- **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
 - **Regel (Thomas 27-12):** counterparts og extras skal med i alle nye sæt fra start (se `sortering.md`). Startede sæt: slet aldrig talte rækker uden at flytte Fundet/✓ til den nye linje.
@@ -80,7 +80,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på 75217, 75281, 75150 og 42095, 31093 og 75199, starter 10745, 60179, 60107, 42046 og 60177 i appen, og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på de 12 sæt i appen og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.

@@ -3,18 +3,16 @@
 Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres dele. Hører under Lego (`lego.md`).
 
 ## Status og næste
-- **Køb 261221:** 75217, 75281 og 75150 sorteres i appen; 42095 er næsten talt (80 af 91 linjer); 31093 er i gang; 75199 er næsten talt; 10745, 60179, 60107, 42046 og 60177 er klar til start → `loese-dele.md`.
+- **Køb 261221:** 12 sæt sorteres i appen, status pr. sæt → `loese-dele.md`.
 - **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
-- **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (6 poser + Diverse): alle poser talt, Overfør kørt → Indkøb række 894 fik Sorteret ✓,
-  Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
-  Lære: en figur, der mangler dele, lægges i en pose med note – ellers står hele figuren under "Missing".
+- **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (overført til Indkøb række 894, tjekket). Lære: en figur, der mangler dele, lægges i en pose med note – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
 - **10262 og 10316 pakkes i poser** → `poser.md`.
 - **250000-8036** Separatist Shuttle er startet i "250000 Sortering" (16-12). De 9 Star Wars-sæt (liste nedenfor) er oprettet i Indkøb under 250000 og i DB 16-12.
 - Køb **261221**: 10262 og 10316 (begge brugte, i Indkøb, bilag B198/B199). **Mangler for 10316 (spørg Thomas):** følger original æske og vejledning med? Værdi i € (med kilde).
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`).
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
-- Set igen 27-12 (42095): billederne kom i Drive efter starten af sættet; appen spørger kun én gang pr. app-start → luk appen helt og åbn igen.
+- Mangler billeder ved et nyt sæt (set 27-12, 42095): de kommer i Drive efter starten af sættet; appen spørger kun én gang pr. app-start → luk appen helt og åbn igen.
 - **App v47 (lagt ud 27-12, testet i testtilstand, ikke set hos Thomas endnu):** figurens dele ligger bag figuren i "Sortér dele"
   (knap "Vis dele (5) · 3 fundet"). Kendes på "(figurnr)" sidst i delens navn. Alle dele fundet med ✓ → figuren får selv ✓. "Alle" på figuren sætter alle dens dele.
   Mangler noget, kommer kun delene under "Missing" (en afkrydset figur gemmes aldrig med for lavt antal). Søgning/farve finder delene, også når figuren er lukket. "Pak i poser" er uændret.
@@ -26,9 +24,9 @@ Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres d
 Fane **Liste**: A Item No (tekst) · B Beskrivelse (BrickLinks navn inkl. farve, uændret engelsk) · C Antal · D Type (Del/Minifigur) · E "BL farve-id" (tal) ·
 F "Billede (Rebrickable)" = kort billedadresse, fx `parts/elements/306901.jpg` eller `sets/fig-003064/108485.jpg` (maskinrummet sætter
 `https://cdn.rebrickable.com/media/` foran). Maskinrummet læser A–D til sortering og A, D, E, F til billeder.
-Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas) – **Counterparts og Extra Items**. **Ikke med:** Alternate Items.
-  Counterparts (dele med klistermærke): **på grunddelens plads i listen, under samme farve** (Thomas 27-12; samlede dele står ved hoveddelen, fx hjul ved fælgen). Gælder alle lister i køb 261221 (flyttet 27-12, også i "261221 Sortering"; læst tilbage uden afvigelser, tællinger bevaret; ikke set i appen). " (Counterpart)" sidst i beskrivelsen; antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
-  Billede af counterparts: med klistermærke, hele adressen i kolonne F: `https://img.bricklink.com/ItemImage/PN/<BL farve-id>/<item no>.png` (tjek hver adresse; alle 16 til 42095 fandtes 27-12).
+Med: Regular Items (dele + minifigurer) og – på alle nye lister (Thomas 27-12) – **Counterparts og Extra Items**. **Ikke med:** Alternate Items.
+  Counterparts (dele med klistermærke): **på grunddelens plads i listen, under samme farve** (Thomas 27-12; samlede dele står ved hoveddelen, fx hjul ved fælgen). Gælder alle lister i køb 261221 (flyttet 27-12). " (Counterpart)" sidst i beskrivelsen; antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
+  Billede af counterparts: med klistermærke, hele adressen i kolonne F: `https://img.bricklink.com/ItemImage/PN/<BL farve-id>/<item no>.png` (tjek hver adresse).
   42095 har numrene med stort PB (2723PB078), fordi appen gemmer billeder på enheden efter navn og ellers viste de gamle. Nye lister: almindeligt lille pb.
   Samlede dele som counterpart (fx vindue + glas 60592c01): trækkes fra begge grunddele, så stk.-summen bliver tilsvarende lavere.
   Extras: egne linjer nederst med " (Extra)" sidst i beskrivelsen (nr. + beskrivelse skal være unikt). Mangler en extra: ✓ uden tal = tæller ikke som mangel. Sum = "xx Parts" + extras.
@@ -60,18 +58,19 @@ Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas)
   8083 Rebel Trooper Battle Pack `1l3Ax_u-7zKInmzRMo0rMzNrqayLEoOzUoP3PAyCTTuQ` (57+4) · 8084 Snowtrooper Battle Pack `1etE5D6qNNRunbHl5JI4HLoll9vEpEOqULn1ZcOJG1kY` (58+4) ·
   9489 Endor Rebel Trooper & Imperial Trooper Battle Pack `1HomOqmD8PALqWiiqCHg2nMk5uYfqW97ZconOaaK1FwY` (61+4).
 - **10262 James Bond Aston Martin DB5 (køb 261221, 21-12):** `1e5Ni2aM6-0aTNnPvx4tI9AMDlmDTuEYIk4RXFHGfOJU` (fra 27-12 med counterparts/extras: 354/1.328, ingen figurer). Lysegrå 4623b (række 170) peger på et foto af 4623a.
-- **Køb 261221, løse dele (26-12, stk.-tal tjekket mod BrickLink):** 75217 Imperial Conveyex Transport `1oAe8TzsnCZ5ZCc1UqAGIJ71D8GWMQx3ErOUq0W37_8U` (187 dele-linjer/609 stk. + 4 slags figurer; Han Solo uden billede) ·
-  31093 Riverside Houseboat `1n4mvNV1-UfD5ayMrH5gFGrp-8zP5i6f85laan3lkw6c` (27-12; 163 dele-linjer/395 = 388 − 8 samlede + 15 extras, + 2 figurer) ·
-  75281 Anakin's Jedi Interceptor `1dVh2kxc-R7e3_YicxBJncNu-s7SrsItgNGj8ENCYAms` (105/250 + 2) · 75150 Vader's TIE vs. A-Wing `1rX2OSIl8XB57eLaIPCy-LCTi6XPqczOunpmrx_Jwf3A` (252/706 + 4) ·
+- **Køb 261221, løse dele (stk.-tal tjekket mod BrickLink; sum = BrickLinks antal − samlede dele + extras + figurdele):** 75217 Imperial Conveyex Transport `1oAe8TzsnCZ5ZCc1UqAGIJ71D8GWMQx3ErOUq0W37_8U` (+ 4 slags figurer; Han Solo uden billede) ·
+  31093 Riverside Houseboat `1n4mvNV1-UfD5ayMrH5gFGrp-8zP5i6f85laan3lkw6c` (163 dele-linjer/395, + 2 figurer) ·
+  75281 Anakin's Jedi Interceptor `1dVh2kxc-R7e3_YicxBJncNu-s7SrsItgNGj8ENCYAms` · 75150 Vader's TIE vs. A-Wing `1rX2OSIl8XB57eLaIPCy-LCTi6XPqczOunpmrx_Jwf3A` ·
   75038 Jedi Interceptor `1LaDByNkCFmEKBB-nqe36OZ4Ml5TTvLSYShWE8pdexfw` (80/215 + 2; ikke i brug, beholdt efter ønske).
-  75199 General Grievous' Combat Speeder `1jnsaTDkI7-Avqu3RU8qpSl71M5J43LlAuJscC5anEOk` (27-12; 85 dele-linjer/164 = 146 + 7 extras + 11 figurdele, + 2 figurer) ·
-  10745 Florida 500 Final Race `1mP5pjmijPT0CiUq92yZQdRICyUoQjd9uTFluWbbiuVE` (27-12; 141 dele-linjer/248 = 114 + 152 figurdele − 24 samlede hjul + 6 extras, + 5 figurer; hjul og dæk står kun som samlede hjul under counterparts;
+  75199 General Grievous' Combat Speeder `1jnsaTDkI7-Avqu3RU8qpSl71M5J43LlAuJscC5anEOk` (85 dele-linjer/164, + 2 figurer) ·
+  10745 Florida 500 Final Race `1mP5pjmijPT0CiUq92yZQdRICyUoQjd9uTFluWbbiuVE` (141 dele-linjer/248, + 5 figurer; hjul og dæk står kun som samlede hjul under counterparts;
   figurdele har Rebrickables navne, fordi BrickLink er spærret for Claude; Macks trailer = dele, der står i sættet hos Rebrickable, men ikke i BrickLinks liste) ·
-  60177 Airshow Jet `1hasiRMgWhparVFlgXB5C6hf6J2p5cikNqIBwLyPHScA` (27-12; 63 dele-linjer/89 = 82 − 3 samlede hjul + 5 figurdele + 5 extras, + 1 figur; første liste med counterparts ved grunddelen) ·
-  42046 Getaway Racer `14ex1Ta2YT1GGXPz7LnEa77hutzGezUN-uHUnlFKV_jY` (27-12; 57 linjer/172 = 170 − 4 samlede hjul + 6 extras, ingen figurer) ·
-  60107 Fire Ladder Truck `10AM8kS-3xHcecPm6ZU-2E9gqQ4u9lBgKg41BVjWe85Q` (27-12; 112 dele-linjer/215 = 202 − 4 samlede hjul − 2 samlet spil + 11 figurdele + 8 extras, + 2 figurer; spillet står kun som 4209c09 med snor, 4209c01 uden snor er udeladt) ·
-  60179 Ambulance Helicopter `18a-ILBhlxtRT5tnip5PPjeHCP5x3kcWFRqGKusTLE90` (27-12; 116 dele-linjer/196 = 177 − 2 samlede motorer + 13 figurdele + 8 extras, + 3 figurer) ·
-  42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (27-12; 91 linjer/332 = 324 + 8 extras, ingen figurer; første liste med counterparts og extras). **Uden poser** (Thomas 27-12): manualen har ingen posenumre.
+  70601 Sky Shark `1zRtCTaj7ZvHmQgvQztx4rttTCly3CDtK_30q1aS7j4g` (140 dele-linjer/234, + 2 figurer) ·
+  60177 Airshow Jet `1hasiRMgWhparVFlgXB5C6hf6J2p5cikNqIBwLyPHScA` (63 dele-linjer/89, + 1 figur) ·
+  42046 Getaway Racer `14ex1Ta2YT1GGXPz7LnEa77hutzGezUN-uHUnlFKV_jY` (57 linjer/172, ingen figurer) ·
+  60107 Fire Ladder Truck `10AM8kS-3xHcecPm6ZU-2E9gqQ4u9lBgKg41BVjWe85Q` (112 dele-linjer/215, + 2 figurer; spillet står kun som 4209c09 med snor, 4209c01 uden snor er udeladt) ·
+  60179 Ambulance Helicopter `18a-ILBhlxtRT5tnip5PPjeHCP5x3kcWFRqGKusTLE90` (116 dele-linjer/196, + 3 figurer) ·
+  42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (91 linjer/332, ingen figurer). **Uden poser** (Thomas 27-12): manualen har ingen posenumre.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
   + testside https://claude.ai/artifact/2fqHt1ppFSatTcd8XpMwKy (rød). Ikke testet mod arket af Thomas. Når testen er færdig, slettes testarket og testsiden.

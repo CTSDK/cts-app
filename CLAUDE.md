@@ -31,7 +31,6 @@ Store, opdelelige opgaver kan sendes til hjælpe-agenter (de læser samme noter)
 - **Én godkendelse pr. opgave:** Claude samler alt (hvad der skrives, flyttes, omdøbes, slettes) i ét samlet forslag → Thomas siger ja én gang →
   hele opgaven udføres uden flere spørgsmål. Spørg ikke igen om dele af en godkendt opgave.
 - **Anbefal kun det, der virker.** Råd om programmer/apps/fremgangsmåder skal være tjekket (kilde vist) – ellers sig tydeligt "ikke tjekket".
-  (08-11: Ctrl+P i Messenger gav ikke hele tråden.)
 - Thomas' ASUS: F5 er lysstyrke – brug **Ctrl+Shift+R** til genindlæsning.
 
 ## Arbejdsform
@@ -51,14 +50,14 @@ Connectors Google Drive + Google Sheets virker. Regneark **cts-app**: `1cCBaGigD
 Drive-mappe **CTS/Noter** (læse-kopi af noterne): id `1dCTDB4xGkJTLc7bL156aiNAGqDjHkxJ0`. Maskinrummet (1.7.0, `synkNoter`) henter noterne fra GitHub
 hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gennem samtalen (koster hukommelse).
 - **Gmail (CTS-kontoen ctsdanmark@gmail.com):** ✓ forbundet 07-11 (søgning testet). Kun til CTS – Thomas har givet lov til at Claude læser den.
-  Thomas' private mail er t.clifford.pejtersen@gmail.com – derfra videresender han bilag (fx CoolRunner-mail 07-11, tråd-id 1a1b5f1995767b0a, ikke læst endnu).
+  Thomas' private mail er t.clifford.pejtersen@gmail.com – derfra videresender han bilag (CoolRunner-mail 07-11 er ikke læst endnu).
 - ✓ Læse/skrive celler, oprette/slette faner og rækker. ✓ Søge, oprette, omdøbe, flytte filer i Drive.
 - ✗ Apps Script-koden kan ikke opdateres via forbindelsen – Thomas kopierer koden ind.
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
 ## Næste (pr. 27-12-2026) – detaljer står i områdets note
-1. **Løse dele, køb 261221:** 12 sæt fundet: 75217, 75281, 75150, 42095, 31093, 75199, 10745, 60179, 60107 og 42046 sorteres i appen; 60177 og 70601 er klar til start. Thomas sorterer videre og sender flere figurer/dele med tryk → Claude skriver ind og leder efter resten af sættene → `loese-dele.md`.
+1. **Løse dele, køb 261221:** 12 sæt fundet, alle sorteres i appen. Thomas sorterer videre og sender figurer/dele med tryk eller næste sæt (BrickLink-tekst + €) → `loese-dele.md`.
 2. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
 3. **Pakning (Thomas):** 10262 (godt i gang) og 10316 (kun figurerne lagt) pakkes videre i appen → `poser.md`. Nye sæt får altid counterparts og extras med (`sortering.md`). Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
 4. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag.
@@ -73,7 +72,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 11. **Ikke hastende – repoet er offentligt:** noterne kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
 ## Status pr. 27-12-2026
-- ✅ **App v47** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12). Rettelserne 27-12 (counterparts/extras) er tjekket i arket, ikke set i appen.
+- ✅ **App v47** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12).
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B202, næste **B203**; 2025 næste B029.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 83 nye sæt, 64 med fotos. Claude kan selv åbne siden fra 23-12.
