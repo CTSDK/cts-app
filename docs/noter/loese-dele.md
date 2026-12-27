@@ -3,7 +3,7 @@
 Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" og **"Brug fra lager"** (26-12: Chewbacca og 3710; lager, log og sorteringsark passede).
 **Ikke prøvet på rigtige data:** ændring af stand, offline.
 
-På lager pr. 26-12: række 3–46 (linjer med antal 0 er brugt i sæt). Fanen er facit.
+På lager pr. 27-12: række 3–48 (linjer med antal 0 er brugt i sæt). Fanen er facit.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.
@@ -43,6 +43,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 | **60179** (mærkat på gul hale 6239) | gul hale | gul 87613, 87612, limegrønt snowboard 18746 |
 | **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
 | **31093** Riverside Houseboat | twn362 (kun dette sæt) | sandgrøn 41767/41768, orange fisk 64648 |
+| **75951** Grindelwald's Escape (2018) | hp167 + hp168 (begge kun i dette sæt) – 27-12 | sort Thestral 39652 med 2 vinger 38547, vognhjul 33212 ×2 og 4489b ×2, rødbrun 11301, sorte togdøre 4181/4182 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
 | 70621 / 70625 | njo0276 Rivett | tidsklinge: lysegrøn = 70621, mørkeblå = 70625 |
 | 75040 / 75199 / 75286 | Grievous-krop 87566pb02 + hoved 87567pb02 | |
