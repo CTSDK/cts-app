@@ -34,6 +34,8 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 
 - **31093 Riverside Houseboat (2019):** sorteringsliste lavet 27-12. Mangler i Indkøb/DB: venter på Thomas (værdi i €, æske, vejledning, køb 261221?). twn362 ligger på lager uden hår ("Brug fra lager").
 - **75281, counterparts:** BrickLink-tekst modtaget 27-12: 85984pb269 ×1, 22385pb196 ×2, 98138pb171 ×1, x1435pb025 ×4 (BL-billeder findes; 10 extras). Alle fire grunddele er talt fulde; venter på svar om, hvor mange der har klistermærke.
+- **75217, counterparts:** BrickLink-tekst modtaget 27-12: 15403c01 ×2 (15403+15392), 13971c01 ×6 (13971+61254), 4624c06 ×4 (4624+87414), 26603pb360a ×2, 26603pb360b ×2 (grunddel 5), 10202pb044L ×1, 10202pb044R ×1, 6205pb013 ×2, 3678bpb125 ×2.
+  Extras (17): 48729b, 53585, 3873 ×3, 2780 sort, 4274 blå, 15392, 54200 mørkegrå, 4073 flat silver, 18654 lysegrå, 4624, 4073 rød, 54200 trans-brun, 3024 trans-rød, 4073 trans-rød, 64567 hvid.
 - **Counterparts (Thomas 27-12):** skal også ind i alle startede sæt i købet: 75217, 75281, 75150, 10262 og 10316 (alle har mærkatark; 42095 er lavet). Thomas indsætter BrickLink-teksten for hvert sæt. De er talt delvist: rækkerne må IKKE slettes; linjer lægges til,
   grunddelens Skal sættes ned, og Fundet/✓ bevares (er grunddelen talt, spørg hvor mange der har mærke). Nye rækker til 75217/75281/75150 kan stå nederst i "Dele". Gælder også 10262 og 10316 (mærkatark 10262stk01, 10316stk01/02; begge er startet, 10262 er langt) – de har poseplan, så tjek "Poser plan"/"Poser" først.
 
