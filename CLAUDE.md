@@ -13,7 +13,7 @@ Thomas koder ikke selv: forklar i almindeligt dansk, ét trin ad gangen, med pr�
 | **Økonomi** | Overordnet for hele CTS: Lego + Retro + andre udgifter (Claude, emballage, Excel …), skat | `docs/noter/okonomi.md` |
 | *Teknik* | Kode, tests, kodetrin for maskinrummet, netværk/Brickset/Rebrickable | `docs/noter/teknik.md` |
 
-Undernoter under Lego: `sortering.md` (sorteringslister), `loese-dele.md` (lager over løse dele og figurer), `nyt-lego-koeb.md` (fakturaer/cashback/point), `priser.md` (udgår 2027, pristjek).
+Undernoter under Lego: `sortering.md` (sorteringslister), `poser.md` (pak i poser), `loese-dele.md` (lager over løse dele og figurer), `nyt-lego-koeb.md` (fakturaer/cashback/point), `priser.md` (udgår 2027, pristjek).
 **Læs kun de noter, opgaven kræver.**
 
 Thomas skriver bare, hvad dagen handler om. Claude er hovedagent: læser hovednoten + områdets note og laver opgaven.
@@ -57,10 +57,10 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 26-12-2026) – detaljer står i områdets note
-1. **Løse dele, køb 261221:** tre sæt fundet og under sortering i appen (75217, 75281, 75150). Thomas sorterer videre og sender flere figurer/dele med tryk → Claude skriver ind og leder efter resten af sættene → `loese-dele.md`.
+## Næste (pr. 27-12-2026) – detaljer står i områdets note
+1. **Løse dele, køb 261221:** seks sæt fundet: 75217, 75281, 75150 og 42095 sorteres; 31093 og 75199 er klar til start i appen. Thomas sorterer videre og sender flere figurer/dele med tryk → Claude skriver ind og leder efter resten af sættene → `loese-dele.md`.
 2. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
-3. **Pakning (Thomas):** 10262 (løse dele) og 10316 (poser) er klar til at blive startet i appen → `sortering.md`. Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
+3. **Pakning (Thomas):** 10262 (godt i gang) og 10316 (kun figurerne lagt) pakkes videre i appen → `poser.md`. Nye sæt får altid counterparts og extras med (`sortering.md`). Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
 4. **Nyt LEGO:** Thomas videresender manglende fakturaer (9 LEGO.com 20.–27.11, 11387-restordrer) + Amazon-beløb for 40809 ×3 → Claude laver bilag.
    Åbne spørgsmål (BR-mærker/30724), cashback, point → `nyt-lego-koeb.md`.
 5. **Bilag og køb løbende:** Thomas videresender kvitteringen til CTS-Gmail og sætter samtalen med sælger ind → Claude skriver alt ind og laver Bilagsplan
@@ -72,8 +72,8 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 10. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 11. **Ikke hastende – repoet er offentligt:** noterne kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
-## Status pr. 26-12-2026
-- ✅ **App v46** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12). 10316 med 49 poser → 37 set i appen hos Thomas; selve pakningen ikke bekræftet.
+## Status pr. 27-12-2026
+- ✅ **App v46** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12). Rettelserne 27-12 (counterparts/extras) er tjekket i arket, ikke set i appen.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B202, næste **B203**; 2025 næste B029.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 83 nye sæt, 64 med fotos. Claude kan selv åbne siden fra 23-12.

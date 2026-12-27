@@ -29,12 +29,11 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **75217 Imperial Conveyex Transport:** de fleste dele fundet 26-12. Mangler bl.a. næsten alle 77 bælteled 3873, Han Solo og Imperial Gunner (ligger på lager uden hjelm 15310pb02; findes hjelmen → "Brug fra lager" + ret noten). Vejledning (PDF, 5 poser): assets.prod.dbix.i.lego.com/pdf/75217/6241993.pdf. Poser i appen: aftalt at vente.
 - **75281 Anakin's Jedi Interceptor (2020):** næsten komplet 26-12. Mangler: Anakin sw1095, mærkatark, 4085d ×4, 15303 grøn ×3, 24201 gul ×2, 1 af hver: 32828, 64567 sort, 64567 sølv, 30374 lysegrå, 30374 lyseblå, 48183, 4740, x1435.
 - **75150 Vader's TIE Advanced vs. A-Wing:** i gang 26-12; ingen af de 4 figurer fundet. Mangler 2 af 4 affyringsramper 15301c01 (samme del som i 75281, der har sine 2).
-- **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); sorteringsliste klar, sortering ikke startet.
-- 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
-
+- **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); under sortering, 80 af 91 linjer talt 27-12. Uden poser.
+- 75038 er ikke i købet (listen og DB-linjen er beholdt).
 - **31093 Riverside Houseboat (2019):** oprettet 27-12 i Indkøb + DB (€14 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. twn362 ligger på lager uden hår ("Brug fra lager").
 - **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. Grievous-krop 87566pb02 + hoved 87567pb02 ligger på lager.
-- **Counterparts og extras i 261221: LAVET 27-12 i alle sæt** (42095, 10316, 75281, 75217, 75150, 10262) i rene lister, "Dele" og for 10262 også Poser plan/Poser/opsætning. Læst tilbage: 0 afvigelser, alle tællinger bevaret. Thomas: "Alle har klistermærke" → talte grunddele er flyttet til mærkelinjen.
+- **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret; ikke set i appen).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
 - **Regel (Thomas 27-12):** counterparts og extras skal med i alle nye sæt fra start (se `sortering.md`). Startede sæt: slet aldrig talte rækker uden at flytte Fundet/✓ til den nye linje.
@@ -53,7 +52,6 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 | **75239** Action Battle Hoth Generator Attack (2019) | sw1008 (kun dette sæt) + sw1009 – 27-12 | hvide runde fliser 14769 med blåt oprørs- og rødt imperielogo, hvid 24593, 2 affyringsramper 57796, 4 pile 57028c01 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
 | 70621 / 70625 | njo0276 Rivett | tidsklinge: lysegrøn = 70621, mørkeblå = 70625 |
-| 75040 / 75199 / 75286 | Grievous-krop 87566pb02 + hoved 87567pb02 | |
 | 30585 / 60292 / 60308 | brandmand: 3626pb2147 + 973pb4114c01 + 970c00pb0160 | |
 | 40175 / 60136 / 60139 / 60241 / 60277 / 952016 | politi: 3626pb0857 + 973pb2600c01 + mørkeblå 970c00 | |
 | 41190 / 41192 | elf045 flagermus | |
@@ -79,7 +77,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på 75217, 75281 og 75150 i appen og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på 75217, 75281, 75150 og 42095, starter 31093 og 75199 i appen, og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.
