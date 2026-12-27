@@ -32,8 +32,8 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); sorteringsliste klar, sortering ikke startet.
 - 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
 
-- **Counterparts (Thomas 27-12):** skal også ind i 75217, 75281 og 75150 (alle har mærkatark). Thomas indsætter BrickLink-teksten for hvert sæt. De er talt delvist: rækkerne må IKKE slettes; linjer lægges til,
-  grunddelens Skal sættes ned, og Fundet/✓ bevares (er grunddelen talt, spørg hvor mange der har mærke). Nye rækker til 75217/75281/75150 kan stå nederst i "Dele". 10262/10316 har intet mærkatark i listen.
+- **Counterparts (Thomas 27-12):** skal også ind i alle startede sæt i købet: 75217, 75281, 75150, 10262 og 10316 (alle har mærkatark; 42095 er lavet). Thomas indsætter BrickLink-teksten for hvert sæt. De er talt delvist: rækkerne må IKKE slettes; linjer lægges til,
+  grunddelens Skal sættes ned, og Fundet/✓ bevares (er grunddelen talt, spørg hvor mange der har mærke). Nye rækker til 75217/75281/75150 kan stå nederst i "Dele". Gælder også 10262 og 10316 (mærkatark 10262stk01, 10316stk01/02; begge er startet, 10262 er langt) – de har poseplan, så tjek "Poser plan"/"Poser" først.
 
 ## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
 | Sæt | Spor | Kig efter |
