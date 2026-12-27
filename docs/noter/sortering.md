@@ -54,7 +54,7 @@ Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister f
   7957 Sith Nightspeeder `1z1eQktsvhGlHdwrEcdJnyjRizJA3BcnmCvtDFEei6uo` (202+3) · 8036 Separatist Shuttle `1vDVKOyOhmd2w3Vrx47xNWlsquiDSIIG5i0R7eIQSoZY` (237+5) ·
   8083 Rebel Trooper Battle Pack `1l3Ax_u-7zKInmzRMo0rMzNrqayLEoOzUoP3PAyCTTuQ` (57+4) · 8084 Snowtrooper Battle Pack `1etE5D6qNNRunbHl5JI4HLoll9vEpEOqULn1ZcOJG1kY` (58+4) ·
   9489 Endor Rebel Trooper & Imperial Trooper Battle Pack `1HomOqmD8PALqWiiqCHg2nMk5uYfqW97ZconOaaK1FwY` (61+4).
-- **10262 James Bond Aston Martin DB5 (køb 261221, 21-12):** `1e5Ni2aM6-0aTNnPvx4tI9AMDlmDTuEYIk4RXFHGfOJU` (312/1.295, ingen figurer). Lysegrå 4623b (række 170) peger på et foto af 4623a.
+- **10262 James Bond Aston Martin DB5 (køb 261221, 21-12):** `1e5Ni2aM6-0aTNnPvx4tI9AMDlmDTuEYIk4RXFHGfOJU` (fra 27-12 med counterparts/extras: 354/1.328, ingen figurer). Lysegrå 4623b (række 170) peger på et foto af 4623a.
 - **Køb 261221, løse dele (26-12, stk.-tal tjekket mod BrickLink):** 75217 Imperial Conveyex Transport `1oAe8TzsnCZ5ZCc1UqAGIJ71D8GWMQx3ErOUq0W37_8U` (171 dele/600 stk. + 5 figurer; Han Solo uden billede) ·
   31093 Riverside Houseboat `1n4mvNV1-UfD5ayMrH5gFGrp-8zP5i6f85laan3lkw6c` (27-12; 163 dele-linjer/395 = 388 − 8 samlede + 15 extras, + 2 figurer) ·
   75281 Anakin's Jedi Interceptor `1dVh2kxc-R7e3_YicxBJncNu-s7SrsItgNGj8ENCYAms` (94/240 + 2) · 75150 Vader's TIE vs. A-Wing `1rX2OSIl8XB57eLaIPCy-LCTi6XPqczOunpmrx_Jwf3A` (222/684 + 4) ·
@@ -103,6 +103,7 @@ Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister f
   søgning finder alle dele og viser, hvilken pose de hører til. Flere end manualen: advarsel, men tilladt (aldrig over Skal være i alt).
   Fanen **Hovedliste** = hele sættet, tæller selv med (summen af poserne = Fundet i arket).
 - **10262:** fanen Poser skrevet og læst tilbage 23-12: pose 1 = 329 (s. 12–50), 2 = 339 (s. 51–89), 3 = 329 (s. 90–125), 4 = 296 (s. 126–162), Diverse 1 (klodsadskiller). I alt 1.293 + mærkatark + klodsadskiller = 1.295.
+  **27-12 med counterparts/extras:** 329 / 339 / 325 / 292 / Diverse 42 = 1.327 + mærkatark = 1.328 (samlede hjul og hængsler tæller som én del).
 - **10316 Rivendell** (ark `1j795RLTp1CYVgPyIkgL7L_6I7iCuodoCOGTZ91c27Do`, oprettet og læst tilbage 23-12, 0 afvigelser): 893 slags dele/6.074 + 19 slags figurer/21, alle med billede.
   49 poser i 3 hæfter → 37 kolonner; åbnes sammen: 1+2, 3+4, 12+13, 16+17, 24+25, 28+29, 31+32, 37+38+39, 42+43, 44+45, 48+49. Klodsadskiller i Diverse.
   Løse plader og kapper (+klods-ikon) ligger i den pose, hvor de bruges.

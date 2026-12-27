@@ -33,16 +33,10 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
 
 - **31093 Riverside Houseboat (2019):** sorteringsliste lavet 27-12. Mangler i Indkøb/DB: venter på Thomas (værdi i €, æske, vejledning, køb 261221?). twn362 ligger på lager uden hår ("Brug fra lager").
-- **75281, counterparts:** BrickLink-tekst modtaget 27-12: 85984pb269 ×1, 22385pb196 ×2, 98138pb171 ×1, x1435pb025 ×4 (BL-billeder findes; 10 extras). Alle fire grunddele er talt fulde; venter på svar om, hvor mange der har klistermærke.
-- **75217, counterparts:** BrickLink-tekst modtaget 27-12: 15403c01 ×2 (15403+15392), 13971c01 ×6 (13971+61254), 4624c06 ×4 (4624+87414), 26603pb360a ×2, 26603pb360b ×2 (grunddel 5), 10202pb044L ×1, 10202pb044R ×1, 6205pb013 ×2, 3678bpb125 ×2.
-  Extras (17): 48729b, 53585, 3873 ×3, 2780 sort, 4274 blå, 15392, 54200 mørkegrå, 4073 flat silver, 18654 lysegrå, 4624, 4073 rød, 54200 trans-brun, 3024 trans-rød, 4073 trans-rød, 64567 hvid.
-- **75150, counterparts (17, alle ×1):** BrickLink-tekst modtaget 27-12: 85984pb327 (mørkegrå), 47753pb114 (mørkegrøn), lysegrå: 95188pb33L/R, 15068pb255, 93606pb141L/R, 93606pb140L/R, 23930pb009L/R, 6636pb288L/R, 3068pb1811, 6179pb177, 50955pb051, 50956pb051.
-  Extras (22): 19917, 2780 sort ×2, 3070 sort, 4274 blå, 4073 bright pink, 3024 mørkegrå, 54200 mørkegrøn, 54200 dark tan, 3024 lysegrå, 54200 lysegrå, 4265c lysegrå, 3070 lysegrå, 64567 metallic silver, 3713 rød, 4073 trans-rød, 54200 trans-rød, 98138 trans-rød, 3024 trans-gul, 98138 trans-gul, 85861 gul, 4265c gul. (Hele teksterne står i samtalen 27-12.)
-- **10262, counterparts:** BrickLink-tekst modtaget 27-12: 14716pb004 ×2, 3937c14 ×4 (3937+3938), 11203pb090, 56145c05 ×4 (56145+15413), 3010pb341, 85984pb385, 15068pb447, 6541pb01 (lysegrå), 87552pb095L/R, 6267pb04 (trans-brun; begge talt – spørg om mærke). Extras 39 linjer/41 stk. (se samtalen).
-  **Pakkes i 4 poser:** nr. + beskrivelse er nøgle i "Poser" og "Poser plan", så begge faner skal rettes samtidig med "Dele".
-- **10316, counterparts og extras: LAVET 27-12** (Thomas' ja) i ren liste (Liste + Poser), "Dele" og "Poser plan"; læst tilbage, 0 afvigelser, de 21 talte figurer urørt. Se `sortering.md`.
-- **Counterparts (Thomas 27-12):** skal også ind i alle startede sæt i købet: 75217, 75281, 75150, 10262 og 10316 (alle har mærkatark; 42095 er lavet). Thomas indsætter BrickLink-teksten for hvert sæt. De er talt delvist: rækkerne må IKKE slettes; linjer lægges til,
-  grunddelens Skal sættes ned, og Fundet/✓ bevares (er grunddelen talt, spørg hvor mange der har mærke). Nye rækker til 75217/75281/75150 kan stå nederst i "Dele". Mangler nu: 75217, 75281, 75150 og 10262 (10316 er lavet). (mærkatark 10262stk01, 10316stk01/02; begge er startet, 10262 er langt) – de har poseplan, så tjek "Poser plan"/"Poser" først.
+- **Counterparts og extras i 261221: LAVET 27-12 i alle sæt** (42095, 10316, 75281, 75217, 75150, 10262) i rene lister, "Dele" og for 10262 også Poser plan/Poser/opsætning. Læst tilbage: 0 afvigelser, alle tællinger bevaret. Thomas: "Alle har klistermærke" → talte grunddele er flyttet til mærkelinjen.
+  Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
+  10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
+- **Regel (Thomas 27-12):** counterparts og extras skal med i alle nye sæt fra start (se `sortering.md`). Startede sæt: slet aldrig talte rækker uden at flytte Fundet/✓ til den nye linje.
 
 ## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
 | Sæt | Spor | Kig efter |
