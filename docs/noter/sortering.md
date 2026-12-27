@@ -108,6 +108,9 @@ Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister f
   Løse plader og kapper (+klods-ikon) ligger i den pose, hvor de bruges.
 - **Poser, der åbnes sammen (v45 + 2.11.0):** kolonnen hedder "Pose 1+2" og er én pose i appen. Højst 60 poser. Over 12 poser vises knapperne i én række, der rulles til siden.
 - **Find manualen selv:** `lego.com/en-us/service/building-instructions/<setnr>` (curl med Mozilla/5.0, prøvet 27-12) indeholder PDF-adressen. Tjek først, om manualen har posenumre.
+  **Rettet 27-12 med counterparts og extras:** nu 1.005 linjer = 6.187 dele + 21 figurer. 16 counterpart-linjer/21 stk. i grunddelens pose, 92 extras/120 stk. i Diverse (121 med klodsadskilleren).
+  60474c01 (drejeskive 60474 + 61485) er ikke lavet: delene ligger i pose 40 og 31+32. Fra manualen: 3069pb1192 = pose 7, 3068pb2294 = pose 48+49.
+- **Ret et startet sæt med poseplan:** ret den rene liste først, kopiér dens fane "Liste" til købets ark (midlertidig fane), hent rækkerne derfra med copyPaste til "Dele" (før figurerne) og "Poser plan" (nederst), slet fanen, læs alt tilbage.
 - **Sådan tælles en manual op** (prøvet på 10262 og 10316; PDF fra `assets.prod.dbix.i.lego.com`, tilladt 23-12): pymupdf. Tæl kun de blå kasser (fyld 0.72/0.84/0.95), ikke blå kasser inde i gule
   (fyld 1/.94/.79) og ikke 1:1-kasser. Par hvert "Nx" med billedet lige over; samme del = samme billed-xref gennem hele manualen. Match mod delelisten bagest (element-nr → Rebrickable `elements.csv` → BrickLink-nr/farve).
   Faldgruber: dobbelte usynlige "Nx"-tekster; dele tegnet i flere billedstumper (ret med øjnene); løse dele vist ved posen (rød stang s. 12, dæk s. 126) står igen i et trin – tæl kun trinet;
