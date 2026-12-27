@@ -15,7 +15,9 @@ Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres d
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`).
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
 - Set igen 27-12 (42095): billederne kom i Drive efter starten af sættet; appen spørger kun én gang pr. app-start → luk appen helt og åbn igen.
-- **Ønske (Thomas 27-12, foreslået, afventer ja):** figurens dele skal ligge bag figuren i "Sortér dele" og åbnes med et klik på figuren.
+- **App v47 (bygget og testet i testtilstand 27-12, IKKE lagt ud – venter på Thomas' "læg det ud"):** figurens dele ligger bag figuren i "Sortér dele"
+  (knap "Vis dele (5) · 3 fundet"). Kendes på "(figurnr)" sidst i delens navn. Alle dele fundet med ✓ → figuren får selv ✓. "Alle" på figuren sætter alle dens dele.
+  Mangler noget, kommer kun delene under "Missing" (en afkrydset figur gemmes aldrig med for lavt antal). Søgning/farve finder delene, også når figuren er lukket. "Pak i poser" er uændret.
 - Idé (05-12, ikke aftalt – spørg Thomas): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked.
 - Senere (ikke besluttet): SKU-sorteringsark slettes, når sættet er solgt; "Ny sorteringsliste" direkte i appen (indsæt BrickLink-tekst fra telefonen).
 
@@ -112,4 +114,4 @@ Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas)
 - **"Færdig – overfør til klargøring"** (når alle ✓): viser først teksten → Overfør: Indkøb **Sorteret ✓**, **Komplet** ✓ hvis intet mangler,
   og tilføjer til **Noter** (eksisterende noter bevares): `Missing: 1 x Black Brick 1 x 2 (3004)` + linje med del-noter. Tomt Fundet = ikke talt.
 - Noter på sættet: Klargør → rul ned til **Noter** (Indkøb kolonne Q); Ret (sætnr./OVP/værdi) via "Ret" ved SKU øverst på Klargør.
-- Tests: `tests/sortering.test.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js`.
+- Tests: `tests/sortering.test.js`, `tests/lgs-e2e.js`, `tests/lgs-alle-e2e.js`, `tests/lgs-figur-e2e.js`.

@@ -1,11 +1,11 @@
 // Service worker: gemmer selve appen på telefonen, så den kan starte uden net.
 // Kald til Google (maskinrummet) går aldrig gennem cachen.
-var CACHE = 'cts-app-v46';
+var CACHE = 'cts-app-v47';
 var FILER = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/app.css?v=46',
-  'js/beregn.js?v=46', 'js/retro.js?v=46', 'js/api.js?v=46', 'js/lokal.js?v=46', 'js/data.js?v=46',
-  'js/foto.js?v=46', 'js/beskaer.js?v=46', 'js/app.js?v=46',
+  'css/app.css?v=47',
+  'js/beregn.js?v=47', 'js/retro.js?v=47', 'js/api.js?v=47', 'js/lokal.js?v=47', 'js/data.js?v=47',
+  'js/foto.js?v=47', 'js/beskaer.js?v=47', 'js/app.js?v=47',
   'icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'icons/logo-segl.png', 'icons/logo-ikon.png'
 ];

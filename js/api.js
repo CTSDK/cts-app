@@ -56,6 +56,7 @@
       '10295': ['Porsche 911', 'Creator', 'Creator Expert', '2021'],
       '41711': ["Emma's Art School", 'Friends', '', '2022'],
       '41714': ['Andrea’s Theater School', 'Friends', '', '2022'],
+      '60179': ['Ambulance Helicopter', 'City', 'Medical', '2018'],
       '6086': ["Black Knight's Castle", 'Castle', 'Black Knights', '1992'],
       '7965': ['Millennium Falcon', 'Star Wars', '', '2011'],
       '10262': ['James Bond Aston Martin DB5', 'Creator', 'Creator Expert', '2018']
@@ -579,6 +580,10 @@
     function lgpHoej(p) { return /^\d+(\+\d+)*$/.test(p) ? Math.max.apply(null, p.split('+').map(Number)) : 0; }
     function lgpGrupper(g, sku) { var u = {}; (g.plan || []).forEach(function (x) { if (x.sku === sku && x.pose.indexOf('+') > 0) x.pose.split('+').forEach(function (n) { u[n] = x.pose; }); }); return u; }
     // Opdigtet plan til 9999: 49 poser, hvor 1+2 og 47+48+49 åbnes sammen
+    // Udsnit af 60179 (figurens dele bag figuren, v47)
+    LISTER['60179'] = [['3710', 'Blue Plate 1 x 4', 1, 'Del'], ['cty0858', 'Helicopter Pilot', 1, 'Minifigur'], ['970c00', 'Medium Blue Hips and Legs (cty0858)', 1, 'Del'], ['2446', 'White Helmet, Standard (cty0858)', 1, 'Del'],
+      ['3626pb0641', 'Yellow Minifig Head Hero / Pit Crew (cty0858)', 1, 'Del'], ['cty0857', 'Skier', 1, 'Minifigur'], ['970c00', 'Lime Hips and Legs (cty0857)', 1, 'Del'], ['46303', 'White Helmet, Sports (cty0857)', 1, 'Del'],
+      ['2780', 'Black Technic, Pin with Short Friction Ridges (Extra)', 1, 'Del'], ['6239pb077', 'Yellow Tail Shuttle - Set 60179 (Counterpart)', 1, 'Del']];
     LISTER['9999'] = [['3023', 'Black Plate 1 x 2', 50, 'Del'], ['3004', 'Black Brick 1 x 2', 5, 'Del'], ['tst001', 'Testfigur', 1, 'Minifigur']];
     var PLANER = { '9999': [['3004', 'Black Brick 1 x 2', '1+2', 3], ['tst001', 'Testfigur', '1+2', 1], ['3023', 'Black Plate 1 x 2', '1+2', 4],
       ['3023', 'Black Plate 1 x 2', '47+48+49', 2], ['3004', 'Black Brick 1 x 2', '47+48+49', 2]].concat(Array.apply(null, Array(44)).map(function (_, i) { return ['3023', 'Black Plate 1 x 2', String(i + 3), 1]; })), '10262': [['3023', 'Black Plate 1 x 2', '1', 6], ['3023', 'Black Plate 1 x 2', '2', 13], ['3023', 'Black Plate 1 x 2', '3', 2], ['3023', 'Black Plate 1 x 2', '4', 5],
