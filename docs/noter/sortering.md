@@ -25,7 +25,8 @@ Fane **Liste**: A Item No (tekst) · B Beskrivelse (BrickLinks navn inkl. farve,
 F "Billede (Rebrickable)" = kort billedadresse, fx `parts/elements/306901.jpg` eller `sets/fig-003064/108485.jpg` (maskinrummet sætter
 `https://cdn.rebrickable.com/media/` foran). Maskinrummet læser A–D til sortering og A, D, E, F til billeder.
 Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister fra 27-12 (Thomas) – **Counterparts og Extra Items**. **Ikke med:** Alternate Items.
-  Counterparts (dele med klistermærke): egen linje lige efter grunddelen, og antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt. Billede = grunddelens.
+  Counterparts (dele med klistermærke): **samlet nederst efter extras** med " (Counterpart)" sidst i beskrivelsen (Thomas 27-12: spredt i listen var ikke godt nok); antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt.
+  Billede: 42095 har grunddelens (uden mærke). Rigtige billeder med mærke findes: `https://img.bricklink.com/ItemImage/PN/<BL farve-id>/<item no>.png` (alle 16 tjekket 27-12; hele adressen kan stå i kolonne F).
   Extras: egne linjer nederst med " (Extra)" sidst i beskrivelsen (nr. + beskrivelse skal være unikt). Mangler en extra: ✓ uden tal = tæller ikke som mangel. Sum = "xx Parts" + extras.
   Lister fra før 27-12 ændres ikke. Er et sæt allerede startet i appen, skal dets rækker i købets ark "Dele" slettes (kun hvis intet er talt), og sættet startes igen.
   "(inv)" fjernes fra numre; mærkatark er dele (farve 0).
