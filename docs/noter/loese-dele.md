@@ -33,6 +33,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
 
 - **31093 Riverside Houseboat (2019):** oprettet 27-12 i Indkøb + DB (€14 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. twn362 ligger på lager uden hår ("Brug fra lager").
+- **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); sorteringsliste klar, sortering ikke startet. Grievous-krop 87566pb02 + hoved 87567pb02 ligger på lager.
 - **Counterparts og extras i 261221: LAVET 27-12 i alle sæt** (42095, 10316, 75281, 75217, 75150, 10262) i rene lister, "Dele" og for 10262 også Poser plan/Poser/opsætning. Læst tilbage: 0 afvigelser, alle tællinger bevaret. Thomas: "Alle har klistermærke" → talte grunddele er flyttet til mærkelinjen.
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
