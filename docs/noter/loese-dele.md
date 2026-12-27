@@ -32,6 +32,8 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); sorteringsliste klar, sortering ikke startet.
 - 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
 
+- **31093 Riverside Houseboat (2019):** sorteringsliste lavet 27-12. Mangler i Indkøb/DB: venter på Thomas (værdi i €, æske, vejledning, køb 261221?). twn362 ligger på lager uden hår ("Brug fra lager").
+- **75281, counterparts:** BrickLink-tekst modtaget 27-12: 85984pb269 ×1, 22385pb196 ×2, 98138pb171 ×1, x1435pb025 ×4 (BL-billeder findes; 10 extras). Alle fire grunddele er talt fulde; venter på svar om, hvor mange der har klistermærke.
 - **Counterparts (Thomas 27-12):** skal også ind i alle startede sæt i købet: 75217, 75281, 75150, 10262 og 10316 (alle har mærkatark; 42095 er lavet). Thomas indsætter BrickLink-teksten for hvert sæt. De er talt delvist: rækkerne må IKKE slettes; linjer lægges til,
   grunddelens Skal sættes ned, og Fundet/✓ bevares (er grunddelen talt, spørg hvor mange der har mærke). Nye rækker til 75217/75281/75150 kan stå nederst i "Dele". Gælder også 10262 og 10316 (mærkatark 10262stk01, 10316stk01/02; begge er startet, 10262 er langt) – de har poseplan, så tjek "Poser plan"/"Poser" først.
 
@@ -45,7 +47,6 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 | **70669** Cole's Earth Driller | njo0508 (kun dette sæt) | guld borespids 64713, 24593pb05, 98137 |
 | **60179** (mærkat på gul hale 6239) | gul hale | gul 87613, 87612, limegrønt snowboard 18746 |
 | **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
-| **31093** Riverside Houseboat | twn362 (kun dette sæt) | sandgrøn 41767/41768, orange fisk 64648 |
 | **75951** Grindelwald's Escape (2018) | hp167 + hp168 (begge kun i dette sæt) – 27-12 | sort Thestral 39652 med 2 vinger 38547, vognhjul 33212 ×2 og 4489b ×2, rødbrun 11301, sorte togdøre 4181/4182 |
 | **75239** Action Battle Hoth Generator Attack (2019) | sw1008 (kun dette sæt) + sw1009 – 27-12 | hvide runde fliser 14769 med blåt oprørs- og rødt imperielogo, hvid 24593, 2 affyringsramper 57796, 4 pile 57028c01 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
