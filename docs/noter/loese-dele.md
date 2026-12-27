@@ -32,7 +32,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); under sortering, 80 af 91 linjer talt 27-12. Uden poser.
 - 75038 er ikke i købet (listen og DB-linjen er beholdt).
 - **31093 Riverside Houseboat (2019):** oprettet 27-12 i Indkøb + DB (€14 BrickLink, uden æske og vejledning); sortering i gang i appen 27-12. Begge figurer talt; twn362 taget fra lageret (antal 0 + linje i loggen, skrevet af Claude).
-- **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); startet i appen, intet talt 27-12. Figurerne (sw0515, sw0889) står som dele: 8 linjer/11 stk. nederst i listen. Grievous-krop 87566pb02 + hoved 87567pb02 ligger på lager → "Brug fra lager".
+- **75199 General Grievous' Combat Speeder (2018):** oprettet 27-12 (€58 BrickLink, uden æske og vejledning); næsten talt i appen 27-12. Figurerne (sw0515, sw0889) står med deres dele lige under, derefter extras og counterparts.
 - **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret; ikke set i appen).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).

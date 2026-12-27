@@ -3,7 +3,7 @@
 Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres dele. Hører under Lego (`lego.md`).
 
 ## Status og næste
-- **Køb 261221:** 75217, 75281 og 75150 sorteres i appen; 42095 er næsten talt (80 af 91 linjer); 31093 er i gang; 75199 er startet, intet talt → `loese-dele.md`.
+- **Køb 261221:** 75217, 75281 og 75150 sorteres i appen; 42095 er næsten talt (80 af 91 linjer); 31093 er i gang; 75199 er næsten talt → `loese-dele.md`.
 - **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
 - **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (6 poser + Diverse): alle poser talt, Overfør kørt → Indkøb række 894 fik Sorteret ✓,
   Komplet ikke sat (dele mangler), Noter = "Missing: …" (3069ps2, 1× 6190, x164, 2570, 78c19) + Thomas' noter pr. del + "Packed in numbered bags 1–6 … (+ misc bag)". Tjekket af Claude.
@@ -29,8 +29,9 @@ Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas)
   42095 har numrene med stort PB (2723PB078), fordi appen gemmer billeder på enheden efter navn og ellers viste de gamle. Nye lister: almindeligt lille pb.
   Samlede dele som counterpart (fx vindue + glas 60592c01): trækkes fra begge grunddele, så stk.-summen bliver tilsvarende lavere.
   Extras: egne linjer nederst med " (Extra)" sidst i beskrivelsen (nr. + beskrivelse skal være unikt). Mangler en extra: ✓ uden tal = tæller ikke som mangel. Sum = "xx Parts" + extras.
-  **Minifigurer deles op i deres dele på nye lister (Thomas 27-12, først i 75199):** figurens dele står nederst som Type Del med figurens nr. sidst i beskrivelsen, fx " (sw0889)"; linjen med den hele figur udgår, så intet tælles dobbelt.
-  Thomas sender figurens BrickLink-inventory, eller hent `minifigs/<fig>/parts/` hos Rebrickable. En hel figur på "Løse dele" passer ikke til de opdelte linjer i "Brug fra lager" – ret lager + log i arket.
+  **Rækkefølge på nye lister som hos BrickLink (Thomas 27-12, først i 75199):** dele → hver minifigur med sine dele lige under → extras → counterparts.
+  Figurlinjen har Type Minifigur; dens dele har Type Del og figurens nr. sidst i beskrivelsen, fx " (sw0889)". Figurens inventory: fra Thomas (BrickLink) eller Rebrickable `minifigs/<fig>/parts/`.
+  Mangler en figur dele: ✓ på figurlinjen uden tal, så kun de manglende dele kommer i "Missing" (ellers står både figur og dele der).
   Lister fra før 27-12 ændres ikke (undtagen køb 261221, rettet 27-12). Startet sæt: flyt Fundet/✓ til den nye linje, slet aldrig tællinger (`poser.md` → "Ret et startet sæt").
   "(inv)" fjernes fra numre; mærkatark er dele (farve 0).
 - **Fast måde at hente en liste (testet 15-11 på computer):** BrickLink → sættets Inventory → klik **List** → Ctrl+A, Ctrl+C → indsæt i samtalen.
@@ -60,7 +61,7 @@ Med: Regular Items (dele + minifigurer) og – på nye lister fra 27-12 (Thomas)
   31093 Riverside Houseboat `1n4mvNV1-UfD5ayMrH5gFGrp-8zP5i6f85laan3lkw6c` (27-12; 163 dele-linjer/395 = 388 − 8 samlede + 15 extras, + 2 figurer) ·
   75281 Anakin's Jedi Interceptor `1dVh2kxc-R7e3_YicxBJncNu-s7SrsItgNGj8ENCYAms` (105/250 + 2) · 75150 Vader's TIE vs. A-Wing `1rX2OSIl8XB57eLaIPCy-LCTi6XPqczOunpmrx_Jwf3A` (252/706 + 4) ·
   75038 Jedi Interceptor `1LaDByNkCFmEKBB-nqe36OZ4Ml5TTvLSYShWE8pdexfw` (80/215 + 2; ikke i brug, beholdt efter ønske).
-  75199 General Grievous' Combat Speeder `1jnsaTDkI7-Avqu3RU8qpSl71M5J43LlAuJscC5anEOk` (27-12; 85 dele-linjer/164 = 146 + 7 extras + 11 figurdele; ingen hele figurer) ·
+  75199 General Grievous' Combat Speeder `1jnsaTDkI7-Avqu3RU8qpSl71M5J43LlAuJscC5anEOk` (27-12; 85 dele-linjer/164 = 146 + 7 extras + 11 figurdele, + 2 figurer) ·
   42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (27-12; 91 linjer/332 = 324 + 8 extras, ingen figurer; første liste med counterparts og extras). **Uden poser** (Thomas 27-12): manualen har ingen posenumre.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
