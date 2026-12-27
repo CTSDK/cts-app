@@ -29,6 +29,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **75217 Imperial Conveyex Transport:** de fleste dele fundet 26-12. Mangler bl.a. næsten alle 77 bælteled 3873, Han Solo og Imperial Gunner (ligger på lager uden hjelm 15310pb02; findes hjelmen → "Brug fra lager" + ret noten). Vejledning (PDF, 5 poser): assets.prod.dbix.i.lego.com/pdf/75217/6241993.pdf. Poser i appen: aftalt at vente.
 - **75281 Anakin's Jedi Interceptor (2020):** næsten komplet 26-12. Mangler: Anakin sw1095, mærkatark, 4085d ×4, 15303 grøn ×3, 24201 gul ×2, 1 af hver: 32828, 64567 sort, 64567 sølv, 30374 lysegrå, 30374 lyseblå, 48183, 4740, x1435.
 - **75150 Vader's TIE Advanced vs. A-Wing:** i gang 26-12; ingen af de 4 figurer fundet. Mangler 2 af 4 affyringsramper 15301c01 (samme del som i 75281, der har sine 2).
+- **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); sorteringsliste klar, sortering ikke startet.
 - 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
 
 ## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
