@@ -3,7 +3,7 @@
 Aftalt med Thomas 25-12-2026. Status: app **v46** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" og **"Brug fra lager"** (26-12: Chewbacca og 3710; lager, log og sorteringsark passede).
 **Ikke prøvet på rigtige data:** ændring af stand, offline.
 
-På lager pr. 27-12: række 3–48 (linjer med antal 0 er brugt i sæt). Fanen er facit.
+På lager pr. 27-12: række 3–49 (linjer med antal 0 er brugt i sæt). Fanen er facit.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.
@@ -32,6 +32,9 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **42095 Remote-Controlled Stunt Racer (2019):** oprettet 27-12 (€53, uden æske og vejledning); sorteringsliste klar, sortering ikke startet.
 - 75038 blev oprettet ved en fejl og er slettet igen i Indkøb og sorteringsarket; listen og DB-linjen er beholdt.
 
+- **Counterparts (Thomas 27-12):** skal også ind i 75217, 75281 og 75150 (alle har mærkatark). Thomas indsætter BrickLink-teksten for hvert sæt. De er talt delvist: rækkerne må IKKE slettes; linjer lægges til,
+  grunddelens Skal sættes ned, og Fundet/✓ bevares (er grunddelen talt, spørg hvor mange der har mærke). Nye rækker til 75217/75281/75150 kan stå nederst i "Dele". 10262/10316 har intet mærkatark i listen.
+
 ## Mulige sæt (spor pr. 26-12 – ingen af disse er bekræftet)
 | Sæt | Spor | Kig efter |
 |---|---|---|
@@ -44,12 +47,12 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 | **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
 | **31093** Riverside Houseboat | twn362 (kun dette sæt) | sandgrøn 41767/41768, orange fisk 64648 |
 | **75951** Grindelwald's Escape (2018) | hp167 + hp168 (begge kun i dette sæt) – 27-12 | sort Thestral 39652 med 2 vinger 38547, vognhjul 33212 ×2 og 4489b ×2, rødbrun 11301, sorte togdøre 4181/4182 |
+| **75239** Action Battle Hoth Generator Attack (2019) | sw1008 (kun dette sæt) + sw1009 – 27-12 | hvide runde fliser 14769 med blåt oprørs- og rødt imperielogo, hvid 24593, 2 affyringsramper 57796, 4 pile 57028c01 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
 | 70621 / 70625 | njo0276 Rivett | tidsklinge: lysegrøn = 70621, mørkeblå = 70625 |
 | 75040 / 75199 / 75286 | Grievous-krop 87566pb02 + hoved 87567pb02 | |
 | 30585 / 60292 / 60308 | brandmand: 3626pb2147 + 973pb4114c01 + 970c00pb0160 | |
 | 40175 / 60136 / 60139 / 60241 / 60277 / 952016 | politi: 3626pb0857 + 973pb2600c01 + mørkeblå 970c00 | |
-| 75239 / 75241 / 75268 | sw1009 Snowtrooper | |
 | 41190 / 41192 | elf045 flagermus | |
 | 41038 / 41049 | 16674pb01 panda | |
 | 6867 / 6868 / 6869 / 10721 | 970c00pb0172 Loki-ben | Lokis krop/hoved, Iron Man, Hawkeye, Thor, Black Widow |
