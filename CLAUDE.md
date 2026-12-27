@@ -67,13 +67,13 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
    → Thomas kører Udfør bilagsplan og trykker OK → først derefter tjekker Claude (okonomi.md).
 6. **Salg:** Claude registrerer eBay-salg selv (vis først, vent på ja) – okonomi.md. Alle salg til 23-12 er med.
 7. **Udgår 2027 / køb:** Thomas vælger næste skridt (købsliste, kampagner, nyt pristjek) – `priser.md`. Tilbudsvagten (cts-tilbud) er på pause.
-8. **App, ikke set/testet hos Thomas:** v42 (Redigér alle), v25.
+8. **App, ikke set/testet hos Thomas:** v47 (figurens dele bag figuren), v42 (Redigér alle), v25.
 9. **Retro:** Playmobil-lots lægges på eBay/Catawiki af Thomas; et rigtigt Retro-køb testes i appen.
 10. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 11. **Ikke hastende – repoet er offentligt:** noterne kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
 ## Status pr. 27-12-2026
-- ✅ **App v46** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12). Rettelserne 27-12 (counterparts/extras) er tjekket i arket, ikke set i appen.
+- ✅ **App v47** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12). Rettelserne 27-12 (counterparts/extras) er tjekket i arket, ikke set i appen.
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B202, næste **B203**; 2025 næste B029.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
 - ✅ **CTS Web** live: https://ctsdk.github.io/cts-web/ – 83 nye sæt, 64 med fotos. Claude kan selv åbne siden fra 23-12.
