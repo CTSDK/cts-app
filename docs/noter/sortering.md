@@ -15,6 +15,7 @@ Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres d
 - Køb **261221**: 10262 og 10316 (begge brugte, i Indkøb, bilag B198/B199). **Mangler for 10316 (spørg Thomas):** følger original æske og vejledning med? Værdi i € (med kilde).
 - Køb **261118** (8 sæt, 600 kr): Thomas sorterer i appen. 3845, 8079, 70731, 75135 startet i "261118 Sortering" (`CTS/Lager/261118/Sorteringslister`).
 - Ikke bekræftet hos Thomas: navigation (v29), "Efter ✓: Hop til toppen | Bliv her" (v38), farvevalg + fast omskifter (v39).
+- Set igen 27-12 (42095): billederne kom i Drive efter starten af sættet; appen spørger kun én gang pr. app-start → luk appen helt og åbn igen.
 - Idé (05-12, ikke aftalt – spørg Thomas): billeder af dele, der ikke kan hentes, står tomme til genindlæsning – appen kunne prøve igen + vise besked.
 - Senere (ikke besluttet): SKU-sorteringsark slettes, når sættet er solgt; "Ny sorteringsliste" direkte i appen (indsæt BrickLink-tekst fra telefonen).
 
@@ -23,7 +24,11 @@ Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres d
 Fane **Liste**: A Item No (tekst) · B Beskrivelse (BrickLinks navn inkl. farve, uændret engelsk) · C Antal · D Type (Del/Minifigur) · E "BL farve-id" (tal) ·
 F "Billede (Rebrickable)" = kort billedadresse, fx `parts/elements/306901.jpg` eller `sets/fig-003064/108485.jpg` (maskinrummet sætter
 `https://cdn.rebrickable.com/media/` foran). Maskinrummet læser A–D til sortering og A, D, E, F til billeder.
-Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterparts og Alternate Items. "(inv)" fjernes fra numre; mærkatark er dele (farve 0).
+Med: Regular Items (dele + minifigurer som hele figurer) og – på nye lister fra 27-12 (Thomas) – **Counterparts og Extra Items**. **Ikke med:** Alternate Items.
+  Counterparts (dele med klistermærke): egen linje lige efter grunddelen, og antallet trækkes fra grunddelen (0 tilbage → linjen udgår), så intet tælles dobbelt. Billede = grunddelens.
+  Extras: egne linjer nederst med " (Extra)" sidst i beskrivelsen (nr. + beskrivelse skal være unikt). Mangler en extra: ✓ uden tal = tæller ikke som mangel. Sum = "xx Parts" + extras.
+  Lister fra før 27-12 ændres ikke. Er et sæt allerede startet i appen, skal dets rækker i købets ark "Dele" slettes (kun hvis intet er talt), og sættet startes igen.
+  "(inv)" fjernes fra numre; mærkatark er dele (farve 0).
 - **Fast måde at hente en liste (testet 15-11 på computer):** BrickLink → sættets Inventory → klik **List** → Ctrl+A, Ctrl+C → indsæt i samtalen.
   Claude laver den rene liste og finder billederne. Ikke "Udskriv til PDF" (bliver billeder).
 - **Talformat:** item-numre skrives med apostrof (tekst), ellers kan Sheets lave dem om (sket med Playmobil: "30 03 0600" blev en dato).
@@ -50,7 +55,7 @@ Med: Regular Items (dele + minifigurer som hele figurer). **Ikke med:** Counterp
 - **Køb 261221, løse dele (26-12, stk.-tal tjekket mod BrickLink):** 75217 Imperial Conveyex Transport `1oAe8TzsnCZ5ZCc1UqAGIJ71D8GWMQx3ErOUq0W37_8U` (171 dele/600 stk. + 5 figurer; Han Solo uden billede) ·
   75281 Anakin's Jedi Interceptor `1dVh2kxc-R7e3_YicxBJncNu-s7SrsItgNGj8ENCYAms` (94/240 + 2) · 75150 Vader's TIE vs. A-Wing `1rX2OSIl8XB57eLaIPCy-LCTi6XPqczOunpmrx_Jwf3A` (222/684 + 4) ·
   75038 Jedi Interceptor `1LaDByNkCFmEKBB-nqe36OZ4Ml5TTvLSYShWE8pdexfw` (80/215 + 2; ikke i brug, beholdt efter ønske).
-  42095 Remote-Controlled Stunt Racer `1_iIN7KCcvibkaS6IMzQULL86nrcZ6Ei4vSE8JrogEII` (27-12; 79/324, ingen figurer).
+  42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (27-12; 91 linjer/332 = 324 + 8 extras, ingen figurer; første liste med counterparts og extras).
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
   + testside https://claude.ai/artifact/2fqHt1ppFSatTcd8XpMwKy (rød). Ikke testet mod arket af Thomas. Når testen er færdig, slettes testarket og testsiden.
