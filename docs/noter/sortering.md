@@ -3,7 +3,7 @@
 Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres dele. Hører under Lego (`lego.md`).
 
 ## Status og næste
-- **Køb 261221:** 14 sæt sorteres i appen, status pr. sæt → `loese-dele.md`.
+- **Køb 261221:** 18 sæt sorteres i appen, status pr. sæt → `loese-dele.md`.
 - **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
 - **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (overført til Indkøb række 894, tjekket). Lære: en figur, der mangler dele, lægges i en pose med note – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
@@ -72,7 +72,12 @@ Med: Regular Items (dele + minifigurer) og – på alle nye lister (Thomas 27-12
   60179 Ambulance Helicopter `18a-ILBhlxtRT5tnip5PPjeHCP5x3kcWFRqGKusTLE90` (116 dele-linjer/196, + 3 figurer) ·
   42095 Remote-Controlled Stunt Racer `1W4mVQnc_ngPi5gah5Q8PrMgeAU6K7SAtwcGT4Mv_JQs` (91 linjer/332, ingen figurer). **Uden poser** (Thomas 27-12): manualen har ingen posenumre.
   42057 Ultralight Helicopter `1jgt7GE3mnSg_UqVXqf5POKQuV1OYQ4z-F54poWuynzw` (86 linjer/202, ingen figurer) ·
-  70652 Stormbringer `1vTcjTK7GAOElmGL4NLHamWwCkQscWG7l0wJosSlSTcs` (204 dele-linjer/512, + 4 figurer).
+  70652 Stormbringer `1vTcjTK7GAOElmGL4NLHamWwCkQscWG7l0wJosSlSTcs` (204 dele-linjer/512, + 4 figurer) ·
+  60139 Mobile Command Center `1BCGyWMUZiSD1rbLONcjr3gVZ6luHiKMHCI1-Y1qZF24` (204 dele-linjer/375, + 4 figurer) ·
+  60172 Dirt Road Pursuit `1RgAvdSHJ5F8FOP_G9vZq1wNyoQrlvzMFPgVXaIJF6QI` (154 dele-linjer/302, + 3 figurer) ·
+  60178 Speed Record Car `1vRucLjK7hgeTaC-0Gcwtp1QAIt_O1ZdSlTv9x-YLD5U` (50 dele-linjer/78, + 1 figur) ·
+  70685 Spinjitzu Burst Cole `16xoh138D9_eiZ69pflisDJH9y4KBMiQ57bH0zX2AJQs` (34 dele-linjer/50, + 1 figur).
+  Motorcykler (60139, 60172): den samlede motorcykel (18895c02pb03 / 50860c11) er udeladt; skærm med mærkat, stel, styr og samlede hjul står hver for sig, så en manglende del kan ses.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
   + testside https://claude.ai/artifact/2fqHt1ppFSatTcd8XpMwKy (rød). Ikke testet mod arket af Thomas. Når testen er færdig, slettes testarket og testsiden.

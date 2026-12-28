@@ -42,6 +42,8 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **42057 Ultralight Helicopter (2017)** – oprettet 28-12, ikke startet. Intet på lager til sættet.
 - **70652 Stormbringer (Ninjago, 2018)** – oprettet 28-12, ikke startet. På lager til sættet: 3010pb241R, 3010pb241L, hoved 3626pb2210, krop 973pb3257c01 (samme krop i Daddy No Legs og Muzzle), maske 15619 → "Brug fra lager".
   37341 (sølvvåben) står som 1 pose med 10 våben, som hos BrickLink.
+- **60139 Mobile Command Center (City, 2017)** – oprettet 28-12, ikke startet. På lager til politimanden cty0743: hoved 3626pb0857, krop 973pb2600c01, mørkeblå ben 970c00 → "Brug fra lager". Hovedet passer også til cty0855 i 60172 (kun 1 på lager).
+- **60172 Dirt Road Pursuit (City, 2018)**, **60178 Speed Record Car (City, 2018)**, **70685 Spinjitzu Burst Cole (Ninjago, 2020)** – oprettet 28-12, ikke startet. Intet andet på lager til dem.
 - **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
@@ -58,7 +60,6 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
 | 70621 / 70625 | njo0276 Rivett | tidsklinge: lysegrøn = 70621, mørkeblå = 70625 |
 | 30585 / 60292 / 60308 | brandmand: 3626pb2147 + 973pb4114c01 + 970c00pb0160 | |
-| 40175 / 60136 / 60139 / 60241 / 60277 / 952016 | politi: 3626pb0857 + 973pb2600c01 + mørkeblå 970c00 | |
 | 41190 / 41192 | elf045 flagermus | |
 | 41038 / 41049 | 16674pb01 panda | |
 | 6867 / 6868 / 6869 / 10721 | 970c00pb0172 Loki-ben | Lokis krop/hoved, Iron Man, Hawkeye, Thor, Black Widow |
@@ -82,7 +83,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på de 14 sæt i appen og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på de 18 sæt i appen og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.
