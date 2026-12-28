@@ -3,7 +3,7 @@
 Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres dele. Hører under Lego (`lego.md`).
 
 ## Status og næste
-- **Køb 261221:** 18 sæt sorteres i appen, status pr. sæt → `loese-dele.md`.
+- **Køb 261221:** 22 sæt (60242 mangler liste) sorteres i appen, status pr. sæt → `loese-dele.md`.
 - **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
 - **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (overført til Indkøb række 894, tjekket). Lære: en figur, der mangler dele, lægges i en pose med note – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
@@ -76,7 +76,11 @@ Med: Regular Items (dele + minifigurer) og – på alle nye lister (Thomas 27-12
   60139 Mobile Command Center `1BCGyWMUZiSD1rbLONcjr3gVZ6luHiKMHCI1-Y1qZF24` (204 dele-linjer/375, + 4 figurer) ·
   60172 Dirt Road Pursuit `1RgAvdSHJ5F8FOP_G9vZq1wNyoQrlvzMFPgVXaIJF6QI` (154 dele-linjer/302, + 3 figurer) ·
   60178 Speed Record Car `1vRucLjK7hgeTaC-0Gcwtp1QAIt_O1ZdSlTv9x-YLD5U` (50 dele-linjer/78, + 1 figur) ·
-  70685 Spinjitzu Burst Cole `16xoh138D9_eiZ69pflisDJH9y4KBMiQ57bH0zX2AJQs` (34 dele-linjer/50, + 1 figur).
+  70685 Spinjitzu Burst Cole `16xoh138D9_eiZ69pflisDJH9y4KBMiQ57bH0zX2AJQs` (34 dele-linjer/50, + 1 figur) ·
+  75239 Action Battle Hoth Generator Attack `1rcMsOZV37lfjim1bZ_Q4HGI8VltZQv4Zg0ihyyJ0_g0` (110 dele-linjer/244, + 2 figurer) ·
+  10715 Bricks on a Roll `1AujLZ7Oj6YBJT9HQvo_tOhQeOufnqXGLrk7ZdxuaqqA` (160 linjer/430, ingen figurer) ·
+  71382 Piranha Plant Puzzling Challenge `1CM1UWJkPI4GdDZ5uCdJ-DEHkI0FNu97waEMah4kRHEM` (83 dele-linjer/274, + 3 figurer på 2 linjer).
+  Super Mario-figurer er bygget af klodser og står ikke i sættets BrickLink-liste: delene er fra Rebrickable (fig-012257 × 2, fig-012255; passer med forskellen mellem sættets dele hos Rebrickable og BrickLink). Billede: `https://img.bricklink.com/ItemImage/MN/0/<nr>.png`.
   Motorcykler (60139, 60172): den samlede motorcykel (18895c02pb03 / 50860c11) er udeladt; skærm med mærkat, stel, styr og samlede hjul står hver for sig, så en manglende del kan ses.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
 - **Test (15-11):** `CTS/Lego/Sorteringslister/Test sortering` (`187NNroSbDSO3h_Bar5j3bEoGBEthKG1HzWGZiLuE__o`, fane Dele, række 14–118, SKU TEST-6080)
