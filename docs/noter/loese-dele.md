@@ -3,7 +3,7 @@
 Aftalt med Thomas 25-12-2026. Status: app **v47** + maskinrum **2.12.0** er på plads hos Thomas. ✅ Testet hos Thomas: "Læg på lager" og **"Brug fra lager"** (26-12: Chewbacca og 3710; lager, log og sorteringsark passede).
 **Ikke prøvet på rigtige data:** ændring af stand, offline.
 
-På lager pr. 27-12: række 3–49 (linjer med antal 0 er brugt i sæt). Fanen er facit.
+På lager pr. 28-12: række 3–49 (linjer med antal 0 er brugt i sæt). Fanen er facit.
 
 ## Aftalen
 - **Alle** dele fra købet på 200 kr (261221, B201, to kasser blandede dele) tælles. Formål: 1) finde ud af, hvilke sæt der var i kasserne, 2) dele på lager til at supplere mangler i andre sæt.

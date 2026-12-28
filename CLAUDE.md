@@ -13,7 +13,7 @@ Thomas koder ikke selv: forklar i almindeligt dansk, ét trin ad gangen, med pr�
 | **Økonomi** | Overordnet for hele CTS: Lego + Retro + andre udgifter (Claude, emballage, Excel …), skat | `docs/noter/okonomi.md` |
 | *Teknik* | Kode, tests, kodetrin for maskinrummet, netværk/Brickset/Rebrickable | `docs/noter/teknik.md` |
 
-Undernoter under Lego: `sortering.md` (sorteringslister), `poser.md` (pak i poser), `loese-dele.md` (lager over løse dele og figurer), `nyt-lego-koeb.md` (fakturaer/cashback/point), `priser.md` (udgår 2027, pristjek).
+Undernoter under Lego: `sortering.md` (sorteringslister; id'er i `sorteringslister.md`), `poser.md` (pak i poser), `loese-dele.md` (lager over løse dele og figurer), `nyt-lego-koeb.md` (fakturaer/cashback/point), `priser.md` (udgår 2027, pristjek).
 **Læs kun de noter, opgaven kræver.**
 
 Thomas skriver bare, hvad dagen handler om. Claude er hovedagent: læser hovednoten + områdets note og laver opgaven.
@@ -56,7 +56,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 - **Del aldrig regneark/mapper med "alle med linket"** – id'erne står på GitHub (offentligt).
 - Flag-emojis ser forkerte ud, når Claude læser Docs via forbindelsen – de er rigtige i dokumentet.
 
-## Næste (pr. 27-12-2026) – detaljer står i områdets note
+## Næste (pr. 28-12-2026) – detaljer står i områdets note
 1. **Løse dele, køb 261221:** 23 sæt fundet (11 oprettet 28-12), alle har sorteringsliste og sorteres i appen. Thomas sorterer videre og sender figurer/dele med tryk eller næste sæt (BrickLink-tekst + €) → `loese-dele.md`.
 2. **Fotos i appen (Thomas):** 19 nye sæt mangler fotos, bl.a. 10354, 11373, 40693, 40761, 40893 → Claude lægger dem på hjemmesiden (`web.md` i cts-web).
 3. **Pakning (Thomas):** 10262 (godt i gang) og 10316 (kun figurerne lagt) pakkes videre i appen → `poser.md`. Nye sæt får altid counterparts og extras med (`sortering.md`). Første rigtige "Færdig – overfør" i "Sortér dele" mangler.
@@ -71,7 +71,7 @@ hver nat kl. ~3 og ved CTS → Kopiér noter til Drive. Kopiér ikke noterne gen
 10. **Thomas, når der er tid:** Område på gamle bilag; 2 San Martino-kvitteringer. Senere: "Salg fra eBay-PDF i appen" + kolonne Q Sporingsnr; webshop.
 11. **Ikke hastende – repoet er offentligt:** noterne kan læses af alle. Plan: noter → privat repo `cts-noter` (aftale i git-historik 22-11).
 
-## Status pr. 27-12-2026
+## Status pr. 28-12-2026
 - ✅ **App v47** (https://ctsdk.github.io/cts-app/) + **maskinrum 2.12.0** (indkopieret 25-12).
 - ✅ **CTS Økonomi** (`1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`): bilag til B202, næste **B203**; 2025 næste B029.
 - ✅ **CTS Retro** (`1FQh_UuorscBSh59KYfhB4x6ufyJT5nNeRyA1renVpbc`); ingen rigtige køb endnu.
