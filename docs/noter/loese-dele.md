@@ -47,7 +47,7 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **75239 Action Battle Hoth Generator Attack (Star Wars, 2019)** – oprettet 28-12, ikke startet. Begge figurer ligger på lager (sw1008, sw1009) → "Brug fra lager".
 - **10715 Bricks on a Roll (Classic, 2018)** – oprettet 28-12, ikke startet. På lager: 2 sandfarvede 3021.
 - **71382 Piranha Plant Puzzling Challenge (Super Mario, 2021)** – oprettet 28-12, ikke startet. Intet på lager.
-- **60242 Police Highway Arrest (City, 2020)** – oprettet i Indkøb og DB 28-12. **Sorteringslisten mangler:** BrickLink-teksten kom ikke med (75239 var sat ind to gange). Thomas sender den.
+- **60242 Police Highway Arrest (City, 2020)** og **71360 Adventures with Mario (Super Mario, 2020)** – oprettet 28-12, ikke startet. Intet på lager til dem.
 - **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
@@ -86,7 +86,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på de 22 sæt i appen og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på de 23 sæt i appen og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.
