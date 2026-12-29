@@ -3,7 +3,7 @@
 Læses kun, når der skal laves en ny sorteringsliste, eller når der sorteres dele. Hører under Lego (`lego.md`).
 
 ## Status og næste
-- **Køb 261221:** 23 sæt sorteres i appen, status pr. sæt → `loese-dele.md`.
+- **Køb 261221:** 26 sæt sorteres i appen, status pr. sæt → `loese-dele.md`.
 - **"Færdig – overfør til klargøring" (Sortér dele) er endnu ikke kørt på et rigtigt sæt** – tjek Indkøb (Sorteret/Komplet/Noter) bagefter.
 - **Pak i poser ✅ testet hos Thomas 16-12** på 250000-7965 (overført til Indkøb række 894, tjekket). Lære: en figur, der mangler dele, lægges i en pose med note – ellers står hele figuren under "Missing".
   Næste for 7965: Thomas vælger (fotos, evt. køb af manglende dele/mærkater).
@@ -40,7 +40,7 @@ Med: Regular Items (dele + minifigurer) og – på alle nye lister (Thomas 27-12
 - **Talformat:** item-numre skrives med apostrof (tekst), ellers kan Sheets lave dem om (sket med Playmobil: "30 03 0600" blev en dato).
 - **Lært 15-12:** (1) Kopieret BrickLink-tekst kan have et ekstra tal sidst på nogle linjer (fortløbende nr.) – det er IKKE antal; tjek altid summen mod "xx Parts".
   Tekst uden links (7676) går også: farve-id findes fra farvenavnet via `BL_FARVER`. (2) `parts/?bricklink_id=` kan give flere dele – vælg den med elementer
-  i den rigtige farve (4623b → Rebrickable 88072, ikke 4623a, ellers sort billede). (3) Figurer matchet på navn kan ramme forkert (AT-AT Driver fik Snowtrooper,
+  i den rigtige farve (4623b → Rebrickable 88072, ikke 4623a, ellers sort billede). Shuriken 19807 (ramme med 2 stjerner, tælles som 1) findes ikke i sættets Rebrickable-liste: brug `parts/elements/6114925.jpg`. (3) Figurer matchet på navn kan ramme forkert (AT-AT Driver fik Snowtrooper,
   Stormtrooper fik Scout Trooper) – tjek hver figur mod sættets figurliste. (4) Arket skrives hurtigst med `pasteData` (tab-adskilt) efter kolonne A er sat til tekstformat.
 
 ### Lister der findes (id'er)
