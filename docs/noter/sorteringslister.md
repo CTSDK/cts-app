@@ -40,7 +40,10 @@ Mappe `CTS/Lego/Sorteringslister`: `1PsC1QepXfrHJKbfdNQJYR9RGjY77y4IR`.
   10715 Bricks on a Roll `1AujLZ7Oj6YBJT9HQvo_tOhQeOufnqXGLrk7ZdxuaqqA` (160 linjer/430, ingen figurer) ·
   71382 Piranha Plant Puzzling Challenge `1CM1UWJkPI4GdDZ5uCdJ-DEHkI0FNu97waEMah4kRHEM` (83 dele-linjer/274, + 3 figurer på 2 linjer) ·
   60242 Police Highway Arrest `1hV-2ZJeRf04ZpkOMh0lRKdWUvMJSpk8rcGw4RW7YEjk` (108 dele-linjer/186, + 2 figurer) ·
-  71360 Adventures with Mario `16zfgg_mReYyxGk459-LJpaId1cP8N30sUDyzJN4bP4Y` (129 dele-linjer/246, + 3 figurer).
+  71360 Adventures with Mario `16zfgg_mReYyxGk459-LJpaId1cP8N30sUDyzJN4bP4Y` (129 dele-linjer/246, + 3 figurer) ·
+  30422 Kai's Mini Dragon `1VJYLOBRfU-U6BhF-qoa8SHtYzXaFG7q0flRgOuOmrHg` (33 dele-linjer/44, + 1 figur) ·
+  30533 Sam-X `19sD5kdRlfZsE9JmQ1wkDblUsN7u_qX3Hq9zIT3EWir4` (29 dele-linjer/57, ingen figurer) ·
+  70669 Cole's Earth Driller `1svrDEeRwQ1vy3n1mh3cBj5aVeUJjdGsAVpV0vjtuJ9k` (247 dele-linjer/602, + 4 figurer; stenkæmpen spa0033 er udeladt, fordi den er samlet af dele, der allerede står i listen).
   Super Mario-figurer er bygget af klodser og står ikke i sættets BrickLink-liste: delene er fra Rebrickable (71382: fig-012257 × 2, fig-012255; 71360: fig-012200, fig-012239, fig-012208; passer med forskellen mellem sættets dele hos Rebrickable og BrickLink). Billede: `https://img.bricklink.com/ItemImage/MN/0/<nr>.png`.
   Motorcykler (60139, 60172): den samlede motorcykel (18895c02pb03 / 50860c11) er udeladt; skærm med mærkat, stel, styr og samlede hjul står hver for sig, så en manglende del kan ses.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).

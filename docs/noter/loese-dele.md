@@ -48,6 +48,8 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 - **10715 Bricks on a Roll (Classic, 2018)** – oprettet 28-12, ikke startet. På lager: 2 sandfarvede 3021.
 - **71382 Piranha Plant Puzzling Challenge (Super Mario, 2021)** – oprettet 28-12, ikke startet. Intet på lager.
 - **60242 Police Highway Arrest (City, 2020)** og **71360 Adventures with Mario (Super Mario, 2020)** – oprettet 28-12, ikke startet. Intet på lager til dem.
+- **30422 Kai's Mini Dragon (Ninjago, 2016)**, **30533 Sam-X (Ninjago, 2019)** – poser, oprettet 29-12, ikke startet. Intet på lager til dem.
+- **70669 Cole's Earth Driller (Ninjago, 2019)** – oprettet 29-12, ikke startet. På lager til sættet: figuren njo0508 (mangler hjelm 98128, horn 11437 og hagebeskytter 98129) → "Brug fra lager".
 - **Counterparts og extras er med i alle sæt i 261221** (rettet 27-12 i lister og sorteringsark, læst tilbage uden afvigelser, tællinger bevaret).
   Antagelse: 75150, 15068 (4 af 7 talt) – 1 af de 4 er regnet som den med mærke (15068pb255). 75217: 4624c06 (4624 + dæk 87414) er IKKE samlet; hjul er talt 4/4, dæk 0/4, så de står hver for sig.
   10262: Diverse-pose slået til (extras + adskiller, 41 stk.+1); mærkedele ligger i den pose, vejledningen bruger dem i (3010pb341 pose 2, 15068pb447 pose 3, 6541pb01 pose 4, 14716pb004 pose 3+4).
@@ -57,7 +59,6 @@ De 200 kr. fordeles automatisk efter værdi og ændrer sig, når et nyt sæt opr
 | Sæt | Spor | Kig efter |
 |---|---|---|
 | **76113** Spider-Man Bike Rescue | rød 47753 med net-mærkat + Carnage-ben 970c00pb0938 (også 76163/76173/76178/242216) | rød 98835, rød 18395, 2 stk. 35039, spindelvæv 36083 |
-| **70669** Cole's Earth Driller | njo0508 (kun dette sæt) | guld borespids 64713, 24593pb05, 98137 |
 | **21168** The Warped Forest | hoved 19729pb037 + krop 973pb4247c01 | sandfarvet 3004 med øjne, 2 hoveder 73232pb01, 4 mørk turkise plader 6x6, 2 guldsværd 18787 |
 | **75951** Grindelwald's Escape (2018) | hp167 + hp168 (begge kun i dette sæt) – 27-12 | sort Thestral 39652 med 2 vinger 38547, vognhjul 33212 ×2 og 4489b ×2, rødbrun 11301, sorte togdøre 4181/4182 |
 | **60151** Dragster Transporter | cty0750 (kun dette sæt) | mørkeblå 50745, lysorange 13731 |
@@ -86,7 +87,7 @@ brug figurer, dele med tryk og sjældne farver, og tæl hvor mange af delene hve
 - Tests: `tests/loesedele-gs.test.js` (Code.gs), `tests/loesedele-e2e.js`.
 
 ## Næste
-1. Thomas sorterer videre på de 23 sæt i appen og sender flere figurer/dele med tryk.
+1. Thomas sorterer videre på de 26 sæt i appen og sender flere figurer/dele med tryk.
 2. Claude laver en samlet liste over de mest sandsynlige resterende sæt – ét sæt ad gangen.
 3. Findes et sæt: Thomas sender BrickLink-teksten + værdi i € og æske/vejledning → sorteringsliste (sortering.md), linje i Indkøb under 261221, DB hvis det mangler. Spørg til versionen, hvis sættet findes i flere udgaver.
 4. Hører dele på lageret til sættet: "Brug fra lager" i appen.
