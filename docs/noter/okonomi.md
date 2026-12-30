@@ -1,6 +1,6 @@
 # Område: Økonomi (overordnet for hele CTS)
 
-Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører**. Bilag til **B202** (næste B203). Varekøb af nye sæt (konto 2020) fra 27-11.
+Status pr. 30-12-2026: **økonomi-arket "CTS Økonomi" kører**. Bilag til **B204** (næste B205). Varekøb af nye sæt (konto 2020) fra 27-11.
 
 ## Sådan er det nu
 - **CTS Økonomi** (id `1hZYLXBu1lneLP0l5JD09HI2ah1_-k4sZSxRDi-HtxLM`, mappe `CTS/Økonomi`): Overblik, Bilag, Udgifter 2025/2026, Skat 2025/2026,
@@ -41,7 +41,7 @@ Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører**. Bilag til **B20
 
 ## Bilagsnumre
 - **B001, B002 …, én serie pr. år, starter forfra.** Fælles for salg, fragt, udgifter, varekøb. Salg: kolonne P (fx "B155, B159" = eBay + fragt). Udgifter: kolonne A.
-- 2025: B001–B028 brugt → næste **B029**. 2026: B001–B178 brugt (B169–B178 = varekøb af nye sæt 27-11: LEGO 1246808182/1246664993, Proshop, tulli, ToySpace ×4, BR ×2; ✅ Udfør bilagsplan kørt af Thomas 27-11); B179–B183 = LEGO-fakturaer 1246918723/24/25 (27-11), 1242396252 (13-03), 1244279515 (13-07); ✅ kørt 28-11; B184–B188 = LEGO-fakturaer 1246960917/15/16 (01-12) + føtex 0913482765/0913482772 (04-12); ✅ kørt af Thomas 04-12; B189–B191 = LEGO 1247668586 (76470 ×2), kreditnota ToySpace (10367 retur), kreditnota tulli (rabat) – kørt 15-12; B192–B195 = eBay-salg 6633 (20-11, + CoolRunner 67,81) og 6509 (14-12, + CoolRunner 153,71) – kørt 15-12; B196–B197 = LEGO-fakturaer 1247342458/1247342456 (11387 restordrer, 04-12) – kørt 15-12; B198 = varekøb **261221** (10262 James Bond Aston Martin DB5, 600 kr, konto 2010, privat sælger via DBA): MobilePay-kvittering + DBA-tråd (bilag til bilag) – kørt 21-12; købet står i DB, Indkøb og Indkøbslog; B199–B202 = private køb 20.–21-12 (konto 2010; B199 3.500, B200 1.500, B201 200 løse dele, B202 1.400), hver med MobilePay-kvittering + samtale – kørt og tjekket 23-12 → næste **B203**. Alle salg 2026 har bilagsnr (pr. 07-11).
+- 2025: B001–B028 brugt → næste **B029**. 2026: B001–B178 brugt (B169–B178 = varekøb af nye sæt 27-11: LEGO 1246808182/1246664993, Proshop, tulli, ToySpace ×4, BR ×2; ✅ Udfør bilagsplan kørt af Thomas 27-11); B179–B183 = LEGO-fakturaer 1246918723/24/25 (27-11), 1242396252 (13-03), 1244279515 (13-07); ✅ kørt 28-11; B184–B188 = LEGO-fakturaer 1246960917/15/16 (01-12) + føtex 0913482765/0913482772 (04-12); ✅ kørt af Thomas 04-12; B189–B191 = LEGO 1247668586 (76470 ×2), kreditnota ToySpace (10367 retur), kreditnota tulli (rabat) – kørt 15-12; B192–B195 = eBay-salg 6633 (20-11, + CoolRunner 67,81) og 6509 (14-12, + CoolRunner 153,71) – kørt 15-12; B196–B197 = LEGO-fakturaer 1247342458/1247342456 (11387 restordrer, 04-12) – kørt 15-12; B198 = varekøb **261221** (10262 James Bond Aston Martin DB5, 600 kr, konto 2010, privat sælger via DBA): MobilePay-kvittering + DBA-tråd (bilag til bilag) – kørt 21-12; købet står i DB, Indkøb og Indkøbslog; B199–B202 = private køb 20.–21-12 (konto 2010; B199 3.500, B200 1.500, B201 200 løse dele, B202 1.400), hver med MobilePay-kvittering + samtale – kørt og tjekket 23-12; B203–B204 = eBay-salg 6692-b (28-12, + CoolRunner 93,38) – kørt og tjekket 30-12 → næste **B205**. Alle salg 2026 har bilagsnr (pr. 07-11).
 - Uafklaret: kalenderår eller regnskabsår (spørg revisor).
 
 ## Sådan arbejder vi (testet 07-11)
@@ -56,7 +56,9 @@ Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører**. Bilag til **B20
    H Type, I Konto, J Modpart, K Beløb, L Valuta, M Område, N Note) med ét kald.
 4. **Thomas** godkender én gang og kører **CTS → Udfør bilagsplan**: omdøber, flytter, fletter numre ind i cellerne (Lego- eller økonomi-arket), skriver "OK"
    og (fra 2.1.0) tilføjer bilaget i fanen Bilag. Kan køres igen.
-5. **Månedlig:** eBays månedsoversigt ("<Mon> 2026 statement.pdf") → `Bilag/<år>/eBay-rapporter` → afstemning mod Salg-fanen (sep+okt 2026 gjort 07-11).
+5. **Månedlig:** eBays månedsoversigt ("<Mon> 2026 statement.pdf") → `Bilag/<år>/eBay-rapporter` (2026: 1o1slLcD3zKe7wAx3GyTXXpHo-315pNqB) → afstemning mod Salg-fanen (sep, okt og nov 2026 gjort; næste: dec, kommer primo jan).
+   Thomas lægger filen i Indbakke; Claude flytter/omdøber den via Bilagsplan: A = "RAPPORT", B–D udfyldt, E og G tomme → intet bilagsnr, intet i fanen Bilag (testet 30-12;
+   beskeden siger "RAPPORT: mangler bilagsnr eller dato" – det er rigtigt).
 - **Udgifter: skriv ALDRIG i D, H og K** (regnes af formlen i række 2 – en værdi dér stopper hele kolonnen; skete 07-11, rettet 08-11).
 - Returfragt (pakke ikke afhentet) lægges til det oprindelige salgs Udgift Fragt i samme år; ellers i Udgifter (konto 3030). Fx Bielefeld 06-08-2026 F = 317,81;
   Brünzow-retur 07-02-2026 = Udgifter 2026 række 18 (B136).
@@ -65,11 +67,13 @@ Status pr. 23-12-2026: **økonomi-arket "CTS Økonomi" kører**. Bilag til **B20
 ## Salg registreres af Claude (Thomas 15-12: "det skal jeg ikke. det skal du")
 - Claude registrerer eBay-salg direkte i Salg 2026 ud fra eBay-ordre + CoolRunner-mail – samme kolonner som appen: A dato, B SKU, C by+land, D eBay,
   F fragt ud kr, G gebyr €, H sæt €, I fragt ind €, O ordrenr.; rækker indsættes øverst fra række 4. **Vis først, vent på ja.** Bilag som sædvanligt.
-- 15-12: 6509 (14-12, Laigueglia) og 6633 (20-11, Karlsruhe) registreret, bilag B192–B195.
+- Seneste registrerede salg: 6692-b (28-12). SKU i eBay kan mangle bindestreg ("6692b" = 250000-6692-b).
+- Vælger køberen eBays "Sparversand mit SpeedPAK", køber Thomas stadig labelen hos CoolRunner → prisen står i CoolRunner-mailen (samme sporingsnr. som på eBay).
+- Kommer en mail ikke frem: tjek adressen (30-12 var den sendt til "cta…" i stedet for "cts…").
 
 ## Omsætning og lagerværdi (sådan slås det op – tal skrives ikke her, repoet er offentligt)
 - **Omsætning:** økonomi-arket Overblik / Skat <år> (= Salg <år> kolonne K). Regnet efter 23-12: 2026 passer med salgslinjerne.
-  Thomas bekræftede 23-12, at alle salg er med (seneste: 6633 og 6509). Månedstal findes ikke i arket – regnes ud fra Salg.
+  Thomas bekræftede 23-12, at alle salg er med; 6692-b (28-12) er tilføjet 30-12. Månedstal findes ikke i arket – regnes ud fra Salg.
 - **Lagerværdi (groft, 23-12):** brugt = Indkøb-rækker, hvor N ikke er "Solgt" (tom = ikke klar endnu): F købspris, E værdi € × 7,46.
   Nyt = "Nyt LEGO køb" N1 (købspris) og "Nyt LEGO lager" I × L (mangler L: M × 7,46). Vises ikke samlet i arket.
   Forbehold: 11 usolgte brugte sæt uden værdi, kilden til brugtpriserne mangler på de fleste, egen samling (250000) har købspris 0, 40809 ×3 mangler beløb.
