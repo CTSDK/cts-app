@@ -44,6 +44,8 @@ Mappe `CTS/Lego/Sorteringslister`: `1PsC1QepXfrHJKbfdNQJYR9RGjY77y4IR`.
   30422 Kai's Mini Dragon `1VJYLOBRfU-U6BhF-qoa8SHtYzXaFG7q0flRgOuOmrHg` (33 dele-linjer/44, + 1 figur) ·
   30533 Sam-X `19sD5kdRlfZsE9JmQ1wkDblUsN7u_qX3Hq9zIT3EWir4` (29 dele-linjer/57, ingen figurer) ·
   70669 Cole's Earth Driller `1svrDEeRwQ1vy3n1mh3cBj5aVeUJjdGsAVpV0vjtuJ9k` (247 dele-linjer/602, + 4 figurer; stenkæmpen spa0033 er udeladt, fordi den er samlet af dele, der allerede står i listen).
+  **41843** Family Christmas Tree `1zPXlV1KLL419IFO7Z00DQUeGph82JvJI_1RWm-oY56s` (01-01-2027; 717 linjer/3.272 stk. inkl. 7 figurer, 38 figurdel-linjer og 98 extras; fanen Poser: 24 poser + Diverse 99).
+  Ikke startet i appen. hol385a er udeladt (samme figur som hol385 samlet med tilbehør, der står som egne dele); robotarmene (16 stk. hos Rebrickable, ikke i BrickLinks delliste) står under hol385. ·
   Super Mario-figurer er bygget af klodser og står ikke i sættets BrickLink-liste: delene er fra Rebrickable (71382: fig-012257 × 2, fig-012255; 71360: fig-012200, fig-012239, fig-012208; passer med forskellen mellem sættets dele hos Rebrickable og BrickLink). Billede: `https://img.bricklink.com/ItemImage/MN/0/<nr>.png`.
   Motorcykler (60139, 60172): den samlede motorcykel (18895c02pb03 / 50860c11) er udeladt; skærm med mærkat, stel, styr og samlede hjul står hver for sig, så en manglende del kan ses.
   **Hurtig metode:** Rebrickable `sets/<nr>-1/parts/?page_size=1000` giver BL-numre, farver og billeder i ét kald → xlsx → Drive `create_file` (bliver til Google-ark).
