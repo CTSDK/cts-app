@@ -1,7 +1,7 @@
 # Lego: Pak i poser (undernote til `sortering.md`)
 
 Læses kun, når et sæt pakkes i poser, eller når posetal/counterparts skal rettes i et startet sæt med poser.
-Status 27-12: **10262** pakkes som løse dele af Thomas (talt 786 af 1.328 stk.; Diverse-posen er slået til 27-12). **10316**: alle 21 figurer lagt i poser, delene ikke begyndt.
+Status 02-01-2027: **41843** klar, ikke startet. **10262** pakkes som løse dele af Thomas (talt 786 af 1.328 stk.; Diverse-posen er slået til 27-12). **10316**: alle 21 figurer lagt i poser, delene ikke begyndt (poseplanen sammenlignet med listen 02-01: alle antal passer).
 Første "Færdig – tjek mod listen" → Overfør på et sæt med posetal mangler. Rettelserne 27-12 er tjekket i arket, ikke set i appen.
 Med i Drive-kopien først, når `poser.md` er føjet til `NOTER` i Code.gs (næste gang maskinrummet alligevel opdateres).
 
